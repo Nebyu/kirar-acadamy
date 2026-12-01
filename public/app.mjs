@@ -1,7 +1,7 @@
 import { lessons, routine, tunings } from './catalog.mjs';
 import { enableSound, frequency, noteName, noteNames, pitchClass, playClick, playNote, playTestTone, reportSoundError, setClickLevel, soundEvents, soundStatus, stopNotes, suspendSound, unlockAudio } from './sound.mjs';
 import { enterSong, findEntry, handleAction as mezmurAction, handleChange as mezmurChange, handleInput as mezmurInput, historyMarkup, initMezmur, keyboard as mezmurKeyboard, leaveSong, libraryView, loadLibrary, songView, stopMelody } from './mezmur.mjs';
-import { loadEntries, mergeEntries, saveEntries, storageAvailable } from './store.mjs';
+import { loadEntries, mergeEntries, mezmurPracticeDays, saveEntries, storageAvailable } from './store.mjs';
 
 const icons = {
   home: '<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/>',
@@ -26,6 +26,7 @@ const icons = {
   close: '<path d="m6 6 12 12m0-12L6 18"/>',
   search: '<circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/>',
   plus: '<path d="M12 5v14M5 12h14"/>',
+  gauge: '<path d="M4.5 18a8.5 8.5 0 1 1 15 0"/><path d="m12 15 4.5-5"/><circle cx="12" cy="15" r="1.3" fill="currentColor"/>',
   external: '<path d="M13 5h6v6m0-6-9 9m0-9H5v14h14v-5"/>',
 };
 
@@ -91,9 +92,16 @@ function notify(message) {
   toastTimeout = setTimeout(() => { toast.hidden = true; }, 4200);
 }
 
-function streak() {
+// A practice day is any day with a completed guided step, a logged session or at
+// least a minute of mezmur melody practice.
+function practicedDays() {
+  const days = mezmurPracticeDays(dayKey);
+  for (const entry of entries) if (entry.minutes > 0) days.add(entry.day);
+  return days;
+}
+
+function streak(practiced = practicedDays()) {
   const date = new Date();
-  const practiced = new Set(entries.filter((entry) => entry.minutes > 0).map((entry) => entry.day));
   if (!practiced.has(dayKey(date))) date.setDate(date.getDate() - 1);
   let days = 0;
   while (practiced.has(dayKey(date))) {
@@ -155,6 +163,19 @@ function heading(eyebrow, title, description, extra = '') {
   return `<header class="page-heading"><div><p class="eyebrow"><span></span>${eyebrow}</p><h1>${title}</h1><p class="page-deck">${description}</p></div>${extra}</header>`;
 }
 
+function streakWeek() {
+  if (loadState !== 'ready') return '';
+  const practiced = practicedDays();
+  const days = streak(practiced);
+  const today = practiced.has(dayKey());
+  const week = Array.from({ length: 7 }, (_, index) => { const date = new Date(); date.setDate(date.getDate() - (6 - index)); return date; });
+  const note = today ? `Practiced today. ${days}-day streak, see you tomorrow.`
+    : days ? `Practice today to keep your ${days}-day streak going.`
+    : 'Practice a few minutes today to start a streak.';
+  return `<div class="streak-week" role="list" aria-label="Practice in the last seven days">${week.map((date, index) => { const on = practiced.has(dayKey(date)); return `<span role="listitem" class="streak-day${on ? ' on' : ''}${index === 6 ? ' today' : ''}" aria-label="${dateLabel(date, { weekday: 'long' })}${index === 6 ? ' (today)' : ''}: ${on ? 'practiced' : 'no practice'}"><i aria-hidden="true">${on ? icon('check', 13) : ''}</i><small aria-hidden="true">${dateLabel(date, { weekday: 'narrow' })}</small></span>`; }).join('')}</div>
+    <p class="streak-note${today ? ' done' : ''}">${icon('flame', 15)}<span>${note}</span></p>`;
+}
+
 function home() {
   const completed = lessonsDone();
   const next = lessons.find((lesson) => !completed.has(lesson.id));
@@ -182,6 +203,7 @@ function home() {
       <section class="panel progress-card" aria-labelledby="home-progress-title">
         <div class="panel-head"><div class="section-label">${box('chart', 'green-box')}<div><p class="eyebrow">YOUR JOURNEY</p><h2 id="home-progress-title">Learning progress</h2></div></div></div>
         <div class="home-stats"><div><strong>${loadState === 'ready' ? completed.size : '—'}<small> / ${lessons.length}</small></strong><span>Lessons complete</span></div><div><strong>${loadState === 'ready' ? streak() : '—'}</strong><span>Day streak</span></div></div>
+        ${streakWeek()}
         <div class="meter" role="progressbar" aria-label="Curriculum completed" aria-valuenow="${completed.size}" aria-valuemax="${lessons.length}"><span style="--fill:${pct(completed.size, lessons.length)}%"></span></div>
         <div class="progress-bottom"><span>${loadState === 'ready' ? pct(completed.size, lessons.length) + '% complete' : 'Practice journal'}</span>${textLink('View progress', '#progress')}</div>
       </section>
@@ -557,7 +579,7 @@ document.addEventListener('click', async (event) => {
   } else if (action === 'level') { level = id; render(true); }
   else if (action === 'recap-tuning') { const tuning = tunings.find((item) => item.id === id); tuningId = id; key = tuning.root; quizTarget = null; quizMessage = ''; stopSequence(); render(true); window.scrollTo({ top: 0, behavior: 'smooth' }); }
   else if (action === 'retry-library') loadLibrary(() => { if (current[0] === 'mezmur') render(); });
-  else if (['mezmur-collection', 'clear-search', 'toggle-favorite', 'melody-toggle', 'melody-restart', 'loop-line', 'song-string'].includes(action)) {
+  else if (['mezmur-collection', 'clear-search', 'toggle-favorite', 'melody-toggle', 'melody-restart', 'loop-line', 'song-string', 'practice-tools'].includes(action)) {
     if (['melody-toggle', 'melody-restart', 'song-string', 'loop-line'].includes(action)) stopSequence();
     const result = mezmurAction(action, id, button);
     if (result === 'render') { render(true); if (action === 'clear-search') byId('song-search')?.focus(); }

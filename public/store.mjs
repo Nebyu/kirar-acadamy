@@ -8,6 +8,7 @@ const keys = {
   favorites: 'krar-academy:v3:favorites',
   history: 'krar-academy:v3:mezmur-history',
   prefs: 'krar-academy:v3:mezmur-prefs',
+  player: 'krar-academy:v3:player-prefs',
 };
 
 function read(key, fallback) {
@@ -68,9 +69,28 @@ export function recordMezmurPractice(id, seconds, visit = '') {
   write(keys.history, history.slice(0, 300));
 }
 
-export const songPrefs = (id) => ({ bpm: 72, instrument: 'krar', transpose: 0, octave: 4, ...(read(keys.prefs, {})[id] || {}) });
+export const songPrefs = (id) => ({ bpm: 72, speed: 1, instrument: 'krar', transpose: 0, octave: 4, ...(read(keys.prefs, {})[id] || {}) });
 export function saveSongPrefs(id, changes) {
   const all = read(keys.prefs, {});
   all[id] = { ...(all[id] || {}), ...changes };
   write(keys.prefs, all);
+}
+
+// Practice-tool settings shared by every song: count-in beats, speed build-up and
+// whether the practice row of the player is open.
+export const playerPrefs = () => ({ countIn: 0, rampUp: false, toolsOpen: false, ...(read(keys.player, {}) || {}) });
+export function savePlayerPrefs(changes) {
+  write(keys.player, { ...playerPrefs(), ...changes });
+}
+
+// Local days (YYYY-MM-DD) with at least `minSeconds` of melody-player practice.
+export function mezmurPracticeDays(dayKey, minSeconds = 60) {
+  const totals = new Map();
+  for (const item of mezmurHistory()) {
+    const time = Date.parse(item?.at);
+    if (!Number.isFinite(time) || !Number.isFinite(item.seconds)) continue;
+    const day = dayKey(new Date(time));
+    totals.set(day, (totals.get(day) || 0) + item.seconds);
+  }
+  return new Set([...totals].filter(([, seconds]) => seconds >= minSeconds).map(([day]) => day));
 }

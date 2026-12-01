@@ -231,6 +231,12 @@ export function setClickLevel(level) {
   clickGain.gain.value = level;
 }
 
+// Count-ins use the metronome's click bus; create it at the default level only if the
+// metronome has not set one yet, so the learner's own click volume is kept.
+export function ensureClickLevel(level = 0.75) {
+  if (context && !clickGain) setClickLevel(level);
+}
+
 export function playClick(start, accented) {
   playTone(accented ? 1570 : 1070, start, accented ? 0.45 : 0.32, 0.001, accented ? 0.065 : 0.045, 0.07, clickGain);
   playTone(accented ? 3360 : 2390, start, accented ? 0.18 : 0.14, 0.001, 0.019, 0.024, clickGain);

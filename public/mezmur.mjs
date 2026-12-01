@@ -1,8 +1,8 @@
 // Mezmur library views and the numbered-notation melody player.
 import { libraryUrl, tunings } from './catalog.mjs';
-import { MelodyPlayer, assignPitches, buildEvents, parseNotation } from './melody.mjs';
+import { MelodyPlayer, RAMP_STEP, assignPitches, buildEvents, effectiveBpm, parseNotation } from './melody.mjs';
 import { noteName, pitchClass, playNote, enableSound, soundEvents } from './sound.mjs';
-import { favorites, mezmurHistory, recordMezmurPractice, saveSongPrefs, songPrefs, toggleFavorite } from './store.mjs';
+import { favorites, mezmurHistory, playerPrefs, recordMezmurPractice, savePlayerPrefs, saveSongPrefs, songPrefs, toggleFavorite } from './store.mjs';
 
 let library = null;
 let loadError = '';
@@ -108,11 +108,27 @@ function tuningStrip(entry, prefs) {
   return `<div class="tuning-strip" aria-label="Six-string tuning">${tuning.offsets.map((offset, index) => `<button type="button" class="tune-string" data-action="song-string" data-id="${base + offset}" aria-label="String ${index + 1}, ${noteName(base + offset)}"><b>${index + 1}</b><span>${prefs?.transpose ? pitchClass(base + offset) : tuning.letters[index]}</span></button>`).join('')}</div>`;
 }
 
+const speeds = [1, 0.9, 0.75, 0.6, 0.5];
+const percent = (speed) => `${Math.round(speed * 100)}%`;
+const speedText = () => player.speed < 1 ? ` · ${percent(player.speed)} = ${effectiveBpm(player.bpm, player.speed)}` : '';
+const toolsActive = (prefs, tools) => prefs.speed < 1 || tools.rampUp || tools.countIn > 0;
+
+function practiceRow(prefs, tools) {
+  const options = speeds.includes(prefs.speed) ? speeds : [...speeds, prefs.speed].sort((a, b) => b - a);
+  return `<div class="player-practice" id="practice-row"${tools.toolsOpen ? '' : ' hidden'}>
+        <label>Speed <select id="melody-speed" aria-label="Practice speed, percent of the song tempo">${options.map((value) => `<option value="${value}"${prefs.speed === value ? ' selected' : ''}>${value === 1 ? 'Full' : percent(value)}</option>`).join('')}</select></label>
+        <label class="check-label" title="Each time a line or the song repeats, play ${Math.round(RAMP_STEP * 100)}% faster until full tempo"><input type="checkbox" id="melody-ramp"${tools.rampUp ? ' checked' : ''}> Speed up on repeat</label>
+        <label>Count-in <select id="melody-countin" aria-label="Count-in beats before the melody">${[0, 2, 3, 4].map((value) => `<option value="${value}"${tools.countIn === value ? ' selected' : ''}>${value || 'Off'}</option>`).join('')}</select></label>
+        <p class="practice-hint">Tap ↻ beside a line to repeat it. Slow it down, then let it speed up each time.</p>
+      </div>`;
+}
+
 export function songView(entry) {
   const { am, icon, safe } = ui;
   const qenet = qenetOf(entry.qenet);
   const fav = favorites().has(entry.id);
   const prefs = songPrefs(entry.id);
+  const tools = playerPrefs();
   const head = `<a href="#mezmur" class="back-link">${icon('left', 16)} Mezmur</a>
     <header class="song-head"><div><h1 class="amharic" lang="${entry.language === 'gez' ? 'gez' : 'am'}">${safe(entry.title)}</h1>
       <p class="quiet">${[entry.titleLatin, entry.composer].filter(Boolean).map(safe).join(' · ')}</p></div>
@@ -129,7 +145,8 @@ export function songView(entry) {
       <div class="player-main">
         <button type="button" class="play-button" data-action="melody-toggle" aria-label="${player.playing ? 'Pause' : 'Play'}">${icon(player.playing ? 'pause' : 'play', 20)}</button>
         <button type="button" class="button-icon small-icon" data-action="melody-restart" aria-label="Restart">↺</button>
-        <label class="tempo"><span>Tempo <output id="bpm-out">${prefs.bpm}</output> BPM</span><input id="bpm" type="range" min="30" max="180" step="1" value="${prefs.bpm}" aria-label="Tempo in beats per minute"></label>
+        <button type="button" class="button-icon small-icon tools-toggle${toolsActive(prefs, tools) ? ' active' : ''}" data-action="practice-tools" aria-expanded="${tools.toolsOpen}" aria-controls="practice-row" aria-label="Practice tools: speed and count-in" title="Practice tools: speed and count-in">${ui.icon('gauge', 19)}</button>
+        <label class="tempo"><span>Tempo <output id="bpm-out">${prefs.bpm}</output> BPM<span id="speed-out">${speedText()}</span></span><input id="bpm" type="range" min="30" max="180" step="1" value="${prefs.bpm}" aria-label="Tempo in beats per minute"></label>
       </div>
       <div class="player-options">
         <label>Sound <select id="melody-voice"><option value="krar"${prefs.instrument === 'krar' ? ' selected' : ''}>Krar</option><option value="piano"${prefs.instrument === 'piano' ? ' selected' : ''}>Piano</option></select></label>
@@ -137,6 +154,7 @@ export function songView(entry) {
         <label>Octave <select id="melody-octave">${[3, 4, 5].map((value) => `<option${prefs.octave === value ? ' selected' : ''}>${value}</option>`).join('')}</select></label>
         <label class="check-label"><input type="checkbox" id="melody-loop"${player.loop ? ' checked' : ''}> Loop</label>
       </div>
+      ${practiceRow(prefs, tools)}
       <p class="rhythm-note"><strong>Simplified practice rhythm.</strong> The book gives no note lengths: one pulse per number, underlined endings held, repeat marks followed.</p>
       <p class="player-status quiet" id="player-status" aria-live="polite">Press play to hear the melody in this song’s tuning.</p>
     </div>
@@ -157,7 +175,30 @@ function prepare(entry) {
   const events = assignPitches(buildEvents(parseNotation(entry.notation)), entry.tuning, prefs);
   player.load(events);
   player.bpm = prefs.bpm;
+  player.speed = prefs.speed;
   player.instrument = prefs.instrument;
+  const tools = playerPrefs();
+  player.countIn = tools.countIn;
+  player.rampUp = tools.rampUp;
+}
+
+// Build-up raises the live speed; starting over returns to the chosen practice speed.
+function resetSpeed() {
+  if (activeSong) player.speed = songPrefs(activeSong.id).speed;
+  refreshSpeed();
+}
+
+function refreshSpeed() {
+  const out = document.getElementById('speed-out');
+  if (out) out.textContent = speedText();
+  if (activeSong) {
+    document.querySelector('.tools-toggle')?.classList.toggle('active', toolsActive(songPrefs(activeSong.id), playerPrefs()));
+  }
+}
+
+function playingText() {
+  const line = player.range ? player.events[player.range[0]]?.line : undefined;
+  return `Playing · ${effectiveBpm(player.bpm, player.speed)} BPM${player.speed < 1 ? ` (${percent(player.speed)} speed)` : ''}${line !== undefined ? ` · repeating line ${line + 1}, tap ↻ to stop` : player.loop ? ' · looping' : ''}`;
 }
 
 export function enterSong(entry) {
@@ -210,8 +251,16 @@ player.addEventListener('note', (event) => {
 });
 player.addEventListener('state', () => {
   refreshButton();
-  if (player.playing) { practiceStart ||= Date.now(); setStatus(`Playing · ${player.bpm} BPM${player.range ? ' · repeating one phrase' : player.loop ? ' · looping' : ''}`); }
+  if (player.playing) { practiceStart ||= Date.now(); setStatus(player.countEnd ? `Count-in · ${player.countIn} beats…` : playingText()); }
   else { logPractice(); setStatus('Paused. Press play to continue from this note.'); }
+});
+player.addEventListener('count', (event) => {
+  const { beat, of } = event.detail;
+  setStatus(beat ? `Count-in ${beat} of ${of}…` : playingText());
+});
+player.addEventListener('speed', () => {
+  refreshSpeed();
+  setStatus(player.speed < 1 ? `Speeding up · now ${percent(player.speed)} (${effectiveBpm(player.bpm, player.speed)} BPM)` : `Full tempo reached · ${player.bpm} BPM`);
 });
 player.addEventListener('ended', () => setStatus('Finished. Press play to start again.'));
 player.addEventListener('error', () => setStatus('Audio stopped. Tap play to restart sound.'));
@@ -228,7 +277,14 @@ export function handleAction(action, id, button) {
     return on ? 'Added to favorites.' : 'Removed from favorites.';
   }
   if (action === 'melody-toggle') { if (player.playing) player.pause(); else player.play(); return true; }
-  if (action === 'melody-restart') { player.restart(); return true; }
+  if (action === 'melody-restart') { resetSpeed(); player.restart(); return true; }
+  if (action === 'practice-tools') {
+    const open = button.getAttribute('aria-expanded') !== 'true';
+    button.setAttribute('aria-expanded', open);
+    document.getElementById('practice-row').hidden = !open;
+    savePlayerPrefs({ toolsOpen: open });
+    return true;
+  }
   if (action === 'loop-line') {
     const line = Number(id);
     const indices = player.events.map((event, index) => event.line === line ? index : -1).filter((index) => index >= 0);
@@ -241,7 +297,8 @@ export function handleAction(action, id, button) {
       while (indices.includes(end + 1)) end += 1;
       player.setRange([indices[0], end + 1]);
       button.closest('.score-line').classList.add('looping');
-      setStatus(`Repeating line ${line + 1}. Tap ↻ again to stop repeating.`);
+      resetSpeed();
+      setStatus(`Repeating line ${line + 1}${player.speed < 1 ? ` at ${percent(player.speed)} speed` : ''}. Tap ↻ again to stop repeating.`);
       if (!player.playing) player.play(); else player.restart();
     }
     return true;
@@ -258,6 +315,9 @@ export function handleChange(target) {
   const { id, value } = target;
   if (id === 'melody-voice') { player.instrument = value; saveSongPrefs(activeSong.id, { instrument: value }); return true; }
   if (id === 'melody-loop') { player.loop = target.checked; return true; }
+  if (id === 'melody-speed') { saveSongPrefs(activeSong.id, { speed: Number(value) }); player.speed = Number(value); refreshSpeed(); return true; }
+  if (id === 'melody-ramp') { player.rampUp = target.checked; savePlayerPrefs({ rampUp: target.checked }); refreshSpeed(); return true; }
+  if (id === 'melody-countin') { player.countIn = Number(value); savePlayerPrefs({ countIn: Number(value) }); refreshSpeed(); return true; }
   if (id === 'melody-key' || id === 'melody-octave') {
     const wasPlaying = player.playing;
     saveSongPrefs(activeSong.id, id === 'melody-key' ? { transpose: Number(value) } : { octave: Number(value) });
@@ -284,6 +344,7 @@ export function handleInput(target) {
     player.bpm = Number(target.value);
     document.getElementById('bpm-out').textContent = target.value;
     saveSongPrefs(activeSong.id, { bpm: player.bpm });
+    refreshSpeed();
     return true;
   }
   return false;

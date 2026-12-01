@@ -11,7 +11,7 @@
 // String 1 and string 6 are the same note an octave apart; like a player choosing
 // between them, the engine takes whichever is closer to the previous note.
 
-import { audioContext, enableSound, playNote, stopNotes } from './sound.mjs';
+import { audioContext, enableSound, ensureClickLevel, playClick, playNote, stopNotes } from './sound.mjs';
 
 const BRACKET = /\[bracket ×(\d)\]/;
 const REPEAT = /^\/(\d)\/$/;
@@ -89,6 +89,12 @@ export function assignPitches(events, tuning, { transpose = 0, octave = 4 } = {}
   });
 }
 
+// Practice speed: playback runs at bpm × speed. With rampUp on, each pass of a loop
+// or repeated line adds RAMP_STEP until the song's own tempo is reached.
+export const RAMP_STEP = 0.05;
+export const effectiveBpm = (bpm, speed = 1) => Math.round(bpm * speed);
+export const nextSpeed = (speed) => Math.min(1, Math.round((speed + RAMP_STEP) * 100) / 100);
+
 // Lookahead scheduler: notes are queued ~150 ms ahead on the audio clock so tempo
 // changes, pausing and looping take effect promptly and nothing piles up.
 export class MelodyPlayer extends EventTarget {
@@ -96,6 +102,9 @@ export class MelodyPlayer extends EventTarget {
     super();
     this.events = [];
     this.bpm = 72;
+    this.speed = 1; // practice speed, a fraction of the song tempo (0.5 = half speed)
+    this.rampUp = false; // raise speed by RAMP_STEP after each repeat until full tempo
+    this.countIn = 0; // metronome clicks before the first note
     this.instrument = 'krar';
     this.loop = false;
     this.range = null; // [start, end) event indices for phrase repetition
@@ -134,6 +143,25 @@ export class MelodyPlayer extends EventTarget {
     const [start, end] = this.bounds();
     if (this.position < start || this.position >= end) this.position = start;
     this.queue = [];
+    this.countBeat = 0;
+    this.countEnd = 0;
+    if (this.countIn > 0) {
+      // Lead-in clicks on the audio clock, accented on the first beat, at the
+      // practice tempo so the first note lands on the next beat.
+      const pulse = 60 / (this.bpm * this.speed);
+      try {
+        ensureClickLevel();
+        for (let beat = 0; beat < this.countIn; beat += 1) playClick(this.nextTime + beat * pulse, beat === 0);
+        this.countStart = this.nextTime;
+        this.countPulse = pulse;
+        this.nextTime += this.countIn * pulse;
+        this.countEnd = this.nextTime;
+      } catch (error) {
+        this.playing = false;
+        this.dispatchEvent(new CustomEvent('error', { detail: error }));
+        return false;
+      }
+    }
     this.schedule();
     this.timer = setInterval(() => this.schedule(), 25);
     const draw = () => {
@@ -149,12 +177,22 @@ export class MelodyPlayer extends EventTarget {
   schedule() {
     const audio = audioContext();
     if (!this.playing || !audio || audio.state !== 'running') { if (this.playing) this.pause(); return; }
-    const pulse = 60 / this.bpm;
+    let pulse = 60 / (this.bpm * this.speed);
     const [start, end] = this.bounds();
     try {
       while (this.nextTime < audio.currentTime + 0.15) {
         if (this.position >= end) {
-          if (this.loop || this.range) { this.position = start; this.nextTime += pulse; this.dispatchEvent(new Event('loop')); continue; }
+          if (this.loop || this.range) {
+            this.position = start;
+            this.nextTime += pulse;
+            if (this.rampUp && this.speed < 1) {
+              this.speed = nextSpeed(this.speed);
+              pulse = 60 / (this.bpm * this.speed);
+              this.dispatchEvent(new Event('speed'));
+            }
+            this.dispatchEvent(new Event('loop'));
+            continue;
+          }
           if (!this.queue.length || this.queue.at(-1).time + pulse * 2 < audio.currentTime) { this.finish(); return; }
           return;
         }
@@ -175,6 +213,14 @@ export class MelodyPlayer extends EventTarget {
     const audio = audioContext();
     if (!audio) return;
     const now = audio.currentTime - (audio.outputLatency || audio.baseLatency || 0);
+    if (this.countEnd) {
+      const beat = now < this.countStart ? 0 : now < this.countEnd ? Math.floor((now - this.countStart) / this.countPulse) + 1 : -1;
+      if (beat !== this.countBeat) {
+        this.countBeat = beat;
+        if (beat < 0) this.countEnd = 0;
+        this.dispatchEvent(new CustomEvent('count', { detail: { beat: Math.max(0, beat), of: this.countIn } }));
+      }
+    }
     while (this.queue.length > 1 && this.queue[1].time <= now) this.queue.shift();
     const current = this.queue[0];
     const index = current && current.time <= now && now < current.time + current.length ? current.index : -1;
@@ -197,6 +243,7 @@ export class MelodyPlayer extends EventTarget {
     if (sounding) this.position = sounding.index;
     this.queue = [];
     this.lit = undefined;
+    this.countEnd = 0;
     this.dispatchEvent(new CustomEvent('note', { detail: null }));
     this.dispatchEvent(new Event('state'));
   }

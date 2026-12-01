@@ -49,7 +49,7 @@ const countOsc = () => {
     ok(`${label}: key picker offers 12 keys, book key marked`, await page.locator('#key-select option').count() === 12 && /C · book/.test(await page.locator('#key-select').innerText()));
     ok(`${label}: book key letters`, (await page.locator('.lesson-key p').innerText()).trim() === 'C D E G A C', await page.locator('.lesson-key p').innerText());
     await page.selectOption('#key-select', '4'); await page.waitForTimeout(200);
-    ok(`${label}: E key transposes the strings`, (await page.locator('.lesson-key p').innerText()).trim() === 'E F♯ A♭ B C♯ E' && /in E: strings 1–6 are E F♯ A♭ B C♯ E/.test(await page.locator('.lesson-directions').innerText()), await page.locator('.lesson-key p').innerText());
+    ok(`${label}: E key transposes the strings`, (await page.locator('.lesson-key p').innerText()).trim() === 'E F♯ G♯ B C♯ E' && /in E: strings 1–6 are E F♯ G♯ B C♯ E/.test(await page.locator('.lesson-directions').innerText()), await page.locator('.lesson-key p').innerText());
     const before = await osc();
     await tap('[data-action="play-variation"][data-id="1"]'); await page.waitForTimeout(900);
     const litVariation = await page.locator('.pattern-note.sounding').getAttribute('data-scope').catch(() => null);

@@ -13,6 +13,32 @@ export const tunings = [
   ['bati-lydian', 'Bati (Lydian)', 'ባቲ', [0, 4, 6, 7, 11, 12], 0, 'ባቲ ሊድያን', '2 · 1 · ½ · 2 · ½'],
 ].map(([id, name, am, offsets, root, bookName, intervals], index) => ({ id, number: index + 1, name, am, offsets, root, bookName, intervals }));
 
+// Letter names exactly as the textbook's 12-key tables print them (one row per string-1 note,
+// C to B, strings 1-6; "#" = sharp, "b" = flat). Pitches are set by `offsets`; these rows only
+// decide how each note is spelled. null = the printed row is ambiguous, so the generic spelling is used
+// (B row of Bati Major p.73 prints "bE", "bG", "bB"; B row of Ambassel p.80 prints "bG").
+// Tizita Minor in C follows the p.88 diagram and p.120 chart (Eb, Ab); its p.89 table row prints D#, G#.
+const bookRows = {
+  'tizita-major': ['C D E G A C', 'C# D# F G# A# C#', 'D E F# A B D', 'Eb F G Bb C Eb', 'E F# G# B C# E', 'F G A C D F', 'F# G# A# C# D# F#', 'G A B D E G', 'Ab Bb C Eb F Ab', 'A B C# E F# A', 'Bb C D F G Bb', 'B C# D# F# G# B'],
+  'anchihoye': ['C C# F F# A C', 'C# D F# G A# C#', 'D D# G G# B D', 'Eb E Ab A C Eb', 'E F A A# C# E', 'F F# A# B D F', 'F# G B C D# F#', 'G G# C C# E G', 'Ab A Db D F Ab', 'A A# D D# F# A', 'Bb B Eb E G Bb', 'B C E F G# B'],
+  'bati': ['C E F G B C', 'C# F F# G# C C#', 'D F# G A C# D', 'Eb G Ab Bb D Eb', 'E G# A B D# E', 'F A A# C E F', 'F# A# B C# F F#', 'G B C D F# G', 'Ab C Db Eb G Ab', 'A C# D E G# A', 'Bb D Eb F A Bb', null],
+  'ambassel': ['C C# F G G# C', 'C# D F# G# A C#', 'D D# G A A# D', 'Eb E Ab Bb B Eb', 'E F A B C E', 'F F# A# C C# F', 'F# G B C# D F#', 'G G# C D D# G', 'Ab A Db Eb E Ab', 'A A# D E F A', 'Bb B Eb F Gb Bb', null],
+  'tizita-minor': ['C D Eb G Ab C', 'C# D# E G# A C#', 'D E F A A# D', 'Eb F Gb Bb B Eb', 'E F# G B C E', 'F G G# C C# F', 'F# G# A C# D F#', 'G A A# D D# G', 'Ab Bb B Eb E Ab', 'A B C E F A', 'Bb C Db F Gb Bb', 'B C# D F# G B'],
+  'tizita-second': ['C D F G A# C', 'C# D# F# G# B C#', 'D E G A C D', 'Eb F Ab Bb Db Eb', 'E F# A B D E', 'F G A# C D# F', 'F# G# B C# E F#', 'G A C D F G', 'Ab Bb Db Eb Gb Ab', 'A B D E G A', 'Bb C Eb F Ab Bb', 'B C# E F# A B'],
+  'tizita-third': ['C D# F G# A# C', 'C# E F# A B C#', 'D F G A# C D', 'Eb Gb Ab B Db Eb', 'E G A C D E', 'F G# A# C# D# F', 'F# A B D E F#', 'G A# C D# F G', 'Ab B Db E Gb Ab', 'A C D F G A', 'Bb Db Eb Gb Ab Bb', 'B D E G A B'],
+  'ambassel-mix': ['C D F G A C', 'C# D# F# G# A# C#', 'D E G A B D', 'Eb F Ab Bb C Eb', 'E F# A B C# E', 'F G A# C D F', 'F# G# B C# D# F#', 'G A C D E G', 'Ab Bb Db Eb F Ab', 'A B D E F# A', 'Bb C Eb F G Bb', 'B C# E F# G# B'],
+  'bati-minor': ['C D# F G A# C', 'C# E F# G# B C#', 'D F G A C D', 'Eb Gb Ab Bb Db Eb', 'E G A B D E', 'F G# A# C D# F', 'F# A B C# E F#', 'G A# C D F G', 'Ab B Db Eb Gb Ab', 'A C D E G A', 'Bb Db Eb F Ab Bb', 'B D E F# A B'],
+  'bati-lydian': ['C E F# G B C', 'C# F G G# C C#', 'D F# G# A C# D', 'Eb G A Bb D Eb', 'E G# A# B D# E', 'F A B C E F', 'F# A# C C# F F#', 'G B C# D F# G', 'Ab C D Eb G Ab', 'A C# D# E G# A', 'Bb D E F A Bb', 'B D# F F# A# B'],
+};
+const genericNames = ['C', 'C♯', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B'];
+const display = (name) => name.replace('#', '♯').replace(/^([A-G])b$/, '$1♭');
+// The six string names of `tuning` with string 1 on pitch class `key`, spelled as in the book.
+export function qenetLetters(tuning, key) {
+  const pc = ((key % 12) + 12) % 12;
+  const row = bookRows[tuning.id]?.[pc];
+  return row ? row.split(' ').map(display) : tuning.offsets.map((offset) => genericNames[(pc + offset) % 12]);
+}
+
 export const routine = [
   { id: 'tune', title: 'Tune & orient', minutes: 3, icon: 'sliders', description: 'Play strings 1–6 slowly. Listen for a clear tone and let the octave ring.', tool: 'tuning' },
   { id: 'voice', title: 'Warm up your voice', minutes: 4, icon: 'wave', description: 'Relax your jaw and shoulders. Hum gently, then sing “la” in a comfortable range.', tool: 'ear' },

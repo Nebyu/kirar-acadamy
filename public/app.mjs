@@ -1,4 +1,4 @@
-import { lessons, routine, tunings } from './catalog.mjs';
+import { lessons, qenetLetters, routine, tunings } from './catalog.mjs';
 import { enableSound, frequency, noteName, noteNames, pitchClass, playClick, playNote, playTestTone, reportSoundError, setClickLevel, soundEvents, soundStatus, stopNotes, suspendSound, unlockAudio } from './sound.mjs';
 import { lessonLines, lessonMove } from './lesson-links.mjs';
 import { nearestString, startTuner, stopTuner, tunerActive } from './tuner.mjs';
@@ -78,6 +78,9 @@ let logId;
 
 const selectedTuning = () => tunings.find((tuning) => tuning.id === tuningId) || tunings[0];
 const pitches = () => selectedTuning().offsets.map((offset) => (octave + 1) * 12 + key + offset);
+// String names spelled as in the book's 12-key table for the selected qenet and key.
+const stringNames = () => qenetLetters(selectedTuning(), key);
+const stringNoteName = (index) => `${stringNames()[index]}${Math.floor(pitches()[index] / 12) - 1}`;
 const lessonsDone = () => new Set(entries.filter((entry) => entry.kind === 'lesson').map((entry) => entry.item));
 const todaySteps = () => new Set(entries.filter((entry) => entry.kind === 'step' && entry.day === dayKey()).map((entry) => entry.item.split(':')[1]));
 const minutesTotal = () => entries.reduce((total, entry) => total + entry.minutes, 0);
@@ -280,7 +283,7 @@ function lessonDetail(lesson) {
   const tempo = marks.tempo || lesson.bpm;
   const qenet = lesson.qenet && tunings.find((item) => item.id === lesson.qenet);
   const qenetKey = qenet && tuningId === qenet.id ? key : qenet?.root;
-  const letters = qenet ? qenet.offsets.map((offset) => pitchClass(qenetKey + offset)).join(' ') : '';
+  const letters = qenet ? qenetLetters(qenet, qenetKey).join(' ') : '';
   const focus = lesson.focus.map((instruction, index) => qenet && index === 0 ? `Tune your krar to ${qenet.name} (${am(qenet.am)}) in ${noteNames[qenetKey]}: strings 1–6 are ${letters}. Use the tuner on the Tuning page, string by string.` : instruction);
   const groups = (pattern, scope) => pattern.split(' ').map((group) => `<span class="pattern-group">${[...group].map((note) => `<span class="pattern-note"${scope ? ` data-scope="${scope}"` : ''}>${note}</span>`).join('')}</span>`).join('');
   const variations = lesson.variations ? `<ol class="variation-list">${lesson.variations.map((variation, index) => { const ticked = marks.variations.includes(variation.id); return `<li class="variation${ticked ? ' ticked' : ''}"><div class="variation-head"><strong>${String(index + 1).padStart(2, '0')} · ${variation.name}</strong><button type="button" class="button-icon small-play" data-action="play-variation" data-id="${index}" aria-label="Play ${variation.name}">${icon('play', 14)}</button><label class="check-label"><input type="checkbox" data-variation="${variation.id}"${ticked ? ' checked' : ''}> Clean</label></div><div class="notation pattern" aria-label="${variation.name}, numbered pattern">${groups(variation.pattern, `v${index}`)}</div></li>`; }).join('')}</ol><p class="quiet variation-count" id="variation-count">${marks.variations.length} of ${lesson.variations.length} variations clean</p>` : `<div class="notation pattern" aria-label="Numbered practice exercise">${groups(lesson.pattern, 'main')}</div>`;
@@ -350,7 +353,7 @@ function pianoKeys() {
 function tunerPanel(tuning) {
   const on = tunerActive();
   return `<section class="panel padded tuner-panel" id="tuner-tool"><div class="section-label">${box('wave', 'green-box')}<div><p class="eyebrow">MICROPHONE TUNER</p><h2>Tune your krar</h2></div></div>
-    <p class="quiet">${tuning.name} (${am(tuning.am)}) in ${noteNames[key]}: ${pitches().map((pitch, index) => `${index + 1} = ${pitchClass(pitch)}`).join(' · ')}. Pluck one string near the microphone. The sound stays on this device and is never recorded or sent.</p>
+    <p class="quiet">${tuning.name} (${am(tuning.am)}) in ${noteNames[key]}: ${stringNames().map((name, index) => `${index + 1} = ${name}`).join(' · ')}. Pluck one string near the microphone. The sound stays on this device and is never recorded or sent.</p>
     <div class="tuner-strings" role="group" aria-label="String to tune">${[-1, 0, 1, 2, 3, 4, 5].map((index) => `<button type="button" class="tuner-choice${tunerString === index ? ' active' : ''}" data-action="tuner-string" data-id="${index}" aria-pressed="${tunerString === index}">${index < 0 ? 'Auto' : index + 1}</button>`).join('')}</div>
     <div class="tuner-readout"><div class="tuner-meter" aria-hidden="true"><i class="tuner-centre"></i><span class="tuner-needle" id="tuner-needle"></span></div><p class="tuner-note" id="tuner-note">${on ? 'Listening…' : '—'}</p><p class="quiet" id="tuner-hint" aria-live="polite">${on ? 'Pluck a string and let it ring.' : 'Start the tuner, then pluck a string.'}</p></div>
     <div class="actions"><button type="button" class="button ${on ? 'button-outline' : 'button-primary'}" data-action="tuner-toggle">${icon(on ? 'stop' : 'volume', 16)} ${on ? 'Stop tuner' : 'Start tuner'}</button></div></section>`;
@@ -369,7 +372,7 @@ function showTuning(reading) {
   needle.style.setProperty('--cents', Math.max(-50, Math.min(50, cents)));
   needle.classList.add('live');
   needle.classList.toggle('good', good);
-  note.textContent = `String ${match.string + 1} · ${pitchClass(strings[match.string])} · ${cents > 0 ? '+' : ''}${cents} cents`;
+  note.textContent = `String ${match.string + 1} · ${stringNames()[match.string]} · ${cents > 0 ? '+' : ''}${cents} cents`;
   hint.textContent = good ? 'In tune.' : cents < 0 ? `Flat${cents < -50 ? ' by a lot' : ''}: tighten the string a little.` : `Sharp${cents > 50 ? ' by a lot' : ''}: loosen the string a little.`;
 }
 
@@ -392,11 +395,11 @@ function tuningPage() {
   return `${heading('THE TUNING STUDIO', `Tuning <span class="title-am">${am('ቅኝት')}</span>`, 'Set a qenet, hear the six strings and find the same pitches on the piano.')}
     <section class="panel padded tuning-controls"><div class="section-label">${box('sliders')}<div><p class="eyebrow">YOUR INSTRUMENT</p><h2>Choose a qenet</h2></div></div><div class="settings tuning-settings"><label>Qenet (tuning)<select id="tuning-select">${tunings.map((item) => `<option value="${item.id}"${picked(item.id === tuningId)}>${item.number}. ${item.am} · ${item.name}</option>`).join('')}</select></label><label>Key<select id="key-select">${noteNames.map((name, index) => `<option value="${index}"${picked(key === index)}>${name}</option>`).join('')}</select></label><label>Octave<select id="octave-select">${[2,3,4,5].map((value) => `<option${picked(octave === value)}>${value}</option>`).join('')}</select></label><label>String sound<select id="voice-select"><option value="krar"${picked(voice === 'krar')}>Krar-like</option><option value="piano"${picked(voice === 'piano')}>Piano-like</option></select></label></div><p class="quiet">Choosing a qenet sets the textbook’s default key. Reference pitches are equal-tempered; for a physical krar, use a safe register and take guidance from a teacher.</p></section>
     ${tunerPanel(tuning)}
-    <div class="instrument-grid"><section class="panel padded krar-panel"><div class="section-label">${box('music')}<div><p class="eyebrow">${am(tuning.am)}</p><h2>Six-string krar</h2></div></div><p class="quiet">Tap a string or use keyboard numbers 1–6.</p><div class="strings">${pitches().map((pitch, index) => `<button type="button" class="string" data-action="string-note" data-id="${index}" aria-label="String ${index + 1}: ${noteName(pitch)}"><span class="string-number">${index + 1}</span><span class="string-wire"></span><strong>${noteName(pitch)}</strong></button>`).join('')}</div><div class="actions"><button type="button" class="button button-primary" data-action="play-scale">${icon('play', 16)} Play scale</button><button class="button button-icon" type="button" aria-label="Stop playback" data-action="stop">${icon('stop', 17)}</button></div></section>
+    <div class="instrument-grid"><section class="panel padded krar-panel"><div class="section-label">${box('music')}<div><p class="eyebrow">${am(tuning.am)}</p><h2>Six-string krar</h2></div></div><p class="quiet">Tap a string or use keyboard numbers 1–6.</p><div class="strings">${pitches().map((pitch, index) => `<button type="button" class="string" data-action="string-note" data-id="${index}" aria-label="String ${index + 1}: ${stringNoteName(index)}"><span class="string-number">${index + 1}</span><span class="string-wire"></span><strong>${stringNoteName(index)}</strong></button>`).join('')}</div><div class="actions"><button type="button" class="button button-primary" data-action="play-scale">${icon('play', 16)} Play scale</button><button class="button button-icon" type="button" aria-label="Stop playback" data-action="stop">${icon('stop', 17)}</button></div></section>
     <section class="panel padded piano-panel"><div class="section-label">${box('piano')}<div><p class="eyebrow">PITCH REFERENCE</p><h2>Interactive piano</h2></div></div><p class="quiet">Gold dots mark pitches in the selected qenet. Swipe for higher notes.</p><div class="piano-scroll" tabindex="0" aria-label="Scrollable two-octave piano"><div class="piano-board">${pianoKeys()}</div></div><p id="piano-reading" class="quiet" aria-live="polite">Tap a key to hear its pitch. Reference: A4 = 440 Hz.</p></section></div>
     <section class="panel padded ear-panel" id="ear-tool"><div class="section-label">${box('wave', 'green-box')}<div><p class="eyebrow">EAR & VOICE</p><h2>Find the mystery string</h2></div></div><p>Listen, hum the note softly, then choose the string you heard.</p><div class="actions"><button type="button" class="button button-primary" data-action="ear-new">${icon('volume', 17)} New mystery note</button><button type="button" class="button button-outline" data-action="ear-repeat">Hear again</button></div><div class="quiz-answers">${pitches().map((pitch, index) => `<button class="button button-outline" type="button" data-action="ear-answer" data-id="${index}" aria-label="Guess string ${index + 1}">${index + 1}</button>`).join('')}</div><p class="quiet" id="quiz-status" aria-live="polite">${quizMessage || 'Start with a mystery note.'}</p></section>
     <section class="panel padded recap" id="qenet-recap"><div class="section-label">${box('book')}<div><p class="eyebrow">${am('የቅኝቶች ማጠቃለያ')}</p><h2>Qenet recap</h2></div></div><p class="quiet">All ten qenet from Tizita Major. Steps are in whole tones between strings 1–6.</p>
-      <div class="recap-table" role="table">${tunings.map((item) => `<button type="button" class="recap-row${item.id === tuningId ? ' current' : ''}" data-action="recap-tuning" data-id="${item.id}" role="row"><span role="cell">${item.number}</span><strong role="cell">${am(item.am)}<small>${item.name}</small></strong><span role="cell" class="recap-steps">${item.intervals}</span><span role="cell" class="recap-notes">${item.offsets.map((offset) => pitchClass(item.root + offset)).join(' ')}</span></button>`).join('')}</div></section>`;
+      <div class="recap-table" role="table">${tunings.map((item) => `<button type="button" class="recap-row${item.id === tuningId ? ' current' : ''}" data-action="recap-tuning" data-id="${item.id}" role="row"><span role="cell">${item.number}</span><strong role="cell">${am(item.am)}<small>${item.name}</small></strong><span role="cell" class="recap-steps">${item.intervals}</span><span role="cell" class="recap-notes">${qenetLetters(item, item.root).join(' ')}</span></button>`).join('')}</div></section>`;
 }
 
 function progressPage() {
@@ -763,7 +766,7 @@ document.addEventListener('click', async (event) => {
   } else if (action === 'ear-answer') {
     if (quizTarget === null) { updateQuiz('Choose “New mystery note” to start.'); return; }
     if (quizTarget === Number(id)) {
-      updateQuiz(`Correct! String ${quizTarget + 1} is ${noteName(pitches()[quizTarget])}.`);
+      updateQuiz(`Correct! String ${quizTarget + 1} is ${stringNoteName(quizTarget)}.`);
       quizTarget = null;
     } else updateQuiz('Not quite. Hear the mystery note again and try another string.');
   }

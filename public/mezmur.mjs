@@ -1,7 +1,7 @@
 // Mezmur library views and the numbered-notation melody player.
-import { libraryUrl, tunings } from './catalog.mjs';
+import { libraryUrl, qenetLetters, tunings } from './catalog.mjs';
 import { MelodyPlayer, RAMP_STEP, assignPitches, buildEvents, effectiveBpm, parseNotation } from './melody.mjs';
-import { noteName, pitchClass, playNote, enableSound, soundEvents } from './sound.mjs';
+import { playNote, enableSound, soundEvents } from './sound.mjs';
 import { favorites, mezmurHistory, playerPrefs, recordMezmurPractice, savePlayerPrefs, saveSongPrefs, songPrefs, toggleFavorite } from './store.mjs';
 
 let library = null;
@@ -106,7 +106,9 @@ function tuningStrip(entry, prefs) {
   const tuning = entry.tuning;
   if (!tuning) return '';
   const base = ((prefs?.octave ?? 4) + 1) * 12 + (tuning.rootPitchClass || 0) + (prefs?.transpose || 0);
-  return `<div class="tuning-strip" aria-label="Six-string tuning">${tuning.offsets.map((offset, index) => `<button type="button" class="tune-string" data-action="song-string" data-id="${base + offset}" aria-label="String ${index + 1}, ${noteName(base + offset)}"><b>${index + 1}</b><span>${prefs?.transpose ? pitchClass(base + offset) : tuning.letters[index]}</span></button>`).join('')}</div>`;
+  // Transposed keys use the book's 12-key table spelling; the book key keeps the chart letters.
+  const names = prefs?.transpose ? qenetLetters({ ...tuning, id: entry.qenet }, base) : tuning.letters;
+  return `<div class="tuning-strip" aria-label="Six-string tuning">${tuning.offsets.map((offset, index) => `<button type="button" class="tune-string" data-action="song-string" data-id="${base + offset}" aria-label="String ${index + 1}, ${names[index]}${Math.floor((base + offset) / 12) - 1}"><b>${index + 1}</b><span>${names[index]}</span></button>`).join('')}</div>`;
 }
 
 const speeds = [1, 0.9, 0.75, 0.6, 0.5];

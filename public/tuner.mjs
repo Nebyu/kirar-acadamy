@@ -91,16 +91,30 @@ export async function startTuner(onReading) {
   source.connect(analyser);
   const buffer = new Float32Array(analyser.fftSize);
   recent.length = 0;
+  // ~20 readings a second. A short median (3) removes single-frame glitches without
+  // the lag of a long window, and a jump of more than 60 cents (a new pluck or a
+  // different string) clears it so the readout follows the new note at once.
   timer = setInterval(() => {
     if (!analyser) return;
     analyser.getFloatTimeDomainData(buffer);
+    const level = inputLevel(buffer);
     const reading = detectPitch(buffer, context.sampleRate);
-    if (!reading) { recent.length = 0; onReading(null); return; }
+    if (!reading || reading.clarity < 0.6) { recent.length = 0; onReading(null, level); return; }
+    const last = recent[recent.length - 1];
+    if (last && Math.abs(1200 * Math.log2(reading.hz / last)) > 60) recent.length = 0;
     recent.push(reading.hz);
-    if (recent.length > 5) recent.shift();
+    if (recent.length > 3) recent.shift();
     const sorted = [...recent].sort((first, second) => first - second);
-    onReading({ hz: sorted[Math.floor(sorted.length / 2)], clarity: reading.clarity });
-  }, 90);
+    onReading({ hz: sorted[Math.floor(sorted.length / 2)], clarity: reading.clarity, steady: recent.length === 3 }, level);
+  }, 50);
+}
+
+// Loudness of a buffer on a 0–1 scale (-60 dBFS to -10 dBFS), for the input meter.
+export function inputLevel(buffer) {
+  let energy = 0;
+  for (let index = 0; index < buffer.length; index += 1) energy += buffer[index] * buffer[index];
+  const rms = Math.sqrt(energy / buffer.length);
+  return rms > 0 ? Math.max(0, Math.min(1, (20 * Math.log10(rms) + 60) / 50)) : 0;
 }
 
 export function stopTuner() {
@@ -113,4 +127,11 @@ export function stopTuner() {
   context = undefined;
   try { if (navigator.audioSession && previousSession) navigator.audioSession.type = previousSession; } catch {}
   previousSession = undefined;
+}
+
+// How far a reading is from its target: 'good' within ±5 cents (the lock-in band),
+// 'near' within ±15, 'off' within ±50 and 'far' beyond the dial.
+export function centsZone(cents) {
+  const size = Math.abs(cents);
+  return size <= 5 ? 'good' : size <= 15 ? 'near' : size <= 50 ? 'off' : 'far';
 }

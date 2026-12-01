@@ -1,15 +1,17 @@
+// The ten qenet systems, verified against the krar textbook's interval formulas,
+// 12-key tables and its letter chart. `root` is the book's default pitch class for string 1.
 export const tunings = [
-  ['tizita-major', 'Tizita Major', 'ትዝታ ማዠር', [0, 2, 4, 7, 9, 12]],
-  ['anchihoye', 'Anchihoye Lene', 'አንቺ ሆዬ ለኔ', [0, 1, 5, 6, 9, 12]],
-  ['bati', 'Bati Major', 'ባቲ', [0, 4, 5, 7, 11, 12]],
-  ['ambassel', 'Ambassel', 'አምባሰል', [0, 1, 5, 7, 8, 12]],
-  ['tizita-minor', 'Tizita Minor', 'ትዝታ ማይነር', [0, 2, 3, 7, 8, 12]],
-  ['tizita-second', 'Tizita 2nd', 'ትዝታ 2ኛ', [0, 2, 5, 7, 10, 12]],
-  ['tizita-third', 'Tizita 3rd', 'ትዝታ 3ኛ', [0, 3, 5, 8, 10, 12]],
-  ['ambassel-mix', 'Ambassel Mixolydian', 'አምባሰል ሚክሶሊዲያን', [0, 2, 5, 7, 9, 12]],
-  ['bati-minor', 'Bati Minor', 'ባቲ ማይነር', [0, 3, 5, 7, 10, 12]],
-  ['bati-lydian', 'Bati Lydian', 'ባቲ ሊዲያን', [0, 4, 6, 7, 11, 12]],
-].map(([id, name, am, offsets]) => ({ id, name, am, offsets }));
+  ['tizita-major', 'Tizita Major', 'ትዝታ ማዠር', [0, 2, 4, 7, 9, 12], 0, 'የዓለምን በደል', '1 · 1 · 1½ · 1 · 1½'],
+  ['anchihoye', 'Selechernetih (Anchihoye Lene)', 'ስለቸርነትህ', [0, 1, 5, 6, 9, 12], 0, 'አንቺ ሆዬ ለኔ', '½ · 2 · ½ · 1½ · 1½'],
+  ['bati', 'Bati Major', 'ባቲ ማዠር', [0, 4, 5, 7, 11, 12], 0, 'ሐዘነ ልቡና', '2 · ½ · 1 · 2 · ½'],
+  ['ambassel', 'Ambassel', 'አምባሰል', [0, 1, 5, 7, 8, 12], 0, 'ቤተ ስብሐት', '½ · 2 · 1 · ½ · 2'],
+  ['tizita-minor', 'Tizita Minor', 'ትዝታ ማይነር', [0, 2, 3, 7, 8, 12], 0, 'ንኡስ የዓለምን በደል', '1 · ½ · 2 · ½ · 2'],
+  ['tizita-second', 'Tizita 2nd (Dorian)', 'ትዝታ 2nd', [0, 2, 5, 7, 10, 12], 2, 'አንቺ ሆዬ ዶርያን', '1 · 1½ · 1 · 1½ · 1'],
+  ['tizita-third', 'Tizita 3rd (Phrygian)', 'ትዝታ 3rd', [0, 3, 5, 8, 10, 12], 4, 'ትዝታ 3ኛ', '1½ · 1 · 1½ · 1 · 1'],
+  ['ambassel-mix', 'Ambassel (Mixolydian)', 'አምባሰል', [0, 2, 5, 7, 9, 12], 7, 'አምባሰል ሜክሶሊድያን', '1 · 1½ · 1 · 1 · 1½'],
+  ['bati-minor', 'Bati Minor', 'ባቲ ማይነር', [0, 3, 5, 7, 10, 12], 9, 'ባቲ ማይነር', '1½ · 1 · 1 · 1½ · 1'],
+  ['bati-lydian', 'Bati (Lydian)', 'ባቲ', [0, 4, 6, 7, 11, 12], 0, 'ባቲ ሊድያን', '2 · 1 · ½ · 2 · ½'],
+].map(([id, name, am, offsets, root, bookName, intervals], index) => ({ id, number: index + 1, name, am, offsets, root, bookName, intervals }));
 
 export const routine = [
   { id: 'tune', title: 'Tune & orient', minutes: 3, icon: 'sliders', description: 'Play strings 1–6 slowly. Listen for a clear tone and let the octave ring.', tool: 'tuning' },
@@ -17,7 +19,7 @@ export const routine = [
   { id: 'fingers', title: 'Build finger independence', minutes: 5, icon: 'music', description: 'Alternate strings 3–4 and 4–5 at an easy pace. Rest whenever you feel tension.', tool: 'lesson:finger-pairs' },
   { id: 'rhythm', title: 'Find a steady pulse', minutes: 5, icon: 'clock', description: 'Count four beats aloud as you pluck. Listen for even spacing, not speed.', tool: 'lesson:steady-pulse' },
   { id: 'melody', title: 'Listen, play & sing', minutes: 6, icon: 'book', description: 'Play one short phrase, hum it back, then try singing it while you pluck.', tool: 'lesson:sing-and-play' },
-  { id: 'mezmur', title: 'Study one mezmur phrase', minutes: 5, icon: 'music', description: 'Read the string numbers, then use a trusted singer or recording for the phrasing.', tool: 'library' },
+  { id: 'mezmur', title: 'Study one mezmur phrase', minutes: 5, icon: 'music', description: 'Open a mezmur, play its melody slowly, then sing along while you read the string numbers.', tool: 'library' },
   { id: 'reflect', title: 'Cool down & reflect', minutes: 2, icon: 'chart', description: 'Rest your hands. Name one thing that improved and one thing to revisit tomorrow.' },
 ];
 
@@ -36,18 +38,5 @@ export const lessons = [
   { id: 'accompaniment', level: 'Advanced', title: 'Accompany a congregation', description: 'Support the singing without crowding it.', bpm: 65, pattern: '1--- 5--- 1--- 1---', focus: ['Ask the group leader which key and version they sing, and when accompaniment is appropriate.', 'Give a clear starting pitch. Rehearse a sparse pulse under the singers and leave space for breaths.', 'Follow the lead singer’s cues rather than imposing the practice tempo. Review one verse together.'] },
 ];
 
-const notebook = 'Supplied krar teaching-book transcription';
-const churchArchive = 'https://ethiopianorthodox.org/churchmusic/mezmuretewhedo/series.html';
-
-export const songs = [
-  { id: 'hager-alen', am: 'ሀገር አለን', title: 'Hager Alen', tuning: 'bati-lydian', source: `${notebook}, p. 115`, lang: 'am', lyricStatus: 'partial', lyricSource: notebook, lyrics: 'ሀገር አለን እኛ በሰማያት ርስት አለን በሰማያት\nአምላካችን እኛ በሰማያት', notation: '5111 445151 12343 432334\n5111 445151 12343 43221 2323 3\n4151 15432 2321 23245\n1323 43254_ 4151 234151_\nRepeat the preceding two lines twice.\n4441 51 5154334\n222434 343211 1_\n4441 51 5154334\n222434 3432151 1_ /2/' },
-  { id: 'selam-leki', am: 'ሰላም ለኪ', title: 'Selam Leki', tuning: 'tizita-third', source: `${notebook}, p. 101`, lang: 'gez', lyricStatus: 'partial', lyricSource: notebook, lyrics: 'ሰላም ለኪ እንዘ ንሰግድ ንብለኪ\nማርያም እምነ ንስተበቁዓኪ', notation: '332151 1_ 412332 234 4_\n2345 1232 2_ 41232151 1_\n12321232 2_ 3433 333 3_\n42451 111 451_ 2345444 4_\n45345 1232 2_ 41232151 1_ 412321234 33 333', recordingCredit: 'Ethiopian Orthodox Tewahedo Church · Mezmur Ze Tinsae', link: 'https://www.ethiopianorthodox.org/churchmusic/zema%20timehert%20bet/mezmur%20ze%20tinsae.html', audio: 'https://www.ethiopianorthodox.org/churchmusic/zema%20timehert%20bet/mahlet%20yared/6%20aququam%20zemezmur%20zetekle/45%20%20mezmrur%20zefasika/0%20%20ztinae%20beal.mp3' },
-  { id: 'esey-nega', am: 'እሰይ ነጋ', title: 'Esey Nega', tuning: 'tizita-second', source: `${notebook}, pp. 95–96`, lang: 'am', lyricStatus: 'partial', lyricSource: notebook, lyrics: 'እሰይ ነጋ /2/ ለማመስገንህ ነው', notation: '32154 15431 1212 222 2_\n234554 123454 234554 1212 22 2_\n345115 123454\n345115 1212 22 2_\nRepeat the last two lines twice.', recordingCredit: 'Liqe Mezemran Tewodros Yosef · Mahtot Tube', link: 'https://www.youtube.com/watch?v=Gu_88l0yQvM', video: 'Gu_88l0yQvM' },
-  { id: 'yemitsema', am: 'የምትሰማ', title: 'Yemitsema', tuning: 'tizita-minor', source: `${notebook}, pp. 88–89`, notation: '1511 234154 4_\n1511 123432 2_\n1511 234154 4_\n15431 5123232 2 15431 512121 1' },
-  { id: 'yehenen-gubae', am: 'ይህንን ጉባኤ', title: 'Yehenen Gubae', tuning: 'tizita-major', source: `${notebook}, p. 57`, notation: '4112 3332 4555 4544 4_ /2/\n4434 332 4434332 251 244 4_\n4434 332 4434332 251 111' },
-  { id: 'egziabher-yimesgen', am: 'እግዚአብሔር ይመስገን', title: 'Egziabher Yimesgen', tuning: 'tizita-major', source: `${notebook}, p. 57`, notation: '24 1 121 1_ 45432454 4_ /2/\n5445 12 344 4_ 5445 12 341 251 111 23_ 3_ እሺ_ /2/' },
-  { id: 'semay-teum', am: 'ሰማይ ጥዑም', title: 'Semay Teum', tuning: 'tizita-third', source: `${notebook}, p. 102 (title reading provisional)`, notation: '2234 4_ 244433 3 2213 333333 3_\n22343 331 451 512 2 /2/ 2213 333333 3_' },
-  { id: 'sebhat', am: 'ስብሐት ለእግዚአብሔር', title: 'Sebhat LeEgziabher', source: 'Ethiopian Orthodox Tewahedo Church · Mezmure Tewahedo, no. 3', link: churchArchive, audio: 'https://ethiopianorthodox.org/churchmusic/mezmuretewhedo/no3/06%20sebhat%20legziabher%20.mp3' },
-  { id: 'medhanealem', am: 'አምላክ መድኃኔ ዓለም', title: 'Amlak Medhane Alem', source: 'Ethiopian Orthodox Tewahedo Church · Mezmure Tewahedo, no. 3', link: churchArchive, audio: 'https://ethiopianorthodox.org/churchmusic/mezmuretewhedo/no3/10%20amlak%20medhanealem.mp3' },
-  { id: 'abetu', am: 'አቤቱ ፈጣሪያችን', title: 'Abetu Fetariyachin', source: 'Ethiopian Orthodox Tewahedo Church · Mezmure Tewahedo, no. 2', link: churchArchive, audio: 'https://ethiopianorthodox.org/churchmusic/mezmuretewhedo/no2/05%20abetu%20fetariachin.mp3' },
-];
+// The mezmur library lives in /data/mezmur-library.json (static JSON, cached offline).
+export const libraryUrl = '/data/mezmur-library.json';

@@ -1,0 +1,6215 @@
+{
+ "schema": "krar-mezmur-library/1",
+ "version": "3.0.0",
+ "generated": "2026-12-01",
+ "notationLegend": {
+  "digits": "Krar string numbers 1–6 (1 = tonic; 6 = octave of 1).",
+  "_": "Token printed underlined in the textbook (shown underlined). The book does not define its rhythmic value; the practice player holds the last note of an underlined group for two pulses.",
+  "/2/": "Repeat mark printed in the book: sing/play the preceding phrase twice (/3/, /4/ = three or four times).",
+  "[bracket ×2]": "Lines joined by a printed bracket with '2': repeat the bracketed lines twice.",
+  "/አዝማች/": "Chorus marker printed beside the notation.",
+  "Amharic syllables in notation (መሸ, መሽ, እሺ)": "Printed as in the book; not played.",
+  "[?] / [gutter]": "Unreadable in the photograph, or hidden in the book binding in every photo.",
+  "spaces": "Phrase groups exactly as spaced in the print."
+ },
+ "rhythmPolicy": "The textbook gives string numbers, groupings, underlines and repeat marks but no note durations. Playback uses a clearly labelled simplified practice rhythm: one pulse per note, underlined group-final notes held two pulses, a half-pulse breath at each line end.",
+ "qenets": [
+  {
+   "id": "tizita-major",
+   "order": 1,
+   "name": "ትዝታ ማዠር",
+   "nameEn": "Tizita Major",
+   "bookName": "የዓለምን በደል ቅኝት",
+   "offsets": [
+    0,
+    2,
+    4,
+    7,
+    9,
+    12
+   ],
+   "letters": [
+    "C",
+    "D",
+    "E",
+    "G",
+    "A",
+    "C"
+   ],
+   "rootPitchClass": 0,
+   "intervals": "1 – 1 – 1½ – 1 – 1½",
+   "counts": {
+    "notated": 5,
+    "completeLyrics": 4,
+    "recommended": 14
+   },
+   "internal": {
+    "pages": "57–63",
+    "section": "6.3.1",
+    "verifiedAgainst": "textbook interval formula, 12-key table and p.120 letter chart"
+   }
+  },
+  {
+   "id": "anchihoye",
+   "order": 2,
+   "name": "ስለቸርነትህ",
+   "nameEn": "Selechernetih (Anchihoye Lene)",
+   "bookName": "ስለቸርነትህ /አንቺ ሆዬ ለኔ/ ቅኝት",
+   "offsets": [
+    0,
+    1,
+    5,
+    6,
+    9,
+    12
+   ],
+   "letters": [
+    "C",
+    "C♯",
+    "F",
+    "F♯",
+    "A",
+    "C"
+   ],
+   "rootPitchClass": 0,
+   "intervals": "½ – 2 – ½ – 1½ – 1½",
+   "counts": {
+    "notated": 5,
+    "completeLyrics": 1,
+    "recommended": 17
+   },
+   "internal": {
+    "pages": "64–71",
+    "section": "6.3.2",
+    "verifiedAgainst": "textbook interval formula, 12-key table and p.120 letter chart"
+   }
+  },
+  {
+   "id": "bati",
+   "order": 3,
+   "name": "ባቲ ማዠር",
+   "nameEn": "Bati Major",
+   "bookName": "ሐዘነ ልቡና /ባቲ ሜጀር/ ቅኝት",
+   "offsets": [
+    0,
+    4,
+    5,
+    7,
+    11,
+    12
+   ],
+   "letters": [
+    "C",
+    "E",
+    "F",
+    "G",
+    "B",
+    "C"
+   ],
+   "rootPitchClass": 0,
+   "intervals": "2 – ½ – 1 – 2 – ½",
+   "counts": {
+    "notated": 4,
+    "completeLyrics": 4,
+    "recommended": 0
+   },
+   "internal": {
+    "pages": "72–78",
+    "section": "6.3.3",
+    "verifiedAgainst": "textbook interval formula, 12-key table and p.120 letter chart"
+   }
+  },
+  {
+   "id": "ambassel",
+   "order": 4,
+   "name": "አምባሰል",
+   "nameEn": "Ambassel",
+   "bookName": "ቤተ ስብሐት /አምባሰል/ ቅኝት",
+   "offsets": [
+    0,
+    1,
+    5,
+    7,
+    8,
+    12
+   ],
+   "letters": [
+    "C",
+    "C♯",
+    "F",
+    "G",
+    "G♯",
+    "C"
+   ],
+   "rootPitchClass": 0,
+   "intervals": "½ – 2 – 1 – ½ – 2",
+   "counts": {
+    "notated": 5,
+    "completeLyrics": 5,
+    "recommended": 15
+   },
+   "internal": {
+    "pages": "79–87",
+    "section": "6.3.4",
+    "verifiedAgainst": "textbook interval formula, 12-key table and p.120 letter chart"
+   }
+  },
+  {
+   "id": "tizita-minor",
+   "order": 5,
+   "name": "ትዝታ ማይነር",
+   "nameEn": "Tizita Minor",
+   "bookName": "ትዝታ ማይነር /ንኡስ የዓለምን በደል/ ቅኝት",
+   "offsets": [
+    0,
+    2,
+    3,
+    7,
+    8,
+    12
+   ],
+   "letters": [
+    "C",
+    "D",
+    "E♭",
+    "G",
+    "A♭",
+    "C"
+   ],
+   "rootPitchClass": 0,
+   "intervals": "1 – ½ – 2 – ½ – 2",
+   "counts": {
+    "notated": 3,
+    "completeLyrics": 2,
+    "recommended": 5
+   },
+   "internal": {
+    "pages": "88–95",
+    "section": "7.1",
+    "verifiedAgainst": "textbook interval formula, 12-key table and p.120 letter chart"
+   }
+  },
+  {
+   "id": "tizita-second",
+   "order": 6,
+   "name": "ትዝታ 2nd",
+   "nameEn": "Tizita 2nd (Dorian)",
+   "bookName": "አንቺ ሆዬ ዶርያን ሞድ /ትዝታ 2nd/",
+   "offsets": [
+    0,
+    2,
+    5,
+    7,
+    10,
+    12
+   ],
+   "letters": [
+    "D",
+    "E",
+    "G",
+    "A",
+    "C",
+    "D"
+   ],
+   "rootPitchClass": 2,
+   "intervals": "1 – 1½ – 1 – 1½ – 1",
+   "counts": {
+    "notated": 3,
+    "completeLyrics": 2,
+    "recommended": 6
+   },
+   "internal": {
+    "pages": "95–99",
+    "section": "7.2",
+    "verifiedAgainst": "textbook interval formula, 12-key table and p.120 letter chart"
+   }
+  },
+  {
+   "id": "tizita-third",
+   "order": 7,
+   "name": "ትዝታ 3rd",
+   "nameEn": "Tizita 3rd (Phrygian)",
+   "bookName": "ትዝታ 3rd",
+   "offsets": [
+    0,
+    3,
+    5,
+    8,
+    10,
+    12
+   ],
+   "letters": [
+    "E",
+    "G",
+    "A",
+    "C",
+    "D",
+    "E"
+   ],
+   "rootPitchClass": 4,
+   "intervals": "1½ – 1 – 1½ – 1 – 1",
+   "counts": {
+    "notated": 2,
+    "completeLyrics": 2,
+    "recommended": 0
+   },
+   "internal": {
+    "pages": "100–102",
+    "section": "7.3",
+    "verifiedAgainst": "textbook interval formula, 12-key table and p.120 letter chart"
+   }
+  },
+  {
+   "id": "ambassel-mix",
+   "order": 8,
+   "name": "አምባሰል",
+   "nameEn": "Ambassel Mixolydian",
+   "bookName": "አምባሰል ሜክሶሊድያን ሞድ",
+   "offsets": [
+    0,
+    2,
+    5,
+    7,
+    9,
+    12
+   ],
+   "letters": [
+    "G",
+    "A",
+    "C",
+    "D",
+    "E",
+    "G"
+   ],
+   "rootPitchClass": 7,
+   "intervals": "1 – 1½ – 1 – 1 – 1½",
+   "counts": {
+    "notated": 3,
+    "completeLyrics": 3,
+    "recommended": 0
+   },
+   "internal": {
+    "pages": "102–108",
+    "section": "7.4",
+    "verifiedAgainst": "textbook interval formula, 12-key table and p.120 letter chart"
+   }
+  },
+  {
+   "id": "bati-minor",
+   "order": 9,
+   "name": "ባቲ ማይነር",
+   "nameEn": "Bati Minor",
+   "bookName": "ባቲ ማይነር ቅኝት",
+   "offsets": [
+    0,
+    3,
+    5,
+    7,
+    10,
+    12
+   ],
+   "letters": [
+    "A",
+    "C",
+    "D",
+    "E",
+    "G",
+    "A"
+   ],
+   "rootPitchClass": 9,
+   "intervals": "1½ – 1 – 1 – 1½ – 1",
+   "counts": {
+    "notated": 3,
+    "completeLyrics": 2,
+    "recommended": 0
+   },
+   "internal": {
+    "pages": "108–113",
+    "section": "7.5",
+    "verifiedAgainst": "textbook interval formula, 12-key table and p.120 letter chart"
+   }
+  },
+  {
+   "id": "bati-lydian",
+   "order": 10,
+   "name": "ባቲ",
+   "nameEn": "Bati Lydian",
+   "bookName": "ባቲ ሊድያን ቅኝት",
+   "offsets": [
+    0,
+    4,
+    6,
+    7,
+    11,
+    12
+   ],
+   "letters": [
+    "C",
+    "E",
+    "F♯",
+    "G",
+    "B",
+    "C"
+   ],
+   "rootPitchClass": 0,
+   "intervals": "2 – 1 – ½ – 2 – ½",
+   "counts": {
+    "notated": 1,
+    "completeLyrics": 1,
+    "recommended": 0
+   },
+   "internal": {
+    "pages": "114–116",
+    "section": "7.6",
+    "verifiedAgainst": "textbook interval formula, 12-key table and p.120 letter chart"
+   }
+  }
+ ],
+ "songs": [
+  {
+   "id": "yehenen-gubae",
+   "number": 1,
+   "title": "ይህንን ጉባኤ",
+   "titleLatin": "Yihenin Gubae",
+   "composer": "",
+   "language": "am",
+   "qenet": "tizita-major",
+   "tuning": {
+    "offsets": [
+     0,
+     2,
+     4,
+     7,
+     9,
+     12
+    ],
+    "letters": [
+     "C",
+     "D",
+     "E",
+     "G",
+     "A",
+     "C"
+    ],
+    "rootPitchClass": 0,
+    "strings": "1–6, string 6 = octave of string 1"
+   },
+   "lyrics": [
+    {
+     "part": "verse",
+     "lines": [
+      "ይህንን ጉባኤ ባርክልን ጌታችን /2/",
+      "ሰላም ስጠን ፍቅርን ስጠን ዛሬ ለሁላችን /2/"
+     ]
+    }
+   ],
+   "lyricsStatus": "complete",
+   "notation": [
+    "4112 3332 4555 4544 4_ /2/",
+    "4434 332 4434332 251 244 4_",
+    "4434 332 4434332 251 111"
+   ],
+   "notationStatus": "complete",
+   "alignment": "Notation and lyrics are printed as separate blocks; the book gives no syllable-by-syllable alignment. Notation normally covers the first lyric block (chorus) and verses reuse it.",
+   "rhythm": "not-specified-in-source",
+   "verification": {
+    "status": "verified",
+    "issues": [],
+    "checkedAgainst": "scan",
+    "duplicatePhotosCompared": true
+   },
+   "collection": "library",
+   "internal": {
+    "book": "የክራር መማሪያ መጽሐፍ (ዳዊት በገና የዜማ መሣሪያዎች ማሠልጠኛ ማዕከል)",
+    "section": "6.3.1",
+    "pages": "57",
+    "images": [
+     "002",
+     "003"
+    ],
+    "notes": ""
+   }
+  },
+  {
+   "id": "egziabher-yimesgen",
+   "number": 2,
+   "title": "እግዚአብሔር ይመስገን",
+   "titleLatin": "Egziabher Yimesgen",
+   "composer": "",
+   "language": "am",
+   "qenet": "tizita-major",
+   "tuning": {
+    "offsets": [
+     0,
+     2,
+     4,
+     7,
+     9,
+     12
+    ],
+    "letters": [
+     "C",
+     "D",
+     "E",
+     "G",
+     "A",
+     "C"
+    ],
+    "rootPitchClass": 0,
+    "strings": "1–6, string 6 = octave of string 1"
+   },
+   "lyrics": [
+    {
+     "part": "verse",
+     "lines": [
+      "እግዚአብሔር ይመስገን /2/",
+      "ለዚህ ያደረሰን /2/ እግዚአብሔር ይመስገን/2/"
+     ]
+    }
+   ],
+   "lyricsStatus": "complete",
+   "notation": [
+    "24 1 121 1_ 45432454 4_ /2/",
+    "5445 12 344 4_ 5445 12 341 251 111 23_ 3_ እሺ_ /2/"
+   ],
+   "notationStatus": "complete",
+   "alignment": "Notation and lyrics are printed as separate blocks; the book gives no syllable-by-syllable alignment. Notation normally covers the first lyric block (chorus) and verses reuse it.",
+   "rhythm": "not-specified-in-source",
+   "verification": {
+    "status": "verified",
+    "issues": [],
+    "checkedAgainst": "scan",
+    "duplicatePhotosCompared": true
+   },
+   "collection": "library",
+   "internal": {
+    "book": "የክራር መማሪያ መጽሐፍ (ዳዊት በገና የዜማ መሣሪያዎች ማሠልጠኛ ማዕከል)",
+    "section": "6.3.1",
+    "pages": "57",
+    "images": [
+     "002",
+     "003"
+    ],
+    "notes": "Underline spans '23 3 እሺ' at end of line 2."
+   }
+  },
+  {
+   "id": "mz-03",
+   "number": 3,
+   "title": "የፍቅር እናት",
+   "titleLatin": "YeFiqir Enat",
+   "composer": "ሊቀ መዘምራን ቴዎድሮስ ዮሴፍ",
+   "language": "am",
+   "qenet": "tizita-major",
+   "tuning": {
+    "offsets": [
+     0,
+     2,
+     4,
+     7,
+     9,
+     12
+    ],
+    "letters": [
+     "C",
+     "D",
+     "E",
+     "G",
+     "A",
+     "C"
+    ],
+    "rootPitchClass": 0,
+    "strings": "1–6, string 6 = octave of string 1"
+   },
+   "lyrics": [
+    {
+     "part": "chorus",
+     "lines": [
+      "የፍቅር እናት የሰላም/2/"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "ይናፍቀኛል ስምሽን ሳልጠራው ስቀር ማርያም",
+      "በሕይወቴ ውስጥ በኑሮዬ ቅደሚ ከፊት ከኋላዬ",
+      "ተደላደለ ልቤ አንቺ አለሽና ካጠገቤ"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "ምኞቴም ይሥመር ድብቅ ሕልሜ ልለፍ ወጀቡን ተቋቁሜ",
+      "የጌታዬ እናት ነሽ ኃይልን ያደርጋል ጸሎትሽ",
+      "እንዴት እቀራለሁ ከመንገዱ አደራ እናቴ አስቢኝ",
+      "ለሚያስጨንቀኝ ጠላት ለሚያሳድደኝ አትስጪኝ"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "ትላንትም ዛሬም አመስጋኝ ነኝ የለም ለነገ የሚያስፈራኝ",
+      "ሜዳ ይሆናል ተራራ ልጅሽ ስላለ ከኛ ጋራ"
+     ]
+    }
+   ],
+   "lyricsStatus": "complete",
+   "notation": [
+    "32345 5111 451_ 122 33 2154 4_",
+    "45511 15 44412 51 111 451_",
+    "32345 43215 451 መሸ"
+   ],
+   "notationStatus": "complete",
+   "alignment": "Notation and lyrics are printed as separate blocks; the book gives no syllable-by-syllable alignment. Notation normally covers the first lyric block (chorus) and verses reuse it.",
+   "rhythm": "not-specified-in-source",
+   "verification": {
+    "status": "verified",
+    "issues": [],
+    "checkedAgainst": "scan",
+    "duplicatePhotosCompared": true
+   },
+   "collection": "library",
+   "internal": {
+    "book": "የክራር መማሪያ መጽሐፍ (ዳዊት በገና የዜማ መሣሪያዎች ማሠልጠኛ ማዕከል)",
+    "section": "6.3.1",
+    "pages": "58",
+    "images": [
+     "004",
+     "005"
+    ],
+    "notes": "Underlined '451' printed in italic. 'መሸ' at end of notation line 3 printed as in source (likely a sung syllable cue). Verse grouping follows printed indentation; verse boundaries approximate."
+   }
+  },
+  {
+   "id": "mz-04",
+   "number": 4,
+   "title": "የዓለምን በደል",
+   "titleLatin": "YeAlemin Bedel",
+   "composer": "",
+   "language": "am",
+   "qenet": "tizita-major",
+   "tuning": {
+    "offsets": [
+     0,
+     2,
+     4,
+     7,
+     9,
+     12
+    ],
+    "letters": [
+     "C",
+     "D",
+     "E",
+     "G",
+     "A",
+     "C"
+    ],
+    "rootPitchClass": 0,
+    "strings": "1–6, string 6 = octave of string 1"
+   },
+   "lyrics": [
+    {
+     "part": "verse",
+     "lines": [
+      "የዓለምን በደል የሰውን ግፍ አይቶ",
+      "[gutter]ኛ ዘጠኙን መላእክትን ትቶ",
+      "[gutter]ድቅን ለመፈፀም በደልን አጥፍቶ::"
+     ]
+    },
+    {
+     "part": "chorus",
+     "lines": [
+      "የሰላሙ መሪ የሰላሙ ዳኛ",
+      "አምላክ ተወለደ ተጠመቀ ለኛ/2/"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "[gutter]ማዮች ሰማይ የማይችሉት ንጉሥ",
+      "[gutter]ወልዶ ሲጠመቅ እኛን ለመቀደስ",
+      "[gutter]ራሮች ደንግጠው ዘለሉ እንደ ፈረስ::"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "ባህር ተጨንቀች ጠበባት መሬቱ",
+      "ዮርዳኖስም ሸሸ አልቆመም ከፊቱ",
+      "እንደተናገረው ዳዊት በትንቢቱ::"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "[gutter]ልጁን በዮርዳኖስ ጽድቅን ሲመሰርት",
+      "[gutter]መጣ በደመና ሰማያዊ አባት",
+      "እየመሰከረ የልጁን ጌትነት::"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "እንደምናነበው በወንጌል ተፅፎ",
+      "መንፈስ ቅዱስ ታየ በራሱ ላይ አርፎ",
+      "በርግብ ምሳሌ ክንፉን አሰይፎ::"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "ባህር ስትጨነቅ ተራራው ሲጨፍር",
+      "ሰማዩ ሲከፈት ደመናው ሲናገር",
+      "ዓለም በዛሬ ቀን አየች ይህን ምስጢር::"
+     ]
+    }
+   ],
+   "lyricsStatus": "pending",
+   "notation": [
+    "12345121 1_ 1232123 3_",
+    "332 2_ 4434 2112 5111 451_",
+    "444333 235554 4_",
+    "122124 4_ 432151 1_",
+    "1233 3_ 121511 511 111 451_ /2/"
+   ],
+   "notationStatus": "complete",
+   "alignment": "Notation and lyrics are printed as separate blocks; the book gives no syllable-by-syllable alignment. Notation normally covers the first lyric block (chorus) and verses reuse it.",
+   "rhythm": "not-specified-in-source",
+   "verification": {
+    "status": "needs-review",
+    "issues": [
+     "Some lyric characters are hidden in the book binding or unreadable in every photograph of this page."
+    ],
+    "checkedAgainst": "scan",
+    "duplicatePhotosCompared": true
+   },
+   "collection": "pending",
+   "internal": {
+    "book": "የክራር መማሪያ መጽሐፍ (ዳዊት በገና የዜማ መሣሪያዎች ማሠልጠኛ ማዕከል)",
+    "section": "6.3.1",
+    "pages": "58-59",
+    "images": [
+     "004",
+     "005"
+    ],
+    "notes": "First word(s) of 7 lyric lines on p59 are hidden in the binding in both photographs; lyrics marked pending. Notation line 3 '444' prints faintly/overstruck. Chorus bracket labelled 'አዝ' (አዝማች). First lyric line completed from the printed title (hidden letters = 'የዓ')."
+   }
+  },
+  {
+   "id": "mz-05",
+   "number": 5,
+   "title": "ባለውለታዬ",
+   "titleLatin": "Baleweletaye",
+   "composer": "ሊቀ መዘምራን ቴዎድሮስ ዮሴፍ",
+   "language": "am",
+   "qenet": "tizita-major",
+   "tuning": {
+    "offsets": [
+     0,
+     2,
+     4,
+     7,
+     9,
+     12
+    ],
+    "letters": [
+     "C",
+     "D",
+     "E",
+     "G",
+     "A",
+     "C"
+    ],
+    "rootPitchClass": 0,
+    "strings": "1–6, string 6 = octave of string 1"
+   },
+   "lyrics": [
+    {
+     "part": "chorus",
+     "lines": [
+      "ባለውለታዬ ባለውለታዬ",
+      "ከአመድ ያነሳሀኝ ከትቢያ ተጥዬ ተመስገን ጌታዬ"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "በሩን ቢዘጋብኝ ስምዖን ጨክኖ",
+      "ዝቅ አድርጎ ቢያየኝ ከአይሁድ ጋር ሆኖ",
+      "እንድቀርብ ወደእርሱ አዘዘ ጌታዬ",
+      "እግሩን አጥበዋለሁ ወድቄ በእንባዬ/2/"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "የቀራጭ አለቃ ቢሆንም ስራዬ",
+      "እንድወርድ ከዛፉ አዘዘ ጌታዬ",
+      "ማዕረጌን መሸከም እስኪያቅተኝ ድረስ",
+      "ቤቴ ተባረከ በኢየሱስ ክርስቶስ/2/"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "ድንጋይ የጨበጡ ፈራጆች ከበቡኝ",
+      "ነውሬን ዘርዝረው ጌታ ፊት አቆሙኝ",
+      "ፈረደችባቸው ኃጢአትም በነሱ",
+      "በሰላም ሂድ ብሎ ምሮኛል ንጉሡ /2/"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "የማምነውን አምላክ አውቀዋለሁ እኔ",
+      "በሰራልኝ ሥራ በዕድሜ በዘመኔ",
+      "ፍቅሩን ተሸክሟል የልቤ ትከሻ",
+      "ልለየው አልችልም እስከ መጨረሻ/2/"
+     ]
+    }
+   ],
+   "lyricsStatus": "complete",
+   "notation": [
+    "1234432 2_ 345 11 1",
+    "1234432 2_ 34543212 45 51 111",
+    "3444544 522 1511 1_",
+    "1233 212 2234432 2_",
+    "2444544 522 1511 1_",
+    "1332 34431 511 111 451_/2/"
+   ],
+   "notationStatus": "complete",
+   "alignment": "Notation and lyrics are printed as separate blocks; the book gives no syllable-by-syllable alignment. Notation normally covers the first lyric block (chorus) and verses reuse it.",
+   "rhythm": "not-specified-in-source",
+   "verification": {
+    "status": "verified",
+    "issues": [],
+    "checkedAgainst": "scan",
+    "duplicatePhotosCompared": true
+   },
+   "collection": "library",
+   "internal": {
+    "book": "የክራር መማሪያ መጽሐፍ (ዳዊት በገና የዜማ መሣሪያዎች ማሠልጠኛ ማዕከል)",
+    "section": "6.3.1",
+    "pages": "60-61",
+    "images": [
+     "006",
+     "007"
+    ],
+    "notes": "Lyrics continue onto p61. Chorus/verse labels inferred from indentation."
+   }
+  },
+  {
+   "id": "mz-06",
+   "number": 6,
+   "title": "ስለ ቸርነትህ",
+   "titleLatin": "Sele Chernetih",
+   "composer": "ሊቀ መዘምራን ይልማ ኃይሉ",
+   "language": "am",
+   "qenet": "anchihoye",
+   "tuning": {
+    "offsets": [
+     0,
+     1,
+     5,
+     6,
+     9,
+     12
+    ],
+    "letters": [
+     "C",
+     "C♯",
+     "F",
+     "F♯",
+     "A",
+     "C"
+    ],
+    "rootPitchClass": 0,
+    "strings": "1–6, string 6 = octave of string 1"
+   },
+   "lyrics": [
+    {
+     "part": "chorus",
+     "lines": [
+      "ስለ ቸርነትህ ጌታ ተመስገን",
+      "ስለ ፍጹም ፍቅርህ አምላክ ተመስገን"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "ማነው የገመተ ከዛሬ መድረሱን",
+      "ልብሱ ሳይነካ በእሳቱ ወላፈን",
+      "ባህሩን አሻግሮ ማዕበል አቁሞ",
+      "እርሱ ያውቅልናል ለመጪው ቀን ደግሞ"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "ሃሌ ሃሌ ሉያ መስዋዕት እናቅርብ",
+      "ጌታ ይፈልጋል የተሰበረ ልብ",
+      "ክርስቶስ ከሌለው ፍቅር ላይኖረው",
+      "ሰላም ሰላም ይላል ፍጥረታዊው ሰው",
+      "ሰላም ሰላም ይላል የዘመኑ ሰው"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "የኢየሱስ ነገር ለሚጠፉት ሁሉ",
+      "የመስቀሉ ነገር ለሚጠፉት ሁሉ",
+      "ምኞ[?]ት መስሏቸው ክህደት ተሞሉ",
+      "የስንፍና አመል እያናወዛቸው",
+      "መጸም መጸለዩ ይጎዳናል ብለው",
+      "አምላክን ቢክዱት ፍቅርን ነፈጋቸው"
+     ]
+    }
+   ],
+   "lyricsStatus": "pending",
+   "notation": [
+    "1234512 5432351 1_ /2/ /አዝማች/",
+    "1234512 123434 4_ /አዝማች/"
+   ],
+   "notationStatus": "complete",
+   "alignment": "Notation and lyrics are printed as separate blocks; the book gives no syllable-by-syllable alignment. Notation normally covers the first lyric block (chorus) and verses reuse it.",
+   "rhythm": "not-specified-in-source",
+   "verification": {
+    "status": "needs-review",
+    "issues": [
+     "Some lyric characters are hidden in the book binding or unreadable in every photograph of this page."
+    ],
+    "checkedAgainst": "scan",
+    "duplicatePhotosCompared": true
+   },
+   "collection": "pending",
+   "internal": {
+    "book": "የክራር መማሪያ መጽሐፍ (ዳዊት በገና የዜማ መሣሪያዎች ማሠልጠኛ ማዕከል)",
+    "section": "6.3.2",
+    "pages": "66",
+    "images": [
+     "011",
+     "012"
+    ],
+    "notes": "Section 6.3.2.1 የስለቸርነትህ /አንቺሆዬ ለኔ/ ቅኝት መለማመጃ መዝሙራት, song 1. Both notation lines printed with /አዝማች/ (chorus). Only chorus notation is given; verses sung to same/related melody (not notated). One word in verse 3 ('ምኞ?ት') uncertain; 'መጸም' printed so (likely መጾም)."
+   }
+  },
+  {
+   "id": "mz-07",
+   "number": 7,
+   "title": "ወምድርኒ",
+   "titleLatin": "Wemidirni",
+   "composer": "",
+   "language": "gez",
+   "qenet": "anchihoye",
+   "tuning": {
+    "offsets": [
+     0,
+     1,
+     5,
+     6,
+     9,
+     12
+    ],
+    "letters": [
+     "C",
+     "C♯",
+     "F",
+     "F♯",
+     "A",
+     "C"
+    ],
+    "rootPitchClass": 0,
+    "strings": "1–6, string 6 = octave of string 1"
+   },
+   "lyrics": [
+    {
+     "part": "verse",
+     "lines": [
+      "ወምድርኒ ትገብር ፋሲካ",
+      "ተኃ[?]ባ በደመ ክርስቶስ/2/"
+     ]
+    }
+   ],
+   "lyricsStatus": "pending",
+   "notation": [
+    "52351 1_ 52325 544 4_",
+    "455 3432 2_ 24554 5344",
+    "455 3432 2_ 2451 111 1_ 24_ 4_ እሽ_"
+   ],
+   "notationStatus": "complete",
+   "alignment": "Notation and lyrics are printed as separate blocks; the book gives no syllable-by-syllable alignment. Notation normally covers the first lyric block (chorus) and verses reuse it.",
+   "rhythm": "not-specified-in-source",
+   "verification": {
+    "status": "needs-review",
+    "issues": [
+     "Some lyric characters are hidden in the book binding or unreadable in every photograph of this page."
+    ],
+    "checkedAgainst": "scan",
+    "duplicatePhotosCompared": true
+   },
+   "collection": "pending",
+   "internal": {
+    "book": "የክራር መማሪያ መጽሐፍ (ዳዊት በገና የዜማ መሣሪያዎች ማሠልጠኛ ማዕከል)",
+    "section": "6.3.2",
+    "pages": "67",
+    "images": [
+     "011",
+     "012"
+    ],
+    "notes": "Ge'ez. Second lyric line's first word partly unclear in print (ተኃ?ባ)."
+   }
+  },
+  {
+   "id": "mz-08",
+   "number": 8,
+   "title": "የኛ ጌታ",
+   "titleLatin": "Yegna Geta",
+   "composer": "ሊቀ መዘምራን ይልማ ኃይሉ",
+   "language": "am",
+   "qenet": "anchihoye",
+   "tuning": {
+    "offsets": [
+     0,
+     1,
+     5,
+     6,
+     9,
+     12
+    ],
+    "letters": [
+     "C",
+     "C♯",
+     "F",
+     "F♯",
+     "A",
+     "C"
+    ],
+    "rootPitchClass": 0,
+    "strings": "1–6, string 6 = octave of string 1"
+   },
+   "lyrics": [
+    {
+     "part": "chorus",
+     "lines": [
+      "[gutter] ጌታ የኛ መድኅን",
+      "[gutter]ርነትህ ታደገን",
+      "[gutter] እንደሆነ ኃይል የለን"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "ጠዋት ለምልማ ማታ ጠፋች",
+      "የሰው ሕሊና እያባባች",
+      "ዓለም ምኗ ነው የጣፈጠን",
+      "እያሳሳቀ የወሰደን",
+      "ዛሬ አለች ሲሏት ትጠፋለች",
+      "ከነተንኮሏ ዓለም ሟች ነች",
+      "እሾህ በቅሎባት እሾህ ሆና",
+      "በመተላለፍ ሰው ሊያልቅ ነው"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "ከኛ ጋር ያለው ኃያል ነው",
+      "በሥጋዊው ዓይን ባናየው",
+      "የጦሩ ብዛት መች አድኗት",
+      "የዓለምን ትምክሕት ተዋሕዷት"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "እንደ ሰው ጥበብ ጥበበኛ",
+      "እንደ ሰው ንብረት ወደረኛ",
+      "እንደ ዓለም ጉልበት ጉልበተኛ",
+      "በአምላክ ፊት ሲታይ ሕመምተኛ"
+     ]
+    }
+   ],
+   "lyricsStatus": "pending",
+   "notation": [
+    "12351 1_ 12351 1_",
+    "[?]23445 5432 2_",
+    "[?]4323 12151 1_",
+    "511115 12112 2_",
+    "45443 4111 1_",
+    "34323 1212 2_",
+    "34323 12151 1_"
+   ],
+   "notationStatus": "partial",
+   "alignment": "Notation and lyrics are printed as separate blocks; the book gives no syllable-by-syllable alignment. Notation normally covers the first lyric block (chorus) and verses reuse it.",
+   "rhythm": "not-specified-in-source",
+   "verification": {
+    "status": "needs-review",
+    "issues": [
+     "Some lyric characters are hidden in the book binding or unreadable in every photograph of this page.",
+     "Some notation characters are hidden in the binding or unreadable."
+    ],
+    "checkedAgainst": "scan",
+    "duplicatePhotosCompared": true
+   },
+   "collection": "pending",
+   "internal": {
+    "book": "የክራር መማሪያ መጽሐፍ (ዳዊት በገና የዜማ መሣሪያዎች ማሠልጠኛ ማዕከል)",
+    "section": "6.3.2",
+    "pages": "67-68",
+    "images": [
+     "011",
+     "012",
+     "013",
+     "014"
+    ],
+    "notes": "Gutter hides first characters of notation lines 2-3 and the chorus lines in both photos. Continues p68."
+   }
+  },
+  {
+   "id": "mz-09",
+   "number": 9,
+   "title": "አሁን አድን",
+   "titleLatin": "Ahun Adin",
+   "composer": "ሊቀ መዘምራን ቴዎድሮስ ዮሴፍ",
+   "language": "am",
+   "qenet": "anchihoye",
+   "tuning": {
+    "offsets": [
+     0,
+     1,
+     5,
+     6,
+     9,
+     12
+    ],
+    "letters": [
+     "C",
+     "C♯",
+     "F",
+     "F♯",
+     "A",
+     "C"
+    ],
+    "rootPitchClass": 0,
+    "strings": "1–6, string 6 = octave of string 1"
+   },
+   "lyrics": [
+    {
+     "part": "chorus",
+     "lines": [
+      "አቤቱ ባክህ አሁን አድን አቤቱ ባክህ አሁን አቅና",
+      "ከፀሐይ መውጫ እስከ መግቢያው ድረስ ምድር ትክደን በም[gutter]"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "የተሰበረው እንዲጠገን ደዌው እንዲርቅ ተፈውሶ",
+      "አንተን እንዲያመልክ በሕይወቱ ከኃጢአት ከበደል ተመልሶ",
+      "የባዘነውን ሰበሰብከው የጠፋውንስ መቼ ተውከው",
+      "በቀል የማታውቅ ቅዱስ ጌታ አንተ ብቻ ነህ ያከበርከው"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "በጎች ቢሞሉም በበረት ውስጥ ዘጠና ዘጠኝ ቢኖሩህም",
+      "አንዱን እንደወጣ ይቅር ብለህ እኔን መፈለግ ቸል አላልክም",
+      "ለእጆቼ አምባር ለእግሬ ጫማ ለአካሌ አዲስ ልብስ አለበስከኝ",
+      "እድፌን አጽድተህ አንጽተኸኝ እንዳመሰግን አደረከኝ"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "ሕግን አዋቂው ያመልክሃል ከቤቱ ነቅሎ ደጅህ መጥቶ",
+      "ቅኔ መወድስ ተቀኝልህ ይኸው ለስምህ ክብርን ሰጥቶ",
+      "መሻቱን ብቻ ተመልክተህ ልቡን አንቅተህ ብትፈውሰው",
+      "ጅማሬው ቢሆን ፍጻሜውም ሁሉን አንተ ነህ ያደረከው"
+     ]
+    }
+   ],
+   "lyricsStatus": "pending",
+   "notation": [
+    "511115 24345 5_ 51115 24323 3_",
+    "511115 512343 3_ 54323 5121 1_",
+    "511115 5122 32154 5121 1_",
+    "511115 5122 32154 5121 1_",
+    "11112 1543 54323 5123 3_",
+    "11112 1543 54323 5121 1_"
+   ],
+   "notationStatus": "complete",
+   "alignment": "Notation and lyrics are printed as separate blocks; the book gives no syllable-by-syllable alignment. Notation normally covers the first lyric block (chorus) and verses reuse it.",
+   "rhythm": "not-specified-in-source",
+   "verification": {
+    "status": "needs-review",
+    "issues": [
+     "Some lyric characters are hidden in the book binding or unreadable in every photograph of this page."
+    ],
+    "checkedAgainst": "scan",
+    "duplicatePhotosCompared": true
+   },
+   "collection": "pending",
+   "internal": {
+    "book": "የክራር መማሪያ መጽሐፍ (ዳዊት በገና የዜማ መሣሪያዎች ማሠልጠኛ ማዕከል)",
+    "section": "6.3.2",
+    "pages": "68-69",
+    "images": [
+     "013",
+     "014"
+    ],
+    "notes": "End of chorus line 2 runs into the binding on p68 ('በም…'); verses on p69."
+   }
+  },
+  {
+   "id": "mz-10",
+   "number": 10,
+   "title": "ትሕትናሽ ግሩም",
+   "titleLatin": "Tihtinash Girum",
+   "composer": "",
+   "language": "am",
+   "qenet": "anchihoye",
+   "tuning": {
+    "offsets": [
+     0,
+     1,
+     5,
+     6,
+     9,
+     12
+    ],
+    "letters": [
+     "C",
+     "C♯",
+     "F",
+     "F♯",
+     "A",
+     "C"
+    ],
+    "rootPitchClass": 0,
+    "strings": "1–6, string 6 = octave of string 1"
+   },
+   "lyrics": [
+    {
+     "part": "chorus",
+     "lines": [
+      "ትሕትናሽ ግሩም ነው ደግነትሽም/2/",
+      "እናቱ ሆነሻል ለመድኃኔዓለም/2/"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "ንጽሕት ስለሆንሽ እመቤቴ/2/ እንከን የሌለብሽ እመቤቴ/2/",
+      "የፍጥረታት ጌታ እመቤቴ/2/ ባንቺ አደረብሽ እመቤቴ/2/",
+      "የድንግል መመረጥ እመቤቴ/2/ ዜናው አስገረመኝ እመቤቴ/2/",
+      "እሳቱን ታቀፊች እመቤቴ/2/ የማይቻለውን እመቤቴ/2/"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "ምርኩዜ ልበልሽ እመቤቴ/2/ ጥላ ከለላዬ እመቤቴ/2/",
+      "ጋሻዬ ነሽ አንቺ እመቤቴ/2/ ለኔስ መመኪያዬ እመቤቴ/2/",
+      "በዓለም እንዳልጠፋ እመቤቴ/2/ ሕይወቴ መሮብኝ እመቤቴ/2/",
+      "የምሥራቅ ደጃፍ ነሽ እመቤቴ/2/ የሁላችን ደስታ እመቤቴ/2/"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "እሙ ለፀሐየ ጽድቅ እመቤቴ/2/ የሁሉ ጠበቃ እመቤቴ/2/",
+      "ድንግል የድል አክሊል እመቤቴ/2/ ድንግል የጽድቅ ሥራ እመቤቴ/2/",
+      "ድንግል መሰላል ነች እመቤቴ/2/ የተዋሕዶ ተስፋ እመቤቴ/2/"
+     ]
+    }
+   ],
+   "lyricsStatus": "complete",
+   "notation": [
+    "5115 12215 12224 543 3_ /2/",
+    "1243 124 5554 433 3_",
+    "1243 1245 511 111 451_ መሽ",
+    "5115 12215 2224 5543 3_ [bracket ×2]",
+    "5115 12215 2224 5111 451_ መሽ [bracket ×2]",
+    "1243 124 5554 33 3_",
+    "1243 1245 511 111 451_"
+   ],
+   "notationStatus": "complete",
+   "alignment": "Notation and lyrics are printed as separate blocks; the book gives no syllable-by-syllable alignment. Notation normally covers the first lyric block (chorus) and verses reuse it.",
+   "rhythm": "not-specified-in-source",
+   "verification": {
+    "status": "verified",
+    "issues": [],
+    "checkedAgainst": "scan",
+    "duplicatePhotosCompared": true
+   },
+   "collection": "library",
+   "internal": {
+    "book": "የክራር መማሪያ መጽሐፍ (ዳዊት በገና የዜማ መሣሪያዎች ማሠልጠኛ ማዕከል)",
+    "section": "6.3.2",
+    "pages": "69-70",
+    "images": [
+     "013",
+     "014",
+     "015",
+     "016"
+    ],
+    "notes": "Lines 4-5 bracketed with repeat '2'. 'መሽ' printed after underlined 451 (as in የፍቅር እናት). Lyrics on p70. In the lyrics every 'እመቤቴ' is underlined in print (response refrain). Verse grouping by 4 lines is editorial; print runs continuously."
+   }
+  },
+  {
+   "id": "mz-11",
+   "number": 11,
+   "title": "ሐዘነ ልቡና",
+   "titleLatin": "Hazene Libuna",
+   "composer": "ሊቀ መዘምራን ይልማ ኃይሉና ፋንቱ ወልዴ",
+   "language": "am",
+   "qenet": "bati",
+   "tuning": {
+    "offsets": [
+     0,
+     4,
+     5,
+     7,
+     11,
+     12
+    ],
+    "letters": [
+     "C",
+     "E",
+     "F",
+     "G",
+     "B",
+     "C"
+    ],
+    "rootPitchClass": 0,
+    "strings": "1–6, string 6 = octave of string 1"
+   },
+   "lyrics": [
+    {
+     "part": "chorus",
+     "lines": [
+      "ማርያም ሐዘነ ልቡና ታቀልል/2/",
+      "ሐዘነ ልቡና/4/ ታቀልል/2/"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "ሕይወታችን አንቺን ባየች ቁጥር ትፈካለች",
+      "ብሩህ ፋና የመዳን መሰላል ግርማ አንቺ ነሽ",
+      "ላዘነ መጽናኛው ለደከመው ብርታት /2/",
+      "ላለቀሰ ሁሉ ሰላምና እውነት /2/",
+      "ምን እንበልሽ ድንግል የኛ ሕይወት"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "ርስትሽን ኢትዮጵያን አስቢያት በጸሎትሽ",
+      "ታለቅሳለች ሰላምን ብታጣ ሳትታክት",
+      "ባንቺ መታመንዋ ስምሽን መጥራትዋ /2/",
+      "ስለማታፍር ነው ስለሆንሽ እናትዋ /2/",
+      "ማርያም ያንቺ ስም ነው ምርኩዝ ጽናትዋ"
+     ]
+    },
+    {
+     "part": "chorus",
+     "lines": [
+      "ማርያም የልብን ሐዘን ታቀላለች/2/",
+      "የልብን ሐዘን/4/ ታቀላለች/2/"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "ብንከፋ አንቺን ባየን ቁጥር ተጽናናን",
+      "ከጥላሽ ሥር ሰላምና ፍቅርን አገኘን",
+      "ፍርድን ለተጠሙ ለተጎዱ ሁሉ /2/",
+      "ምግብን ለተራቡ ለተጠሙ ሁሉ /2/",
+      "በእንባሽ ጠብታ ፈጥነው ይረካሉ"
+     ]
+    }
+   ],
+   "lyricsStatus": "complete",
+   "notation": [
+    "1234432 2_ 4452432 1111 451_ /2/",
+    "4332 45432 2_ 12345432 2_ 211251 1115 4523212 1111 1_",
+    "1234432 4452432 1111 451_",
+    "1234432 4452432 1111 451_",
+    "433245432 12345432 2_ 211251 1111",
+    "433245432 12345432 211251 1115",
+    "4523212 1111 451_"
+   ],
+   "notationStatus": "complete",
+   "alignment": "Notation and lyrics are printed as separate blocks; the book gives no syllable-by-syllable alignment. Notation normally covers the first lyric block (chorus) and verses reuse it.",
+   "rhythm": "not-specified-in-source",
+   "verification": {
+    "status": "verified",
+    "issues": [],
+    "checkedAgainst": "scan",
+    "duplicatePhotosCompared": true
+   },
+   "collection": "library",
+   "internal": {
+    "book": "የክራር መማሪያ መጽሐፍ (ዳዊት በገና የዜማ መሣሪያዎች ማሠልጠኛ ማዕከል)",
+    "section": "6.3.3",
+    "pages": "74-75",
+    "images": [
+     "019",
+     "020"
+    ],
+    "notes": "Section 6.3.3.1 የሐዘነ ልቡና /ባቲ ሜጀር/ ቅኝት መለማመጃ መዝሙራት, song 1. Lyric phrases before each /2/ are underlined in print (repeated response)."
+   }
+  },
+  {
+   "id": "mz-12",
+   "number": 12,
+   "title": "ትጉህ የማያንቀላፋ",
+   "titleLatin": "Tiguh Yemayanqelafa",
+   "composer": "ዲ/ን እንዳለ ደረጀ",
+   "language": "am",
+   "qenet": "bati",
+   "tuning": {
+    "offsets": [
+     0,
+     4,
+     5,
+     7,
+     11,
+     12
+    ],
+    "letters": [
+     "C",
+     "E",
+     "F",
+     "G",
+     "B",
+     "C"
+    ],
+    "rootPitchClass": 0,
+    "strings": "1–6, string 6 = octave of string 1"
+   },
+   "lyrics": [
+    {
+     "part": "chorus",
+     "lines": [
+      "ትጉህ የማያንቀላፋ የሚጠብቀን",
+      "በዘላለም ፍቅር የወደደን",
+      "እንመካለን በስሙ እኛ በዚህ ጌታ አይተወንም ላፍታ /2/"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "ዮርዳኖስ ቢያጓራ ፈርዖን ቢፎክር",
+      "የማይተወን ጌታ አለ እግዚአብሔር",
+      "ከኛ ጋር ያለው ከነርሱ ጋር ካለው",
+      "አይወዳደርም ኃይሉ ብዙ ነው /2/"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "ሰልፉ የጌታ ነው እርሱ ይመራናል",
+      "በናቀን ዓለም ፊት ኃይልን ያለብሰናል",
+      "በአህያ መንጋጋ ሺውን አስጥሎን",
+      "በፍልስጥኤም ምድር ምርኮን ሰጠን/2/"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "የት አለ ጨለማው ትናንት የፈራነው",
+      "በጌታችን ብርሃን ሲበን እያየነው",
+      "አይተኛም ትጉህ ነው እንቅልፍ የሌለበት",
+      "የእስራኤል ታዳጊ ንጉሥ ስብሐት /2/"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "ስብሐት ብለናል ስለረዳን ጌታ",
+      "አፋችን ለቅኔ ተከፍቷል ዕልልታ",
+      "ወጥመድ ተሰበረ አመለጥን እኛ",
+      "የሚደግፈን አለን እረኛ/2/"
+     ]
+    }
+   ],
+   "lyricsStatus": "complete",
+   "notation": [
+    "4511 2333324 4_ 512 151 451_",
+    "4511 23332 451 151 1_",
+    "111543 3332 5121234 512151 451_/2/",
+    "511515 432 4511 11 451_",
+    "511515 432 2321451 1_",
+    "511515 432 234444 4_",
+    "5123234 4_ 154334 5123234 2343221 1_"
+   ],
+   "notationStatus": "complete",
+   "alignment": "Notation and lyrics are printed as separate blocks; the book gives no syllable-by-syllable alignment. Notation normally covers the first lyric block (chorus) and verses reuse it.",
+   "rhythm": "not-specified-in-source",
+   "verification": {
+    "status": "verified",
+    "issues": [],
+    "checkedAgainst": "scan",
+    "duplicatePhotosCompared": true
+   },
+   "collection": "library",
+   "internal": {
+    "book": "የክራር መማሪያ መጽሐፍ (ዳዊት በገና የዜማ መሣሪያዎች ማሠልጠኛ ማዕከል)",
+    "section": "6.3.3",
+    "pages": "75-76",
+    "images": [
+     "019",
+     "020",
+     "021",
+     "022"
+    ],
+    "notes": "Lyrics run p75-76. 'ሲበን' printed as seen."
+   }
+  },
+  {
+   "id": "mz-13",
+   "number": 13,
+   "title": "ኢየሱስ ልበል",
+   "titleLatin": "Iyesus Libel",
+   "composer": "ገ/ዮሐንስ ገ/ጻድቅ",
+   "language": "am",
+   "qenet": "bati",
+   "tuning": {
+    "offsets": [
+     0,
+     4,
+     5,
+     7,
+     11,
+     12
+    ],
+    "letters": [
+     "C",
+     "E",
+     "F",
+     "G",
+     "B",
+     "C"
+    ],
+    "rootPitchClass": 0,
+    "strings": "1–6, string 6 = octave of string 1"
+   },
+   "lyrics": [
+    {
+     "part": "chorus",
+     "lines": [
+      "ኢየሱስ ልበል ኢየሱስ እርሱ ነው ሕይወቴ",
+      "የምኖርበት ተስፋ እርሱ ነው እረፍቴ",
+      "ያለ ጌታ ብኖርማ እንዴት እሆናለሁ",
+      "ስለ ስሙ ብነቀፍም ነፍሴን እሰጣለሁ"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "በአይሁድ መንደር ስሄድ የቤቱ ቅናት በላኝ",
+      "ኢየሱስ የሚሉትን ስሙን አትጥራ ቢሉኝ",
+      "እምቢ ብያለሁ ያለ ፍቅሩ አልመላለስም",
+      "ያበራልኝ ይታየኛል እኔ አላፍርበትም"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "በሙሴ ወንበር ሳሉ ጸሐፍቱን ሳነጋግር",
+      "በሕጋቸው ኮነኑኝ ለጌታዬ ስዘምር",
+      "ከሰዎች ይልቅ ክርስቶስን መስማት ስላለብኝ",
+      "በመከራ ተከብቤ አዳኜን ገለጥኩኝ"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "አላስደነገጠኝም የቄሳር ቀጭን ትዕዛዝ",
+      "በምኩራብ ተፈልጌ በመስዊያው ፊት ብያዝ",
+      "ልቤ አይክድም የተገዛው ለእውነት ነውና",
+      "ምንም አይኖር የሚያቆመኝ ከአምላኬ ምስጋና"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "ኢየሱስ በተአምር ሁሉን እየከወነ",
+      "በግንበኞች ከተማ ታላቅ ፍርሐት ሆነ",
+      "በየጥቂቱ እየበዛ ቃሉ እያደገ",
+      "በተፈታ አንደበቴ ምርኮውን ፈለገ"
+     ]
+    }
+   ],
+   "lyricsStatus": "complete",
+   "notation": [
+    "451 233234 4_ 15432 23434 4_",
+    "451 233234 4_ 15432 23434 4_",
+    "4513 2321 41543243 3_",
+    "4513 2323 2432151 451_",
+    "4451151 1_ 511543 43 3_",
+    "4451151 1_ 511543 43 3_",
+    "4511232 41543 4154343 3",
+    "45132432 2432151 451_"
+   ],
+   "notationStatus": "complete",
+   "alignment": "Notation and lyrics are printed as separate blocks; the book gives no syllable-by-syllable alignment. Notation normally covers the first lyric block (chorus) and verses reuse it.",
+   "rhythm": "not-specified-in-source",
+   "verification": {
+    "status": "verified",
+    "issues": [],
+    "checkedAgainst": "scan",
+    "duplicatePhotosCompared": true
+   },
+   "collection": "library",
+   "internal": {
+    "book": "የክራር መማሪያ መጽሐፍ (ዳዊት በገና የዜማ መሣሪያዎች ማሠልጠኛ ማዕከል)",
+    "section": "6.3.3",
+    "pages": "76-77",
+    "images": [
+     "021",
+     "022"
+    ],
+    "notes": "Chorus/verse labels inferred from indentation; final '3' of notation line 7 not clearly underlined."
+   }
+  },
+  {
+   "id": "mz-14",
+   "number": 14,
+   "title": "ሙሽራዬ",
+   "titleLatin": "Mushiraye",
+   "composer": "",
+   "language": "am",
+   "qenet": "bati",
+   "tuning": {
+    "offsets": [
+     0,
+     4,
+     5,
+     7,
+     11,
+     12
+    ],
+    "letters": [
+     "C",
+     "E",
+     "F",
+     "G",
+     "B",
+     "C"
+    ],
+    "rootPitchClass": 0,
+    "strings": "1–6, string 6 = octave of string 1"
+   },
+   "lyrics": [
+    {
+     "part": "chorus",
+     "lines": [
+      "ሙሽራዬ/3/ አበባዬ"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "ከጎንህ የምትሆን እኅት አገኘህ",
+      "የኛማ ሙሽራ እንኳን ደስ አለህ",
+      "የእግዚአብሔር ፈቃዱ ለዚህ ካበቃችሁ",
+      "ቤታችሁ ይመረቅ ይባረክ ጓዳችሁ"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "ወንድም አግኝተሻል የሚያስብልሽ",
+      "የኛማ ሙሽሪት እንኳን ደስ አለሽ",
+      "እግዚአብሔር ይመስገን እኛም ደስ ብሎናል",
+      "በቤተ ክርስቲያን ሰርጋችሁ ውብ ሆኗል"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "እንደ ነፍስህ አድርገህ እንድትወዳት",
+      "አደራ ሰጠንህ በጌታችን ፊት",
+      "እንድታስቢለት አንቺም ለአካልሽ",
+      "በቃሉ አስተምሯል ጌታ ፈጣሪሽ"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "በሥጋ ወደሙ ሕይወት አግኝታችሁ",
+      "ፍሬያችሁም ይብዛ ይባረክ ጓዳችሁ",
+      "አምላክ ያሰበት ነው ይህ ጋብቻችሁ",
+      "እስከ መጨረሻው ኑሩ ደስ ብሏችሁ::"
+     ]
+    }
+   ],
+   "lyricsStatus": "complete",
+   "notation": [
+    "451221 1_ 1221232 3432212 41221 1_ [bracket ×2]",
+    "412511 451_ 1221232 [bracket ×2]",
+    "34322212 412511 451_"
+   ],
+   "notationStatus": "complete",
+   "alignment": "Notation and lyrics are printed as separate blocks; the book gives no syllable-by-syllable alignment. Notation normally covers the first lyric block (chorus) and verses reuse it.",
+   "rhythm": "not-specified-in-source",
+   "verification": {
+    "status": "verified",
+    "issues": [],
+    "checkedAgainst": "scan",
+    "duplicatePhotosCompared": true
+   },
+   "collection": "library",
+   "internal": {
+    "book": "የክራር መማሪያ መጽሐፍ (ዳዊት በገና የዜማ መሣሪያዎች ማሠልጠኛ ማዕከል)",
+    "section": "6.3.3",
+    "pages": "78",
+    "images": [
+     "023",
+     "024"
+    ],
+    "notes": "Wedding mezmur. Bracket with '2' spans notation lines 1-2 (repeat twice)."
+   }
+  },
+  {
+   "id": "mz-15",
+   "number": 15,
+   "title": "ለጌታዬ",
+   "titleLatin": "LeGetaye",
+   "composer": "",
+   "language": "am",
+   "qenet": "ambassel",
+   "tuning": {
+    "offsets": [
+     0,
+     1,
+     5,
+     7,
+     8,
+     12
+    ],
+    "letters": [
+     "C",
+     "C♯",
+     "F",
+     "G",
+     "G♯",
+     "C"
+    ],
+    "rootPitchClass": 0,
+    "strings": "1–6, string 6 = octave of string 1"
+   },
+   "lyrics": [
+    {
+     "part": "verse",
+     "lines": [
+      "ለጌታዬ ለእግዚአብሔር ስላደረገልኝ ምን እከፍለዋሁ/2/",
+      "ምስጋና ነው እንጂ /2/ ሌላ ምን አላለሁ /2/"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "ለእመቤቴ ለድንግል ማርያም ስለ ውለታዋ ምን እከፍላታለሁ",
+      "ላመስግናት እንጂ/2/ ሌላ ምን አላለሁ/2/"
+     ]
+    }
+   ],
+   "lyricsStatus": "complete",
+   "notation": [
+    "1215123 551154 4_ 444 333 2345 554 4_ /2/",
+    "5443 35153 3221 13431 251 1_ 245443 3_",
+    "5443 35153 3221 13431 2512 51 111 451_ መሽ"
+   ],
+   "notationStatus": "complete",
+   "alignment": "Notation and lyrics are printed as separate blocks; the book gives no syllable-by-syllable alignment. Notation normally covers the first lyric block (chorus) and verses reuse it.",
+   "rhythm": "not-specified-in-source",
+   "verification": {
+    "status": "verified",
+    "issues": [],
+    "checkedAgainst": "scan",
+    "duplicatePhotosCompared": true
+   },
+   "collection": "library",
+   "internal": {
+    "book": "የክራር መማሪያ መጽሐፍ (ዳዊት በገና የዜማ መሣሪያዎች ማሠልጠኛ ማዕከል)",
+    "section": "6.3.4",
+    "pages": "81",
+    "images": [
+     "025",
+     "026"
+    ],
+    "notes": "Section 6.3.4.1 የቤተስብሐት /አምባሰል/ ቅኝት መለማመጃ መዝሙራት, song 1."
+   }
+  },
+  {
+   "id": "mz-16",
+   "number": 16,
+   "title": "ቤተ ስብሐት",
+   "titleLatin": "Bete Sibhat",
+   "composer": "ዘውዱ ጌታቸው",
+   "language": "am+gez",
+   "qenet": "ambassel",
+   "tuning": {
+    "offsets": [
+     0,
+     1,
+     5,
+     7,
+     8,
+     12
+    ],
+    "letters": [
+     "C",
+     "C♯",
+     "F",
+     "G",
+     "G♯",
+     "C"
+    ],
+    "rootPitchClass": 0,
+    "strings": "1–6, string 6 = octave of string 1"
+   },
+   "lyrics": [
+    {
+     "part": "verse",
+     "lines": [
+      "ቤተ ስብሐት ድንግል መንበረ ልዑል",
+      "ሐረገ ወይን አንቲ ወልድኪ አስካል",
+      "የንጉሥ አዳራሽ መዝገበ ዝማሬ",
+      "ሐረግ ነሽ ማርያም መድኃኔዓለም ፍሬ"
+     ]
+    },
+    {
+     "part": "chorus",
+     "lines": [
+      "ንዒ ለባርኮ ንዒ ድንግል",
+      "ምስለ ወልድኪ አማኑኤል"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "ተስፋው እውን ሆኖ እንዲፅናና አዳም",
+      "ካንቺ ተወለደ አንበሳ ግሩም",
+      "ቤተልሔም ድንግል ማርያም ኤፍራታ",
+      "ዓለም ሁሉ ዳነ በወለድሽው ጌታ"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "መላእክት በሰማይ ለስምሽ ውዳሴ",
+      "ተፈሥሒ ይላሉ መትሕተ ሥላሴ",
+      "የጽዮን ታቦት ነሽ የሰማይ ሰሌዳ",
+      "የምሕረት ምልክት የምድር ጽጌሬዳ"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "ከኪሩቤል ምገስ ከሱራፌል ግርማ",
+      "ድንግል ትበልጫለሽ የንጉሥ ከተማ",
+      "ወላዲተ አምላክ ምልጃሽ መታመኛ",
+      "በረከት ሸተናል ነይልን ወደኛ"
+     ]
+    }
+   ],
+   "lyricsStatus": "complete",
+   "notation": [
+    "123443 3_ 5443 3312415 5_ [bracket ×2]",
+    "5122115543 3_ 54332251 1_ [bracket ×2]",
+    "515 52211 1_ 2115 554 4_",
+    "132 35443 5443 321 1_"
+   ],
+   "notationStatus": "complete",
+   "alignment": "Notation and lyrics are printed as separate blocks; the book gives no syllable-by-syllable alignment. Notation normally covers the first lyric block (chorus) and verses reuse it.",
+   "rhythm": "not-specified-in-source",
+   "verification": {
+    "status": "verified",
+    "issues": [],
+    "checkedAgainst": "scan",
+    "duplicatePhotosCompared": true
+   },
+   "collection": "library",
+   "internal": {
+    "book": "የክራር መማሪያ መጽሐፍ (ዳዊት በገና የዜማ መሣሪያዎች ማሠልጠኛ ማዕከል)",
+    "section": "6.3.4",
+    "pages": "81-82",
+    "images": [
+     "025",
+     "026",
+     "027"
+    ],
+    "notes": "Mixed Amharic/Ge'ez. Lines 1-2 of notation bracketed ×2."
+   }
+  },
+  {
+   "id": "mz-17",
+   "number": 17,
+   "title": "ቸርነትህ ነው",
+   "titleLatin": "Chernetih New",
+   "composer": "ቀሲስ ምንዳዬ ብርሃኑ",
+   "language": "am",
+   "qenet": "ambassel",
+   "tuning": {
+    "offsets": [
+     0,
+     1,
+     5,
+     7,
+     8,
+     12
+    ],
+    "letters": [
+     "C",
+     "C♯",
+     "F",
+     "G",
+     "G♯",
+     "C"
+    ],
+    "rootPitchClass": 0,
+    "strings": "1–6, string 6 = octave of string 1"
+   },
+   "lyrics": [
+    {
+     "part": "chorus",
+     "lines": [
+      "ቸርነትህ ነው ያደረሰኝ እስከ ዛሬ/2/",
+      "ላመስግንህ የኔ ጌታ በዝማሬ/2/"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "መክሊቴን ቀብሬ ባሳዝንህ",
+      "መብራቴንም ይዤ ባልጠብቅህ",
+      "በታላቅ ይቅርታ እንዳትረሳኝ",
+      "በፍቅር ጎብኝተህ ከሞት አውጣኝ"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "ከቤትህ ርቄ መች ጠገብኩኝ",
+      "በረሀብ በእርዛት ተቸገርኩኝ",
+      "አምናለሁ አምላኬ እንድትምረኝ",
+      "በይቅርታ መጣሁ ተቀበለኝ"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "አንዳች እንደሌለኝ አውቀዋለሁ",
+      "ባንተ ቸርነት ግን አልፈዋለሁ",
+      "የከበደው ሸክሜ ይቀለኛል",
+      "ይቅርታህ ለባርያህ ይደርሰኛል"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "በመቅደስህ ቆሜ ለመዘመር",
+      "ሥራህን ለትውልድ ለመመስከር",
+      "እኔ ማነኝ ብዬ አስባለሁ",
+      "ጌታ ቸርነትህን አደንቃለሁ",
+      "በሰው ልጅ መመካት አቁሜያለሁ"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "እረዳቱ አንተ ነህ አውቄያለሁ",
+      "አንተ ከጠበከኝ በሕይወቴ",
+      "ቅጥሬ አይደፈርም መድኃኒቴ",
+      "የኔን ሥራ ተወው ተግባሬን",
+      "የመስቀሉን ነገር መርሳቴን",
+      "አዚሜን አንስተህ አንተን ልይህ",
+      "ኢየሱስ ክርስቶስ አምላኬ ነህ::"
+     ]
+    }
+   ],
+   "lyricsStatus": "complete",
+   "notation": [
+    "4511145 5_ 121543234 4_ 4511145 5_ 1215432343 3_",
+    "55543251 1_ 233312 2_ 555432345 51111 451_",
+    "1215432 234454 4_ [bracket ×2]",
+    "1215434 5111 451_ [bracket ×2]",
+    "1335432 234454 4_ [bracket ×2]",
+    "1335434 5111 451_ [bracket ×2]"
+   ],
+   "notationStatus": "complete",
+   "alignment": "Notation and lyrics are printed as separate blocks; the book gives no syllable-by-syllable alignment. Notation normally covers the first lyric block (chorus) and verses reuse it.",
+   "rhythm": "not-specified-in-source",
+   "verification": {
+    "status": "verified",
+    "issues": [],
+    "checkedAgainst": "scan",
+    "duplicatePhotosCompared": true
+   },
+   "collection": "library",
+   "internal": {
+    "book": "የክራር መማሪያ መጽሐፍ (ዳዊት በገና የዜማ መሣሪያዎች ማሠልጠኛ ማዕከል)",
+    "section": "6.3.4",
+    "pages": "82-84",
+    "images": [
+     "027",
+     "028",
+     "054"
+    ],
+    "notes": "Lyrics run p83-84; last verse is indented continuation."
+   }
+  },
+  {
+   "id": "mz-18",
+   "number": 18,
+   "title": "ኦ ሚካኤል",
+   "titleLatin": "O Mikael",
+   "composer": "",
+   "language": "am",
+   "qenet": "ambassel",
+   "tuning": {
+    "offsets": [
+     0,
+     1,
+     5,
+     7,
+     8,
+     12
+    ],
+    "letters": [
+     "C",
+     "C♯",
+     "F",
+     "G",
+     "G♯",
+     "C"
+    ],
+    "rootPitchClass": 0,
+    "strings": "1–6, string 6 = octave of string 1"
+   },
+   "lyrics": [
+    {
+     "part": "chorus",
+     "lines": [
+      "ኦ ሚካኤል /2/ ሊቀ መላእክት",
+      "በኃጢአት እንዳንወድቅ እንዳንሞት",
+      "ፈጥነህ ተራዳን አጽናን በእምነት"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "ለያዕቆብ ነገድ ሚካኤል",
+      "ለእስራኤል ሚካኤል",
+      "ጠባቂያቸው ነህ ሚካኤል",
+      "መልአከ ኃይል ሚካኤል",
+      "ፍቅርን አድለን ምሕረት ቅዱስ ሚካኤል የኛ አባት",
+      "ሰላም አድለን ምሕረት ቅዱስ ሚካኤል የኛ አባት"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "ነጸብራቃዊ ሚካኤል",
+      "ተክህኖ ልብስህ ሚካኤል",
+      "ሐመልማለ ወርቅ ሚካኤል",
+      "ዓይኑ ዘርግብ ሚካኤል",
+      "ፍቅርን አድለን ምሕረት ቅዱስ ሚካኤል የኛ አባት",
+      "ሰላም አድለን ምሕረት ቅዱስ ሚካኤል የኛ አባት"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "በሥዕልህ ፊት ሚካኤል",
+      "እሰግዳለሁኝ ሚካኤል",
+      "ፈጥነህ አረጋጋኝ ሚካኤል",
+      "አለሁ በለኝ ሚካኤል",
+      "ፍቅርን አድለን ምሕረት ቅዱስ ሚካኤል የኛ አባት",
+      "ሰላም አድለን ምሕረት ቅዱስ ሚካኤል የኛ አባት"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "እንደ እሳት ይነዳል ሚካኤል",
+      "እንደ ነበልባል ሚካኤል",
+      "የመላእክት አለቃ ሚካኤል",
+      "ቅዱስ ሚካኤል ሚካኤል",
+      "ፍቅርን አድለን ምሕረት ቅዱስ ሚካኤል የኛ አባት",
+      "ሰላም አድለን ምሕረት ቅዱስ ሚካኤል የኛ አባት"
+     ]
+    }
+   ],
+   "lyricsStatus": "complete",
+   "notation": [
+    "1152321 3324543 3332121",
+    "1145543 35554 4_",
+    "5124321 51111 451_",
+    "345 111 5151 [bracket ×2]",
+    "5122154 3434 [bracket ×2]",
+    "454332 2_ 313 3_ 124321 5111 451_ [bracket ×2]",
+    "5123444 4355 124321 5111 451_ [bracket ×2]"
+   ],
+   "notationStatus": "complete",
+   "alignment": "Notation and lyrics are printed as separate blocks; the book gives no syllable-by-syllable alignment. Notation normally covers the first lyric block (chorus) and verses reuse it.",
+   "rhythm": "not-specified-in-source",
+   "verification": {
+    "status": "verified",
+    "issues": [],
+    "checkedAgainst": "scan",
+    "duplicatePhotosCompared": true
+   },
+   "collection": "library",
+   "internal": {
+    "book": "የክራር መማሪያ መጽሐፍ (ዳዊት በገና የዜማ መሣሪያዎች ማሠልጠኛ ማዕከል)",
+    "section": "6.3.4",
+    "pages": "84-85",
+    "images": [
+     "028",
+     "054"
+    ],
+    "notes": "Print uses ditto marks (\") for the response 'ሚካኤል' and for the repeated line after 'ሰላም'; these are expanded here verbatim from the line above. Single photo (028)."
+   }
+  },
+  {
+   "id": "yemitsema",
+   "number": 19,
+   "title": "የምትሰማ",
+   "titleLatin": "Yemitsema",
+   "composer": "ዲ/ን ነቢዩ ግርማና ይትባረክ ተገኝ",
+   "language": "am",
+   "qenet": "tizita-minor",
+   "tuning": {
+    "offsets": [
+     0,
+     2,
+     3,
+     7,
+     8,
+     12
+    ],
+    "letters": [
+     "C",
+     "D",
+     "E♭",
+     "G",
+     "A♭",
+     "C"
+    ],
+    "rootPitchClass": 0,
+    "strings": "1–6, string 6 = octave of string 1"
+   },
+   "lyrics": [
+    {
+     "part": "chorus",
+     "lines": [
+      "የምትሰማ ልመናዬን ፈጥነህ",
+      "የምትቀርበኝ እኔ እየሸሸሁህ",
+      "የፈለከኝ እውነተኛ እረኛ",
+      "እግዚአብሔር እውነተኛ ዳኛ/2/"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "በልማድ ይብቃ መመላለሴ",
+      "ካንተ ጋር ትኑር ዘወትር ነፍሴ",
+      "ማረፊያ ነህና ታዛ",
+      "በእምነት ላንተ ልገዛ"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "የምትጠብቅ እኔን ከክፉ ነገር",
+      "በጠላት ከመንገድህ እንዳልቀር",
+      "አንተ ነህ ነፍሴን ጠባቂ",
+      "እግዚአብሔር ሁሉን አዋቂ"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "የምታዝዝ ለእጆችህ ሥራ",
+      "ለምስኪኑ ለድሀው የምትራራ",
+      "ስትፈርድ እንደ ሰው አይደል",
+      "ተመስገን ተመስገን ልበል"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "ሰላምን የምትሰጠኝ አባቴ",
+      "ምርኩዜ ነህና መድኃኒቴ",
+      "በቤትህ ጸንቼ ልኑር",
+      "አቅርቤ ቅኔና መዝሙር"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "የነገን አላውቅ የሚያልፈውን",
+      "ዘመኔ የሚያበቃበትን",
+      "እጠበኝ አንጻኝ በምሕረት",
+      "አንተ ነህ የኔ ትምክሕት"
+     ]
+    }
+   ],
+   "lyricsStatus": "complete",
+   "notation": [
+    "1511 234154 4_",
+    "1511 123432 2_",
+    "1511 234154 4_",
+    "15431 5123232 2_ 15431 512121 1_",
+    "111 5123251 451_",
+    "111 51232123",
+    "111 5543 32 2_",
+    "43412511 451_"
+   ],
+   "notationStatus": "complete",
+   "alignment": "Notation and lyrics are printed as separate blocks; the book gives no syllable-by-syllable alignment. Notation normally covers the first lyric block (chorus) and verses reuse it.",
+   "rhythm": "not-specified-in-source",
+   "verification": {
+    "status": "verified",
+    "issues": [],
+    "checkedAgainst": "scan",
+    "duplicatePhotosCompared": true
+   },
+   "collection": "library",
+   "internal": {
+    "book": "የክራር መማሪያ መጽሐፍ (ዳዊት በገና የዜማ መሣሪያዎች ማሠልጠኛ ማዕከል)",
+    "section": "7.1",
+    "pages": "89-91",
+    "images": [
+     "029",
+     "030",
+     "031"
+    ],
+    "notes": "Chapter 7 (ምዕራፍ ፯ ተጨማሪ ቅኝቶች) 7.1.1 የትዝታ ማይነር ቅኝት መዝሙራት, song 1. Existing app id 'yemitsema'."
+   }
+  },
+  {
+   "id": "mz-20",
+   "number": 20,
+   "title": "ያለሽ ልዩ ጸጋ",
+   "titleLatin": "Yalesh Liyu Tsega",
+   "composer": "ሊቀ መዘምራን ቴዎድሮስ ዮሴፍ",
+   "language": "am",
+   "qenet": "tizita-minor",
+   "tuning": {
+    "offsets": [
+     0,
+     2,
+     3,
+     7,
+     8,
+     12
+    ],
+    "letters": [
+     "C",
+     "D",
+     "E♭",
+     "G",
+     "A♭",
+     "C"
+    ],
+    "rootPitchClass": 0,
+    "strings": "1–6, string 6 = octave of string 1"
+   },
+   "lyrics": [
+    {
+     "part": "chorus",
+     "lines": [
+      "ያለሽ ልዩ ጸጋ ያለሽ ልዩ ክብር",
+      "የሁሉ እመቤት በሰማይ በምድር",
+      "አቁራሪተ መዓት ምዕራገ ጸሎት",
+      "ሲነግሩሽ ሰሚነሽ ኪዳነ ምሕረት"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "በመከራ ላለው ሁኚለት መጽናኛ",
+      "ዕንባውን አብሺው አይዘን ዳግመኛ",
+      "ጉድለቱን ሙይለት በፈረሰው ቆመሽ",
+      "ስለምታስምሪ በልዩ ኪዳንሽ",
+      "ከኪዳንም በላይ ኪዳንሽ ልዩ ነው",
+      "እናቱ የሚልሽ አምላክሽ ልጅሽ ነው"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "ይበጠስ ከእጁ የወ[?]ነው ሰንሰለት",
+      "የሞቱ ደብዳቤ ይቀየር በሕይወት",
+      "አዲስ ተስፋ ሞልተሽ አዲስ ሰው አድርጊው",
+      "መቅበዝበዙን ይርሳ ድንግል አረጋጊው",
+      "ከኪዳንም በላይ ኪዳንሽ ልዩ ነው",
+      "እናቱ የሚልሽ አምላክሽ ልጅሽ ነው"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "በዕንባ የመጣው ይመለስ በደስታ",
+      "መጠማቱ ይቅር ይሞላ በእርካታ",
+      "ስእለቱ ሰምሮለት ይቁም ለምስጋና",
+      "የአብራኩን ክፋይ አሳቅፊውና",
+      "ከኪዳንም በላይ ኪዳንሽ ልዩ ነው",
+      "እናቱ የሚልሽ አምላክሽ ልጅሽ ነው"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "ተይዞ ለሚኖር በአልጋ ቁራኛ",
+      "ፍቺው እመቤቴ የደዌውን ዳኛ",
+      "መንገርስ ላንቺ ነው መማፀን ወዳንቺ",
+      "ተስፋን ለምትቀጥዪ ሕልምን ለምትፈቺ",
+      "ከኪዳንም በላይ ኪዳንሽ ልዩ ነው",
+      "እናቱ የሚልሽ አምላክሽ ልጅሽ ነው"
+     ]
+    }
+   ],
+   "lyricsStatus": "pending",
+   "notation": [
+    "51 5123 3_ 5432 321 1_",
+    "51 5123 3_ 5433 344 4_",
+    "123154 4_ 1321543",
+    "354321 512321",
+    "451 1232 2432321 1_ /2/",
+    "41 54344 4_ 41543443",
+    "354321 512321 1_",
+    "321122 2_ 321122 2_",
+    "321122 451 111 1_"
+   ],
+   "notationStatus": "complete",
+   "alignment": "Notation and lyrics are printed as separate blocks; the book gives no syllable-by-syllable alignment. Notation normally covers the first lyric block (chorus) and verses reuse it.",
+   "rhythm": "not-specified-in-source",
+   "verification": {
+    "status": "needs-review",
+    "issues": [
+     "Some lyric characters are hidden in the book binding or unreadable in every photograph of this page."
+    ],
+    "checkedAgainst": "scan",
+    "duplicatePhotosCompared": true
+   },
+   "collection": "pending",
+   "internal": {
+    "book": "የክራር መማሪያ መጽሐፍ (ዳዊት በገና የዜማ መሣሪያዎች ማሠልጠኛ ማዕከል)",
+    "section": "7.1",
+    "pages": "91-92",
+    "images": [
+     "031",
+     "032"
+    ],
+    "notes": "Chorus bracket (አዝ) covers first 3 lines in print. One word in verse 2 unclear (የወ?ነው)."
+   }
+  },
+  {
+   "id": "mz-21",
+   "number": 21,
+   "title": "ያንተ ወዳልሆነው",
+   "titleLatin": "Yante Wedalhonew",
+   "composer": "ቀሲስ ዳዊት ፋንታዬ",
+   "language": "am",
+   "qenet": "tizita-minor",
+   "tuning": {
+    "offsets": [
+     0,
+     2,
+     3,
+     7,
+     8,
+     12
+    ],
+    "letters": [
+     "C",
+     "D",
+     "E♭",
+     "G",
+     "A♭",
+     "C"
+    ],
+    "rootPitchClass": 0,
+    "strings": "1–6, string 6 = octave of string 1"
+   },
+   "lyrics": [
+    {
+     "part": "chorus",
+     "lines": [
+      "ያንተ ወዳልሆነው እጅህን አታንሳ",
+      "ከነዓንን ውረስ ያንን ካራን እርሳ",
+      "በሰገነትህ ቆይ አትይ ወደኋላ",
+      "ሌላ አምላክ የለህም ከእግዚአብሔር ሌላ"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "መንገዱን እንዳይጠፋህ የአርነቱ ፋና",
+      "ታሪክህን አጢነው ፈልግ እንደገና",
+      "የአንተነትህ ክብር ከዋለበት ስፍራ",
+      "ስምህን ለማግኘት ውጣ ከተራራ"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "ማስተዋል ይኑረው ጆሮ ያለው ይስማ",
+      "ጽዮን ማርያም ናት የንጉሥ ከተማ",
+      "የሚላችሁንም ሰምታችሁ አድርጉ",
+      "በጥበብ በእውቀት በጸጋው እደጉ"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "ልጅነት አግኝተህ አምነህ ተዋሕዶ",
+      "ዓዘቅት እንዳይገባህ ልብህ ከላይ ወርዶ",
+      "ሰገነት ሃይማኖት ቤትህ በተራራ",
+      "በክብር ያቆመህን አምላክህን ጥራ"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "ጠብቀህ አኑረው የአባትህን አደራ",
+      "ድንበሩን አትለፍ አክብር ያንን ስፍራ",
+      "በታሪክ ትውፊትህ በእምነትህ ጽና",
+      "የይሁዳ ጉዞ ላንተ አይሆንምና"
+     ]
+    }
+   ],
+   "lyricsStatus": "complete",
+   "notation": [
+    "3511 321 1_ 5432 244 4_ [bracket ×2]",
+    "1232343 543251 1_ [bracket ×2]",
+    "332321 1_ 535154 4_ [bracket ×2]",
+    "34232154 4_ 411 111 1_ [bracket ×2]"
+   ],
+   "notationStatus": "complete",
+   "alignment": "Notation and lyrics are printed as separate blocks; the book gives no syllable-by-syllable alignment. Notation normally covers the first lyric block (chorus) and verses reuse it.",
+   "rhythm": "not-specified-in-source",
+   "verification": {
+    "status": "verified",
+    "issues": [],
+    "checkedAgainst": "scan",
+    "duplicatePhotosCompared": true
+   },
+   "collection": "library",
+   "internal": {
+    "book": "የክራር መማሪያ መጽሐፍ (ዳዊት በገና የዜማ መሣሪያዎች ማሠልጠኛ ማዕከል)",
+    "section": "7.1",
+    "pages": "93-94",
+    "images": [
+     "032",
+     "033",
+     "034"
+    ],
+    "notes": "Lyrics continue p94."
+   }
+  },
+  {
+   "id": "esey-nega",
+   "number": 22,
+   "title": "እሰይ ነጋ",
+   "titleLatin": "Esey Nega",
+   "composer": "ሊቀ መዘምራን ቴዎድሮስ ዮሴፍ",
+   "language": "am",
+   "qenet": "tizita-second",
+   "tuning": {
+    "offsets": [
+     0,
+     2,
+     5,
+     7,
+     10,
+     12
+    ],
+    "letters": [
+     "D",
+     "E",
+     "G",
+     "A",
+     "C",
+     "D"
+    ],
+    "rootPitchClass": 2,
+    "strings": "1–6, string 6 = octave of string 1"
+   },
+   "lyrics": [
+    {
+     "part": "chorus",
+     "lines": [
+      "እሰይ ነጋ/2/ ላመሰግንህ ነው",
+      "ዓይኔን የከደንኩት አንተን አምኜ ነው/2/"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "በበደሌ ሳትፈርድ ትጠብቀኛለህ",
+      "ከኔ በላይ ለኔ ታስብልኛለህ",
+      "የማታንቀላፋው ትጉህ እረኛዬ",
+      "ብርሃኑን ያየሁት ባንተ ነው ጌታዬ"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "[gutter]ቼ ሰጠሁ ላንተው አሳልፌ",
+      "[gutter]ም እተኛለሁ በክንድህ አርፌ",
+      "[gutter]መስገን ማለትን በብርሃን ጨለማ",
+      "[gutter]ተምረኛለህ በወፎቹ ዜማ"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "ትናንትናን ታልፎ ስላየሁ አዲስ ቀን",
+      "ከእንቅልፌ ስነቃ እላለሁ ተመስገን",
+      "አንተ ባታነጋው የጨለመውን",
+      "አልኖርም ነበረ ዛሬ ባልኩት ቀን"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "ሁሉም የሚሆነው እንደየ ሥርዓቱ",
+      "ባንተ ብቻ እኮ ነው መጨለም መንጋቱ",
+      "ስላደረከልኝ ምኔን ልክፈልህ",
+      "ተመስገን ብቻ ነው ሥላሴ ዋጋህ"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "በብርሃን ተተካ አስፈሪው ጨለማ",
+      "እንደኔማ ሳይሆን ምሕረትህ ቀድማ",
+      "የኔ ያልኳት ዛሬ ነግታ የምትመሸው",
+      "በጥበቤ አይደለም በበጎነትህ ነው"
+     ]
+    }
+   ],
+   "lyricsStatus": "pending",
+   "notation": [
+    "32154 15431 1212 222 2_",
+    "234554 123454 234554 1212 22 2_",
+    "345115 123454 [bracket ×2]",
+    "345115 1212 22 2_ [bracket ×2]"
+   ],
+   "notationStatus": "complete",
+   "alignment": "Notation and lyrics are printed as separate blocks; the book gives no syllable-by-syllable alignment. Notation normally covers the first lyric block (chorus) and verses reuse it.",
+   "rhythm": "not-specified-in-source",
+   "verification": {
+    "status": "needs-review",
+    "issues": [
+     "Some lyric characters are hidden in the book binding or unreadable in every photograph of this page."
+    ],
+    "checkedAgainst": "scan",
+    "duplicatePhotosCompared": true
+   },
+   "collection": "pending",
+   "internal": {
+    "book": "የክራር መማሪያ መጽሐፍ (ዳዊት በገና የዜማ መሣሪያዎች ማሠልጠኛ ማዕከል)",
+    "section": "7.2",
+    "pages": "96-97",
+    "images": [
+     "035",
+     "036"
+    ],
+    "notes": "Section 7.2.1 የአንቺ ሆዬ ዶርያን ሞድ /ትዝታ 2nd/ መዝሙራት. Footnote 14: these mezmurs are played by treating the 2nd degree of Tizita Major as the base (i.e. Dorian = Tizita Major started on string 2). First characters of 4 lines in verse 2 hidden in binding in both photos. Existing app id 'esey-nega'."
+   },
+   "video": "Gu_88l0yQvM",
+   "recordingCredit": "Liqe Mezemran Tewodros Yosef · Mahtot Tube",
+   "recordingNote": "Not independently matched to the textbook score."
+  },
+  {
+   "id": "mz-23",
+   "number": 23,
+   "title": "በድንኳኔ",
+   "titleLatin": "Bedinkuane",
+   "composer": "ሊቀ መዘምራን ቴዎድሮስ ዮሴፍ",
+   "language": "am",
+   "qenet": "tizita-second",
+   "tuning": {
+    "offsets": [
+     0,
+     2,
+     5,
+     7,
+     10,
+     12
+    ],
+    "letters": [
+     "D",
+     "E",
+     "G",
+     "A",
+     "C",
+     "D"
+    ],
+    "rootPitchClass": 2,
+    "strings": "1–6, string 6 = octave of string 1"
+   },
+   "lyrics": [
+    {
+     "part": "chorus",
+     "lines": [
+      "በድንኳኔ ዕልልታ ሙሉ ነው",
+      "በድንኳኔ ዝማሬ ሙሉ ነው",
+      "በማንነቴ ላይ እግዚአብሔር ታላቅ ነው"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "ፍላጻውን የጠላቴን ቁጣ",
+      "መከታልኝ ወደኔ እየመጣ",
+      "በራራልኝ በርሱ በወዳጄ",
+      "ሰላም ሰፍኗል በጓዳ በደጄ"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "የመንገዴን ጥርጊያውን አቅንቶ",
+      "የሰለለ ጉልበቴን አጽንቶ",
+      "ከፊት ለፊት በድል ቀድሞልኛል",
+      "በምስጋናው ከኋላ ልጮኻል"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "ስላልተወኝ አንዳች አጣህ ብሎ",
+      "ሙሉ ሰው ነኝ የለኝም ጎደሎ",
+      "በከፍታ ብኖር በዝቅታ",
+      "ደስተኛ ነኝ ሁል ጊዜ በጌታ"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "ማማረር ማጉረምረም ትቻለሁ",
+      "አንደበቱን ቅኔ ሞልቻለሁ",
+      "ቢፈራረቅ ብርሃን ጨለማ",
+      "ከቶ አልወርድም ከምስጋና ማማ"
+     ]
+    }
+   ],
+   "lyricsStatus": "complete",
+   "notation": [
+    "1312 234332",
+    "1312 344554",
+    "45115431 1212 222",
+    "5113 233 333",
+    "51112 122 222",
+    "5113 233321",
+    "45431 1212 222 512_"
+   ],
+   "notationStatus": "complete",
+   "alignment": "Notation and lyrics are printed as separate blocks; the book gives no syllable-by-syllable alignment. Notation normally covers the first lyric block (chorus) and verses reuse it.",
+   "rhythm": "not-specified-in-source",
+   "verification": {
+    "status": "needs-review",
+    "issues": [
+     "One word or attribution reading is uncertain; see notes."
+    ],
+    "checkedAgainst": "scan",
+    "duplicatePhotosCompared": false
+   },
+   "collection": "library",
+   "internal": {
+    "book": "የክራር መማሪያ መጽሐፍ (ዳዊት በገና የዜማ መሣሪያዎች ማሠልጠኛ ማዕከል)",
+    "section": "7.2",
+    "pages": "98-99",
+    "images": [
+     "037"
+    ],
+    "notes": "Song 7.2.1 no.2. Single photo (037); print is speckled/smudged. Notation line 7: '222' and '512' underlined; chorus line 4 'በምስጋናው ከኋላ ልጮኻል' reading partly uncertain ('ልጮኻል')."
+   }
+  },
+  {
+   "id": "mz-24",
+   "number": 24,
+   "title": "ባሕረ ጥበባት",
+   "titleLatin": "Bahire Tibebat",
+   "composer": "",
+   "language": "am",
+   "qenet": "tizita-second",
+   "tuning": {
+    "offsets": [
+     0,
+     2,
+     5,
+     7,
+     10,
+     12
+    ],
+    "letters": [
+     "D",
+     "E",
+     "G",
+     "A",
+     "C",
+     "D"
+    ],
+    "rootPitchClass": 2,
+    "strings": "1–6, string 6 = octave of string 1"
+   },
+   "lyrics": [
+    {
+     "part": "verse",
+     "lines": [
+      "ቤተ ክርስቲያን ባሕረ ጥበባት/2/",
+      "አትመረመርም/2/ እጅግ ትልቅ ናት"
+     ]
+    }
+   ],
+   "lyricsStatus": "complete",
+   "notation": [
+    "13421152 122 222 2_ 13421151 455 555 5_",
+    "3451 443445 5_ 3451 4434 122 222"
+   ],
+   "notationStatus": "complete",
+   "alignment": "Notation and lyrics are printed as separate blocks; the book gives no syllable-by-syllable alignment. Notation normally covers the first lyric block (chorus) and verses reuse it.",
+   "rhythm": "not-specified-in-source",
+   "verification": {
+    "status": "verified",
+    "issues": [],
+    "checkedAgainst": "scan",
+    "duplicatePhotosCompared": false
+   },
+   "collection": "library",
+   "internal": {
+    "book": "የክራር መማሪያ መጽሐፍ (ዳዊት በገና የዜማ መሣሪያዎች ማሠልጠኛ ማዕከል)",
+    "section": "7.2",
+    "pages": "99",
+    "images": [
+     "037"
+    ],
+    "notes": "Short mezmur; complete as printed (2 lines)."
+   }
+  },
+  {
+   "id": "selam-leki",
+   "number": 25,
+   "title": "ሰላም ለኪ",
+   "titleLatin": "Selam Leki",
+   "composer": "",
+   "language": "gez",
+   "qenet": "tizita-third",
+   "tuning": {
+    "offsets": [
+     0,
+     3,
+     5,
+     8,
+     10,
+     12
+    ],
+    "letters": [
+     "E",
+     "G",
+     "A",
+     "C",
+     "D",
+     "E"
+    ],
+    "rootPitchClass": 4,
+    "strings": "1–6, string 6 = octave of string 1"
+   },
+   "lyrics": [
+    {
+     "part": "verse",
+     "lines": [
+      "ሰላም ለኪ እንዘ ንሰግድ ንብለኪ",
+      "ማርያም እምነ ናስተበቍዓኪ",
+      "እምአርዌ ነዓዊ ተማኅፀነ ብኪ",
+      "በእንተ ሐና እምኪ ወኢያቄም አቡኪ",
+      "ማኅበረነ ዮም/3/ ድንግል ባርኪ"
+     ]
+    }
+   ],
+   "lyricsStatus": "complete",
+   "notation": [
+    "332151 1_ 412332 234 4_",
+    "2345 1232 2_ 41232151 1_",
+    "12321232 2_ 3433 333 3_",
+    "42451 111 451_ 2345444 4_",
+    "45345 1232 2_ 41232151 1_ 412321234 33 333"
+   ],
+   "notationStatus": "complete",
+   "alignment": "Notation and lyrics are printed as separate blocks; the book gives no syllable-by-syllable alignment. Notation normally covers the first lyric block (chorus) and verses reuse it.",
+   "rhythm": "not-specified-in-source",
+   "verification": {
+    "status": "verified",
+    "issues": [],
+    "checkedAgainst": "scan",
+    "duplicatePhotosCompared": false
+   },
+   "collection": "library",
+   "internal": {
+    "book": "የክራር መማሪያ መጽሐፍ (ዳዊት በገና የዜማ መሣሪያዎች ማሠልጠኛ ማዕከል)",
+    "section": "7.3",
+    "pages": "101",
+    "images": [
+     "039"
+    ],
+    "notes": "Section 7.3.1 የትዝታ 3rd መዝሙራት, song 1. Footnote 15: these songs are played by treating the 3rd degree of Tizita Major as the base (Phrygian). Existing app id 'selam-leki' (had only 2 lyric lines; now 5 lines = complete as printed)."
+   },
+   "recording": "https://www.ethiopianorthodox.org/churchmusic/zema%20timehert%20bet/mahlet%20yared/6%20aququam%20zemezmur%20zetekle/45%20%20mezmrur%20zefasika/0%20%20ztinae%20beal.mp3",
+   "recordingCredit": "Ethiopian Orthodox Tewahedo Church · Mezmur Ze Tinsae",
+   "recordingNote": "Not independently matched to the textbook score."
+  },
+  {
+   "id": "semay-teum",
+   "number": 26,
+   "title": "ስምኪ ጥዑም",
+   "titleLatin": "Simki Tium",
+   "composer": "",
+   "language": "gez",
+   "qenet": "tizita-third",
+   "tuning": {
+    "offsets": [
+     0,
+     3,
+     5,
+     8,
+     10,
+     12
+    ],
+    "letters": [
+     "E",
+     "G",
+     "A",
+     "C",
+     "D",
+     "E"
+    ],
+    "rootPitchClass": 4,
+    "strings": "1–6, string 6 = octave of string 1"
+   },
+   "lyrics": [
+    {
+     "part": "verse",
+     "lines": [
+      "ማርያም ስምኪ ጥዑም /2/",
+      "ስምኪ ጥዑም /4/ ማርያም ስምኪ ጥዑም"
+     ]
+    }
+   ],
+   "lyricsStatus": "complete",
+   "notation": [
+    "2234 4_ 244433 3_ 2213 333333 3_",
+    "22343 331 451 512 2_ /2/ 2213 333333 3_"
+   ],
+   "notationStatus": "complete",
+   "alignment": "Notation and lyrics are printed as separate blocks; the book gives no syllable-by-syllable alignment. Notation normally covers the first lyric block (chorus) and verses reuse it.",
+   "rhythm": "not-specified-in-source",
+   "verification": {
+    "status": "verified",
+    "issues": [],
+    "checkedAgainst": "scan",
+    "duplicatePhotosCompared": false
+   },
+   "collection": "library",
+   "internal": {
+    "book": "የክራር መማሪያ መጽሐፍ (ዳዊት በገና የዜማ መሣሪያዎች ማሠልጠኛ ማዕከል)",
+    "section": "7.3",
+    "pages": "102",
+    "images": [
+     "040"
+    ],
+    "notes": "Song 7.3.1 no.2. CORRECTS existing app entry 'semay-teum' (ሰማይ ጥዑም, 'title reading provisional'): the printed title is ስምኪ ጥዑም and the notation matches the existing entry. Complete as printed."
+   }
+  },
+  {
+   "id": "mz-27",
+   "number": 27,
+   "title": "ክፉ ስሜን",
+   "titleLatin": "Kifu Simen",
+   "composer": "ዲ/ን ተኸሉና ሰላም [composer reading uncertain]",
+   "language": "am",
+   "qenet": "ambassel-mix",
+   "tuning": {
+    "offsets": [
+     0,
+     2,
+     5,
+     7,
+     9,
+     12
+    ],
+    "letters": [
+     "G",
+     "A",
+     "C",
+     "D",
+     "E",
+     "G"
+    ],
+    "rootPitchClass": 7,
+    "strings": "1–6, string 6 = octave of string 1"
+   },
+   "lyrics": [
+    {
+     "part": "chorus",
+     "lines": [
+      "ክፉ ስሜን ታሪኬን ጌታ ለወጠ",
+      "የሚያስደንቅ ምሕረቱ በኔ ላይ ገለጠ",
+      "እግዚአብሔር ይመስገን ይህን ያደረገ"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "የጥፋትን ድንጋይ በእጄ ተፈልቅቃ",
+      "ወንጌል አስጨበጠኝ አረገኝ ምርጥ ዕቃ",
+      "ብርሃን አለበሰኝ ጨለማዬን ንቆ",
+      "ጳውሎስ ተብያለሁ ጠራኝ በደማስቆ ብርሃንን ፈንጥቆ"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "ባልችል ለመቀበል ያን የድንጋይ ናዳ",
+      "ከሳሼን ሸኝቶ ለቀቀኝ ያለዕዳ",
+      "ምሕረት የማይገባኝ ሳለሁ ሎሩሃማ",
+      "ይቅርታው አቀፈኝ ክሳቸው ተቀድሞ ተባልኩ ሩሃማ"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "ካራን አልከረምኩም ጣዖትን ትቻለሁ",
+      "ወደ አምላክ ፀሐይ ዓይኔን አቅንቻለሁ",
+      "አብርሃም አብርሃም ዘርህ ይብዛ አለኝ",
+      "ወዳጅ ዘመድ ሆኖ ከነዓን ጠበቀኝ የሁሉ አባት አለኝ"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "ወይን አልተጎነጨሁ አይደለም ሞቅታ",
+      "ያለዘር መቅረቴ ሰላሜን ቢያማታ",
+      "ውዴ ስለሰማኝ ብያለሁ ሳሙኤል",
+      "እጅህ በአፍህ ላይ ጫን ይድነቅህ እስራኤል ብያለሁ ሳሙኤል"
+     ]
+    }
+   ],
+   "lyricsStatus": "complete",
+   "notation": [
+    "2444 4_ 512322 115 5_",
+    "12322 115 5_ 132145 5_",
+    "1322 345 521544",
+    "3444 5532 344 444 234_",
+    "3444 5532 3323 222 2_",
+    "3411 2215 115 555 5_",
+    "3411 325 115 555 5_ 3412 1544"
+   ],
+   "notationStatus": "complete",
+   "alignment": "Notation and lyrics are printed as separate blocks; the book gives no syllable-by-syllable alignment. Notation normally covers the first lyric block (chorus) and verses reuse it.",
+   "rhythm": "not-specified-in-source",
+   "verification": {
+    "status": "verified",
+    "issues": [],
+    "checkedAgainst": "scan",
+    "duplicatePhotosCompared": false
+   },
+   "collection": "library",
+   "internal": {
+    "book": "የክራር መማሪያ መጽሐፍ (ዳዊት በገና የዜማ መሣሪያዎች ማሠልጠኛ ማዕከል)",
+    "section": "7.4",
+    "pages": "104-105",
+    "images": [
+     "041"
+    ],
+    "notes": "Section 7.4.1 የአምባሰል ሜክሶሊድያን ሞድ መዝሙራት, song 1. Footnote 16: played by treating the 4th degree of Tizita Major as the base. Line grouping into chorus/verses is editorial (print groups by indentation)."
+   }
+  },
+  {
+   "id": "mz-28",
+   "number": 28,
+   "title": "እንሂድ ተነሺ",
+   "titleLatin": "Inihid Teneshi",
+   "composer": "ማርታ ኃይለ ሥላሴ",
+   "language": "am",
+   "qenet": "ambassel-mix",
+   "tuning": {
+    "offsets": [
+     0,
+     2,
+     5,
+     7,
+     9,
+     12
+    ],
+    "letters": [
+     "G",
+     "A",
+     "C",
+     "D",
+     "E",
+     "G"
+    ],
+    "rootPitchClass": 7,
+    "strings": "1–6, string 6 = octave of string 1"
+   },
+   "lyrics": [
+    {
+     "part": "chorus",
+     "lines": [
+      "እንሂድ ተነሺ ሕፃኑን ይዘሽ",
+      "ዮሴፍ ሲልሽ ምናለ ሆድሽ/2/ ድንግል ሆይ",
+      "ድንግል ሆይ ምናለ ሆድሽ"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "ስለሰማ ሄሮድስ የሕፃኑን ዜና",
+      "በግፍ ሊያስገድለው ይፈልጋልና/2/",
+      "መልአኩ ለዮሴፍ በሕልሙ ነገረው",
+      "ድንግልን ወደ ግብጽ ይዘሃት ሽሽ አለው/2/"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "አሳስቢ ድንግል ሆይ የስደት ጉዞሽ",
+      "በልጅሽ ምክንያት የደረሰብሽ/2/",
+      "በግብፅ በረሀ ስትንከራተቺ",
+      "አጣሽ ዘመድ አዝማድ የሚያዝንልሽ ላንቺ/2/"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "ድንግል እንዴት ቻልሺው ሕፃን ይዘሽ ስደት",
+      "ላንድ ቀን ይከብዳል እንኳን ለዓመታት/2/",
+      "ሽፍቶች ሲማከሩ እነሱን ለመያዝ",
+      "የድንግል እንባዋ ሆነ እንደ አባይ ወንዝ/2/"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "በጣለችው ጊዜ ሕፃኑን ኮቲባ",
+      "ልቡናን ይከፍላል ያነባችው እንባ/2/",
+      "አይዞሽ እናቴ ሆይ አታልቅሺ አትዘኝ",
+      "ጊዜዬ ገና ነው ሄሮድስም አይገድለኝ/2/"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "ሕፃኑ እንዲህ ብሎ እናቱን አጽናናት",
+      "የአምላክነቱ ምሥጢር ሲገልፅላት/2/",
+      "በሕፃንነቱ ልጅሽ የረገጣት",
+      "የአሥራት ሃገርሽ ኢትዮጵያ ናት/2/",
+      "የሄሮድስን መሞት መልአኩ ሲያበስራት",
+      "ድንግል ተመለሰች ወደ ሃገርዋ ናዝሬት/2/"
+     ]
+    }
+   ],
+   "lyricsStatus": "complete",
+   "notation": [
+    "44234541 1_ 234 444 4_",
+    "125 1232 2_ 32434 4_ 44151 512 2_",
+    "1235432 32434 4_",
+    "44224541 1_ 234 444 4_ [bracket ×2]",
+    "41251232 2_ 32452323 3_ 324 444 4_ [bracket ×2]"
+   ],
+   "notationStatus": "complete",
+   "alignment": "Notation and lyrics are printed as separate blocks; the book gives no syllable-by-syllable alignment. Notation normally covers the first lyric block (chorus) and verses reuse it.",
+   "rhythm": "not-specified-in-source",
+   "verification": {
+    "status": "verified",
+    "issues": [],
+    "checkedAgainst": "scan",
+    "duplicatePhotosCompared": true
+   },
+   "collection": "library",
+   "internal": {
+    "book": "የክራር መማሪያ መጽሐፍ (ዳዊት በገና የዜማ መሣሪያዎች ማሠልጠኛ ማዕከል)",
+    "section": "7.4",
+    "pages": "105-106",
+    "images": [
+     "041",
+     "042"
+    ],
+    "notes": "Lyrics p105-106. Underlined phrases before /2/ are repeated responses."
+   }
+  },
+  {
+   "id": "mz-29",
+   "number": 29,
+   "title": "ተገኘ ካንቺ",
+   "titleLatin": "Tegegne Kanchi",
+   "composer": "አረጋዊ ተ/መድህን",
+   "language": "am",
+   "qenet": "ambassel-mix",
+   "tuning": {
+    "offsets": [
+     0,
+     2,
+     5,
+     7,
+     9,
+     12
+    ],
+    "letters": [
+     "G",
+     "A",
+     "C",
+     "D",
+     "E",
+     "G"
+    ],
+    "rootPitchClass": 7,
+    "strings": "1–6, string 6 = octave of string 1"
+   },
+   "lyrics": [
+    {
+     "part": "chorus",
+     "lines": [
+      "ተገኘ ካንቺ ዕርቅ ሰላም",
+      "አንድያ ልጅሽ መድኃኔዓለም",
+      "ሰላም ላንቺ ይሁን ማርያም/2/"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "ትንቢት ተነግሮ በነቢያቱ",
+      "ካንቺ እንዲወለድ ቸር መድኃኒቱ",
+      "አምላክ ሰው ቢሆን ጌታ ናዝራዊ",
+      "ዓለሙ ሆነ ፍጹም ሰላማዊ"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "የአዳም ተስፋው የዘመን ሕልሙ",
+      "መታረቂያው ሆንሽ ደስታ ሰላሙ",
+      "መድኃኒት ወልደሽ ድኅነት ታወጀ",
+      "በሆድሽ ፍሬ የአዳም ዘር ተዋጀ"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "የበረከት ምንጭ ማርያም አንቺ ነሽ",
+      "ጎዶሎቻችንን የተሞላብሽ",
+      "እጅ እንነሳለን በትሕትና",
+      "የሕይወት ምግብ ካንቺ ወጥቷልና"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "ጠርተንሽ ድንግል ጸጋን ለብሰናል",
+      "ስንዘምርልሽ ዋጋ አግኝተናል",
+      "ካንቺ ምስጋና አንወጣም ከቶ",
+      "በወለድሽልን ሰላማችን በዝቶ"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "ስምሽ ጥዑም ነው ፍጹም እርካታ",
+      "የዓለም መዳኛ የፍጥረት ደስታ",
+      "መች እንደክማለን ለምስጋናሽ",
+      "ዘወትር ይነገር ድንግል ውዳሴሽ"
+     ]
+    }
+   ],
+   "lyricsStatus": "complete",
+   "notation": [
+    "2343451 23444 234_",
+    "234345 5_ 111512 2_",
+    "1332112 5515 5_ 1332112 34444 234_",
+    "443451 23444 234_",
+    "443451 23444 234_",
+    "333241 332322 2_",
+    "33323 3_ 351 4444 234_"
+   ],
+   "notationStatus": "complete",
+   "alignment": "Notation and lyrics are printed as separate blocks; the book gives no syllable-by-syllable alignment. Notation normally covers the first lyric block (chorus) and verses reuse it.",
+   "rhythm": "not-specified-in-source",
+   "verification": {
+    "status": "verified",
+    "issues": [],
+    "checkedAgainst": "scan",
+    "duplicatePhotosCompared": true
+   },
+   "collection": "library",
+   "internal": {
+    "book": "የክራር መማሪያ መጽሐፍ (ዳዊት በገና የዜማ መሣሪያዎች ማሠልጠኛ ማዕከል)",
+    "section": "7.4",
+    "pages": "107-108",
+    "images": [
+     "042",
+     "043"
+    ],
+    "notes": "Lyrics p107-108; complete as printed."
+   }
+  },
+  {
+   "id": "mz-30",
+   "number": 30,
+   "title": "እውነት ስለሆነ",
+   "titleLatin": "Ewnet Silehone",
+   "composer": "ሊቀ መዘምራን ይልማ ኃይሉ",
+   "language": "am",
+   "qenet": "bati-minor",
+   "tuning": {
+    "offsets": [
+     0,
+     3,
+     5,
+     7,
+     10,
+     12
+    ],
+    "letters": [
+     "A",
+     "C",
+     "D",
+     "E",
+     "G",
+     "A"
+    ],
+    "rootPitchClass": 9,
+    "strings": "1–6, string 6 = octave of string 1"
+   },
+   "lyrics": [
+    {
+     "part": "chorus",
+     "lines": [
+      "እውነት ስለሆነ ኢየሱስ ክርስቶስ",
+      "ዋለ በአደባባይ ሲሰደብ ሲከሰስ",
+      "የሐሰት ዳኝነት አምላክን ወቀሰው",
+      "ሕይወት ሰጠን እንጂ ጥፋቱ ምንድነው"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "ከቃሉ እብለትን ባያገኙበትም",
+      "ዝምታውን አይተው አላዘኑለትም",
+      "ባላወቁት መጠን ጠሉት ካለበደል",
+      "ጥፋቱ ምን ይሆን የሚያደርስ ከመስቀል/2/"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "የልቡን ትሕትና ፍቅሩን ሳያስተውሉት",
+      "ቸሩ ጌታችንን አቻኩለው ሰቀሉት",
+      "እርጎርጉትን ጌታ ቸንክረው ሰቀሉት [reading of first word uncertain]",
+      "ሞትን አስወግዶ ቢሰጣቸው ሕይወት/2/"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "ስለ ቸርነቱ ስድብን ከፈሉት",
+      "ስለ ርኅራኄው የእሾህ አክሊል ሰጡት",
+      "ሐሞትና ከርቤ ሆምጣጤ ደባልቀው",
+      "መራር አስጎነጩት ጨክኖ ልባቸው /2/"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "ፈውስን ለሰጣቸው ልባቸውን ሞልተው",
+      "አሉት ወንበዴ ነው ስቀለው ስቀለው",
+      "ከእጁ በረከትን የተሻሙ ሁሉ",
+      "ይጮኹ ነበረ ይሰቀል እያሉ/2/"
+     ]
+    }
+   ],
+   "lyricsStatus": "pending",
+   "notation": [
+    "345 55115 5_ 5111521 [bracket ×2]",
+    "3215151 3444345 5_ [bracket ×2]",
+    "33343451 3334345 5_",
+    "33343321 111512 2_",
+    "33343451 3334345 5_",
+    "33343321 1115121 33343321 1154345 5_"
+   ],
+   "notationStatus": "complete",
+   "alignment": "Notation and lyrics are printed as separate blocks; the book gives no syllable-by-syllable alignment. Notation normally covers the first lyric block (chorus) and verses reuse it.",
+   "rhythm": "not-specified-in-source",
+   "verification": {
+    "status": "needs-review",
+    "issues": [
+     "Some lyric characters are hidden in the book binding or unreadable in every photograph of this page."
+    ],
+    "checkedAgainst": "scan",
+    "duplicatePhotosCompared": false
+   },
+   "collection": "pending",
+   "internal": {
+    "book": "የክራር መማሪያ መጽሐፍ (ዳዊት በገና የዜማ መሣሪያዎች ማሠልጠኛ ማዕከል)",
+    "section": "7.5",
+    "pages": "110-111",
+    "images": [
+     "044"
+    ],
+    "notes": "Section 7.5.1 የባቲ ማይነር ቅኝት መዝሙራት, song 1. Footnote 17: played by treating the 5th degree of Tizita Major as the base. Lyrics p110-111."
+   }
+  },
+  {
+   "id": "mz-31",
+   "number": 31,
+   "title": "አለ ለኔ የተሻለ ነገር",
+   "titleLatin": "Ale Lene Yeteshale Neger",
+   "composer": "ሊቀ መዘምራን ቴዎድሮስ ዮሴፍ",
+   "language": "am",
+   "qenet": "bati-minor",
+   "tuning": {
+    "offsets": [
+     0,
+     3,
+     5,
+     7,
+     10,
+     12
+    ],
+    "letters": [
+     "A",
+     "C",
+     "D",
+     "E",
+     "G",
+     "A"
+    ],
+    "rootPitchClass": 9,
+    "strings": "1–6, string 6 = octave of string 1"
+   },
+   "lyrics": [
+    {
+     "part": "chorus",
+     "lines": [
+      "አለ ለኔ የተሻለ ነገር/2/",
+      "ዛሬን ባዝን ለጊዜው ብቸገር አለ ለኔ የተሻለ ነገር"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "በእጄ የጨበጥኩት በድንገት ቢበተን",
+      "ዙርያዬን ቢከበኝ ያላሰብኩት ሐዘን",
+      "እንባዬ በደስታ መቀየሩ አይቀርም",
+      "እተማመናለሁ በጌታዬ አላፍርም",
+      "ሀብቴን ልጄን ባጣ እርሱ እንደወደደ",
+      "የኢዮብ መከራ በኔም ከወረደ",
+      "እራቁቴን መጣሁ እንዲሁ እሄዳለሁ",
+      "ከዚህ የላቀውን ከርሱ እጠብቃለሁ"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "መከራው ቢከብደኝ ከዙፋን ወርጄ",
+      "ከርስቴ ብሰደድ በአቤሴሎም ልጄ",
+      "ቀኑ እስከሚነጋ አልፈራም ጨለማ",
+      "ዳግም እለብሳለሁ የጽዮንን ግርማ"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "አሳዳጄ ቢያይል ጉልበቱ ቢጸና",
+      "ተግዳሮቱ በዝቶ ወደኔ ቢያቀና",
+      "የከበረው ድንጋይ አለ በወንጭፌ",
+      "እቋቋመዋለሁ እሱን ተደግፌ"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "በናባው ተራራ ቢሆን መቃብሬ",
+      "ከነዓን ባልገባ ከሕዝቡ ጋር አብሬ",
+      "አለችኝ በሰማይ ቤት እጅግ የከበረች",
+      "በጆሮ ያልተሰማች በዓይንም ያልታየች"
+     ]
+    }
+   ],
+   "lyricsStatus": "complete",
+   "notation": [
+    "55551 1543232 2_ /2/",
+    "54521 3334321 32151 555 555 5_",
+    "452 222 433 22215 [bracket ×2]",
+    "233 344 443215 5_ [bracket ×2]"
+   ],
+   "notationStatus": "complete",
+   "alignment": "Notation and lyrics are printed as separate blocks; the book gives no syllable-by-syllable alignment. Notation normally covers the first lyric block (chorus) and verses reuse it.",
+   "rhythm": "not-specified-in-source",
+   "verification": {
+    "status": "verified",
+    "issues": [],
+    "checkedAgainst": "scan",
+    "duplicatePhotosCompared": true
+   },
+   "collection": "library",
+   "internal": {
+    "book": "የክራር መማሪያ መጽሐፍ (ዳዊት በገና የዜማ መሣሪያዎች ማሠልጠኛ ማዕከል)",
+    "section": "7.5",
+    "pages": "111-112",
+    "images": [
+     "044",
+     "045",
+     "046"
+    ],
+    "notes": "Lyrics p111-112; complete as printed."
+   }
+  },
+  {
+   "id": "mz-32",
+   "number": 32,
+   "title": "ወደኔ ወደኔ",
+   "titleLatin": "Wedene Wedene",
+   "composer": "ሲስተር ሄለን",
+   "language": "am",
+   "qenet": "bati-minor",
+   "tuning": {
+    "offsets": [
+     0,
+     3,
+     5,
+     7,
+     10,
+     12
+    ],
+    "letters": [
+     "A",
+     "C",
+     "D",
+     "E",
+     "G",
+     "A"
+    ],
+    "rootPitchClass": 9,
+    "strings": "1–6, string 6 = octave of string 1"
+   },
+   "lyrics": [
+    {
+     "part": "chorus",
+     "lines": [
+      "ወደኔ ወደኔ ተመልከቺ እመ አምላክ ወደኔ",
+      "ወደኔ ወደኔ ተመልከቺ ድንግል ሆይ ወደኔ",
+      "እንድጽናና በቀረው ዘመኔ"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "ከኔ ይራቅ የጠላት ከንዱ",
+      "መልካም ይሁን የልጅሽ ፍርዱ",
+      "እረፍቴ ነሽ የሰላም እናት",
+      "እመ ብርሃን ድንግል አዛኝት"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "ልቅረብ ፊትሽ ልባረክ ዛሬ",
+      "አልሰለችም ላንቺ ዘምሬ",
+      "ተመልከቺ ወደኔ ድንግል",
+      "በልመናሽ ልቤ ተማምኗል"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "ፀሐየ ጽድቅ በክንድሽ ላይ ነው",
+      "ምሕረቱን ባንቺ አገኘው",
+      "ከባረከሺው ቤቴን በምልጃሽ",
+      "ጠላት ከኔ ይታያል ሲሸሽ"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "የአልባስጥሮስ ሽቶዬ ሁኚ",
+      "የጌታ እናት ድንግል አዛኚ",
+      "መማፀኛ ግንብ ነሽና",
+      "በጸሎትሽ ልቤ ይጽናና"
+     ]
+    }
+   ],
+   "lyricsStatus": "complete",
+   "notation": [
+    "2344345 5_ 123321 444343 3_ /2/",
+    "23321 233215 5_",
+    "33343 33212 2_",
+    "5154 4_ 51112 2_",
+    "33343 33212 2_",
+    "515451 22115 5"
+   ],
+   "notationStatus": "complete",
+   "alignment": "Notation and lyrics are printed as separate blocks; the book gives no syllable-by-syllable alignment. Notation normally covers the first lyric block (chorus) and verses reuse it.",
+   "rhythm": "not-specified-in-source",
+   "verification": {
+    "status": "verified",
+    "issues": [],
+    "checkedAgainst": "scan",
+    "duplicatePhotosCompared": true
+   },
+   "collection": "library",
+   "internal": {
+    "book": "የክራር መማሪያ መጽሐፍ (ዳዊት በገና የዜማ መሣሪያዎች ማሠልጠኛ ማዕከል)",
+    "section": "7.5",
+    "pages": "112-113",
+    "images": [
+     "045",
+     "046"
+    ],
+    "notes": "Song 7.5.1 no.3. Last notation digit '5' on line 6 not clearly underlined. Lyrics may continue p114 — check."
+   }
+  },
+  {
+   "id": "hager-alen",
+   "number": 33,
+   "title": "ሀገር አለን",
+   "titleLatin": "Hager Alen",
+   "composer": "ቀሲስ ምንዳዬ ብርሃኑ",
+   "language": "am",
+   "qenet": "bati-lydian",
+   "tuning": {
+    "offsets": [
+     0,
+     4,
+     6,
+     7,
+     11,
+     12
+    ],
+    "letters": [
+     "C",
+     "E",
+     "F♯",
+     "G",
+     "B",
+     "C"
+    ],
+    "rootPitchClass": 0,
+    "strings": "1–6, string 6 = octave of string 1"
+   },
+   "lyrics": [
+    {
+     "part": "chorus",
+     "lines": [
+      "ሀገር አለን እኛስ በሰማያት ርስት አለን በሰማያት",
+      "አምላካችን እኛስ በሰማያት አስቀድሞ የሠራልን ያዘጋጃት"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "ልጆቹ ነን እንወርሳለን ባርነትን ጠርቆታል [bracket ×2]",
+      "ደሙን ከፍሎ ቃል ኪዳኑን አጽንቶታል [bracket ×2]"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "የተከልነው ድንኳን ድንገት ይነቀላል",
+      "የዚህ ዓለም ጥበብ አይፀናም ይሻራል",
+      "የርስቱ መያዣ ደሙ አለ በእጃችን",
+      "አይደለም በምድር ሰማይ ነው ቤታችን /2/"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "ከልጅነት ወርደን የተሰደድንባት",
+      "ዕፀ በለስ ቆርጠን በበደል ያጣናት",
+      "ዳግም ተከፍታለች በመስቀል መከራ",
+      "ገብተናል ከሰርጉ ታርደልን ሙሽራ /2/"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "ጉዞ ቤተ ልሔም የተጀመረ ነው",
+      "መነሻው ኤፍራታ ፍጻሜው መስቀል ነው",
+      "አምኖ የሰቀለ የሥጋ ምኞቱ",
+      "ድፍረቱ ደሙ ነው ይወርሳል ርስቱ /2/"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "ዘመኑን ዋጅተናል መብራታችን በርቷል",
+      "በማሰሮቻችንም ዘይታችን ሞልቷል",
+      "የምድር ቆነጃጅት ሰልፉን አሳምሩ",
+      "ሙሽራችን ቀድሞ ሳይዘጋ በሩ /2/"
+     ]
+    }
+   ],
+   "lyricsStatus": "complete",
+   "notation": [
+    "5111 445151 12343 432334",
+    "5111 445151 12343 43221 2323 3_",
+    "4151 15432 2321 23245 [bracket ×2]",
+    "1323 43254 4151 234151_ [bracket ×2]",
+    "4441 51 5154334",
+    "222434 343211 1_",
+    "4441 51 5154334",
+    "222434 3432151 1_ /2/"
+   ],
+   "notationStatus": "complete",
+   "alignment": "Notation and lyrics are printed as separate blocks; the book gives no syllable-by-syllable alignment. Notation normally covers the first lyric block (chorus) and verses reuse it.",
+   "rhythm": "not-specified-in-source",
+   "verification": {
+    "status": "verified",
+    "issues": [],
+    "checkedAgainst": "scan",
+    "duplicatePhotosCompared": true
+   },
+   "collection": "library",
+   "internal": {
+    "book": "የክራር መማሪያ መጽሐፍ (ዳዊት በገና የዜማ መሣሪያዎች ማሠልጠኛ ማዕከል)",
+    "section": "7.6",
+    "pages": "115-116",
+    "images": [
+     "047",
+     "048",
+     "055"
+    ],
+    "notes": "Section 7.6.1, only notated Bati Lydian song. Lyrics p115-116 (p116 found in unconfirmed image 055); complete as printed. Existing app id 'hager-alen'."
+   }
+  },
+  {
+   "id": "mz-34",
+   "number": 34,
+   "title": "አክሊሌ ነሽ",
+   "titleLatin": "Aklile Nesh",
+   "composer": "ቀሲስ ምንዳዬ ብርሃኑ",
+   "language": "am",
+   "qenet": "ambassel",
+   "tuning": {
+    "offsets": [
+     0,
+     1,
+     5,
+     7,
+     8,
+     12
+    ],
+    "letters": [
+     "C",
+     "C♯",
+     "F",
+     "G",
+     "G♯",
+     "C"
+    ],
+    "rootPitchClass": 0,
+    "strings": "1–6, string 6 = octave of string 1"
+   },
+   "lyrics": [
+    {
+     "part": "chorus",
+     "lines": [
+      "አክሊሌ ነሽ ማርያም ሞገሴ ነሽ",
+      "አክሊሌ ነሽ አክሊሌ ነሽ ማርያም ሞገሴ ነሽ"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "ዮሴፍም ይናገር በስደት ተጽናንቷል",
+      "ያዕቆብም በሕልሙ መሰላሉን አይቷል",
+      "የበገናው ምሥጢር ምን እንደነበረ",
+      "ጽዮን ሆይ እያለ ዳዊት መሰከረ"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "ትውልድ እንዲጠቀም ስምሽን አንስቶ",
+      "እነኋት ብሎናል ጌታ ተሰውቶ",
+      "የፍቅር ስጦታ የድሆች እናት",
+      "የክብር አክሊል ናት ዘውድ ሽልማት"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "ሙሴ በበረሀ ምን ተገለጠልህ",
+      "ሐመልማል በእሳት ሳይቃጠል አይተህ",
+      "ነቢያት ተነሱ ትንቢት ተፈፅሟል",
+      "ቃል ከሰማይ ወርዶ ሥጋን ተዋህዷል"
+     ]
+    },
+    {
+     "part": "verse",
+     "lines": [
+      "ለዓለም ሞኝነት ነው በስምሽ ማመኑ",
+      "ተአምርሽን መስማቱ ውዳሴን መድገሙ",
+      "እኔስ ምስክር ነኝ ዛሬም ለዘላለም",
+      "ማርያምን ሳይጠሩ ከቶ መጽደቅ የለም"
+     ]
+    }
+   ],
+   "lyricsStatus": "complete",
+   "notation": [
+    "344443 3321 1_ 23124 4_",
+    "34444543 34432 33215 12211",
+    "121 512 342344445 [bracket ×2]",
+    "121 512 3451 111 1_ [bracket ×2]"
+   ],
+   "notationStatus": "complete",
+   "alignment": "Notation and lyrics are printed as separate blocks; the book gives no syllable-by-syllable alignment. Notation normally covers the first lyric block (chorus) and verses reuse it.",
+   "rhythm": "not-specified-in-source",
+   "verification": {
+    "status": "verified",
+    "issues": [],
+    "checkedAgainst": "scan",
+    "duplicatePhotosCompared": true
+   },
+   "collection": "library",
+   "internal": {
+    "book": "የክራር መማሪያ መጽሐፍ (ዳዊት በገና የዜማ መሣሪያዎች ማሠልጠኛ ማዕከል)",
+    "section": "6.3.4",
+    "pages": "86-87",
+    "images": [
+     "065",
+     "067"
+    ],
+    "notes": "Ambassel song 5 (6.3.4.1). Pages 86-87 were found among the 'page-unconfirmed' photos (065, 067). Complete as printed."
+   }
+  }
+ ],
+ "recommended": [
+  {
+   "id": "rec-01",
+   "title": "እኔስ በምግባሬ",
+   "composer": "ሊቀ መዘምራን ኪነጥበብ ወ/ቂርቆስ",
+   "qenet": "tizita-major",
+   "tuning": {
+    "offsets": [
+     0,
+     2,
+     4,
+     7,
+     9,
+     12
+    ],
+    "letters": [
+     "C",
+     "D",
+     "E",
+     "G",
+     "A",
+     "C"
+    ],
+    "rootPitchClass": 0
+   },
+   "lyrics": [],
+   "lyricsStatus": "pending",
+   "notation": [],
+   "notationStatus": "not-in-source",
+   "verification": {
+    "status": "title-only",
+    "issues": [
+     "Listed by the textbook as a recommended mezmur for this qenet; the book gives no lyrics or notation."
+    ]
+   },
+   "collection": "recommended",
+   "internal": {
+    "pages": "61",
+    "images": [
+     "006",
+     "007"
+    ]
+   }
+  },
+  {
+   "id": "rec-02",
+   "title": "አቤት የዛን ጊዜ",
+   "composer": "ሊቀ መዘምራን ኪነጥበብ ወ/ቂርቆስ",
+   "qenet": "tizita-major",
+   "tuning": {
+    "offsets": [
+     0,
+     2,
+     4,
+     7,
+     9,
+     12
+    ],
+    "letters": [
+     "C",
+     "D",
+     "E",
+     "G",
+     "A",
+     "C"
+    ],
+    "rootPitchClass": 0
+   },
+   "lyrics": [],
+   "lyricsStatus": "pending",
+   "notation": [],
+   "notationStatus": "not-in-source",
+   "verification": {
+    "status": "title-only",
+    "issues": [
+     "Listed by the textbook as a recommended mezmur for this qenet; the book gives no lyrics or notation."
+    ]
+   },
+   "collection": "recommended",
+   "internal": {
+    "pages": "61",
+    "images": [
+     "006",
+     "007"
+    ]
+   }
+  },
+  {
+   "id": "rec-03",
+   "title": "አልፋና ኦሜጋ",
+   "composer": "ሊቀ መዘምራን ኪነጥበብ ወ/ቂርቆስ",
+   "qenet": "tizita-major",
+   "tuning": {
+    "offsets": [
+     0,
+     2,
+     4,
+     7,
+     9,
+     12
+    ],
+    "letters": [
+     "C",
+     "D",
+     "E",
+     "G",
+     "A",
+     "C"
+    ],
+    "rootPitchClass": 0
+   },
+   "lyrics": [],
+   "lyricsStatus": "pending",
+   "notation": [],
+   "notationStatus": "not-in-source",
+   "verification": {
+    "status": "title-only",
+    "issues": [
+     "Listed by the textbook as a recommended mezmur for this qenet; the book gives no lyrics or notation."
+    ]
+   },
+   "collection": "recommended",
+   "internal": {
+    "pages": "61",
+    "images": [
+     "006",
+     "007"
+    ]
+   }
+  },
+  {
+   "id": "rec-04",
+   "title": "የሰው ልጅ ሁልጊዜ",
+   "composer": "ሊቀ መዘምራን ኪነጥበብ ወ/ቂርቆስ",
+   "qenet": "tizita-major",
+   "tuning": {
+    "offsets": [
+     0,
+     2,
+     4,
+     7,
+     9,
+     12
+    ],
+    "letters": [
+     "C",
+     "D",
+     "E",
+     "G",
+     "A",
+     "C"
+    ],
+    "rootPitchClass": 0
+   },
+   "lyrics": [],
+   "lyricsStatus": "pending",
+   "notation": [],
+   "notationStatus": "not-in-source",
+   "verification": {
+    "status": "title-only",
+    "issues": [
+     "Listed by the textbook as a recommended mezmur for this qenet; the book gives no lyrics or notation."
+    ]
+   },
+   "collection": "recommended",
+   "internal": {
+    "pages": "61",
+    "images": [
+     "006",
+     "007"
+    ]
+   }
+  },
+  {
+   "id": "rec-05",
+   "title": "በርጠሜዎስ ነኝ",
+   "composer": "ሊቀ መዘምራን ይልማ ኃይሉ",
+   "qenet": "tizita-major",
+   "tuning": {
+    "offsets": [
+     0,
+     2,
+     4,
+     7,
+     9,
+     12
+    ],
+    "letters": [
+     "C",
+     "D",
+     "E",
+     "G",
+     "A",
+     "C"
+    ],
+    "rootPitchClass": 0
+   },
+   "lyrics": [],
+   "lyricsStatus": "pending",
+   "notation": [],
+   "notationStatus": "not-in-source",
+   "verification": {
+    "status": "title-only",
+    "issues": [
+     "Listed by the textbook as a recommended mezmur for this qenet; the book gives no lyrics or notation."
+    ]
+   },
+   "collection": "recommended",
+   "internal": {
+    "pages": "61",
+    "images": [
+     "006",
+     "007"
+    ]
+   }
+  },
+  {
+   "id": "rec-06",
+   "title": "ያዕቆብ ከቤርሳቤህ",
+   "composer": "ሊቀ መዘምራን ይልማ ኃይሉ",
+   "qenet": "tizita-major",
+   "tuning": {
+    "offsets": [
+     0,
+     2,
+     4,
+     7,
+     9,
+     12
+    ],
+    "letters": [
+     "C",
+     "D",
+     "E",
+     "G",
+     "A",
+     "C"
+    ],
+    "rootPitchClass": 0
+   },
+   "lyrics": [],
+   "lyricsStatus": "pending",
+   "notation": [],
+   "notationStatus": "not-in-source",
+   "verification": {
+    "status": "title-only",
+    "issues": [
+     "Listed by the textbook as a recommended mezmur for this qenet; the book gives no lyrics or notation."
+    ]
+   },
+   "collection": "recommended",
+   "internal": {
+    "pages": "61",
+    "images": [
+     "006",
+     "007"
+    ]
+   }
+  },
+  {
+   "id": "rec-07",
+   "title": "ኢትዮጵያ ሆይ ተነሽ",
+   "composer": "ሊቀ መዘምራን ይልማ ኃይሉ",
+   "qenet": "tizita-major",
+   "tuning": {
+    "offsets": [
+     0,
+     2,
+     4,
+     7,
+     9,
+     12
+    ],
+    "letters": [
+     "C",
+     "D",
+     "E",
+     "G",
+     "A",
+     "C"
+    ],
+    "rootPitchClass": 0
+   },
+   "lyrics": [],
+   "lyricsStatus": "pending",
+   "notation": [],
+   "notationStatus": "not-in-source",
+   "verification": {
+    "status": "title-only",
+    "issues": [
+     "Listed by the textbook as a recommended mezmur for this qenet; the book gives no lyrics or notation."
+    ]
+   },
+   "collection": "recommended",
+   "internal": {
+    "pages": "61",
+    "images": [
+     "006",
+     "007"
+    ]
+   }
+  },
+  {
+   "id": "rec-08",
+   "title": "የሚጠብቀኝ አይተኛም",
+   "composer": "ሊቀ መዘምራን ይልማ ኃይሉ",
+   "qenet": "tizita-major",
+   "tuning": {
+    "offsets": [
+     0,
+     2,
+     4,
+     7,
+     9,
+     12
+    ],
+    "letters": [
+     "C",
+     "D",
+     "E",
+     "G",
+     "A",
+     "C"
+    ],
+    "rootPitchClass": 0
+   },
+   "lyrics": [],
+   "lyricsStatus": "pending",
+   "notation": [],
+   "notationStatus": "not-in-source",
+   "verification": {
+    "status": "title-only",
+    "issues": [
+     "Listed by the textbook as a recommended mezmur for this qenet; the book gives no lyrics or notation."
+    ]
+   },
+   "collection": "recommended",
+   "internal": {
+    "pages": "61",
+    "images": [
+     "006",
+     "007"
+    ]
+   }
+  },
+  {
+   "id": "rec-09",
+   "title": "ነፍሴ ሆይ",
+   "composer": "ሊቀ መዘምራን ይልማ ኃይሉ",
+   "qenet": "tizita-major",
+   "tuning": {
+    "offsets": [
+     0,
+     2,
+     4,
+     7,
+     9,
+     12
+    ],
+    "letters": [
+     "C",
+     "D",
+     "E",
+     "G",
+     "A",
+     "C"
+    ],
+    "rootPitchClass": 0
+   },
+   "lyrics": [],
+   "lyricsStatus": "pending",
+   "notation": [],
+   "notationStatus": "not-in-source",
+   "verification": {
+    "status": "title-only",
+    "issues": [
+     "Listed by the textbook as a recommended mezmur for this qenet; the book gives no lyrics or notation."
+    ]
+   },
+   "collection": "recommended",
+   "internal": {
+    "pages": "61",
+    "images": [
+     "006",
+     "007"
+    ]
+   }
+  },
+  {
+   "id": "rec-10",
+   "title": "ሥላሴን አመስግኑ",
+   "composer": "ቀሲስ ምንዳዬ ብርሃኑ",
+   "qenet": "tizita-major",
+   "tuning": {
+    "offsets": [
+     0,
+     2,
+     4,
+     7,
+     9,
+     12
+    ],
+    "letters": [
+     "C",
+     "D",
+     "E",
+     "G",
+     "A",
+     "C"
+    ],
+    "rootPitchClass": 0
+   },
+   "lyrics": [],
+   "lyricsStatus": "pending",
+   "notation": [],
+   "notationStatus": "not-in-source",
+   "verification": {
+    "status": "title-only",
+    "issues": [
+     "Listed by the textbook as a recommended mezmur for this qenet; the book gives no lyrics or notation."
+    ]
+   },
+   "collection": "recommended",
+   "internal": {
+    "pages": "61",
+    "images": [
+     "006",
+     "007"
+    ]
+   }
+  },
+  {
+   "id": "rec-11",
+   "title": "የያሬድ ውብ ዜማ",
+   "composer": "ቀሲስ ምንዳዬ ብርሃኑ",
+   "qenet": "tizita-major",
+   "tuning": {
+    "offsets": [
+     0,
+     2,
+     4,
+     7,
+     9,
+     12
+    ],
+    "letters": [
+     "C",
+     "D",
+     "E",
+     "G",
+     "A",
+     "C"
+    ],
+    "rootPitchClass": 0
+   },
+   "lyrics": [],
+   "lyricsStatus": "pending",
+   "notation": [],
+   "notationStatus": "not-in-source",
+   "verification": {
+    "status": "title-only",
+    "issues": [
+     "Listed by the textbook as a recommended mezmur for this qenet; the book gives no lyrics or notation."
+    ]
+   },
+   "collection": "recommended",
+   "internal": {
+    "pages": "61",
+    "images": [
+     "006",
+     "007"
+    ]
+   }
+  },
+  {
+   "id": "rec-12",
+   "title": "ፍቅርህ ማረከኝ",
+   "composer": "ቀሲስ ምንዳዬ ብርሃኑ",
+   "qenet": "tizita-major",
+   "tuning": {
+    "offsets": [
+     0,
+     2,
+     4,
+     7,
+     9,
+     12
+    ],
+    "letters": [
+     "C",
+     "D",
+     "E",
+     "G",
+     "A",
+     "C"
+    ],
+    "rootPitchClass": 0
+   },
+   "lyrics": [],
+   "lyricsStatus": "pending",
+   "notation": [],
+   "notationStatus": "not-in-source",
+   "verification": {
+    "status": "title-only",
+    "issues": [
+     "Listed by the textbook as a recommended mezmur for this qenet; the book gives no lyrics or notation."
+    ]
+   },
+   "collection": "recommended",
+   "internal": {
+    "pages": "61",
+    "images": [
+     "006",
+     "007"
+    ]
+   }
+  },
+  {
+   "id": "rec-13",
+   "title": "ስምሽን ጠርቼ",
+   "composer": "ቀሲስ ምንዳዬ ብርሃኑ",
+   "qenet": "tizita-major",
+   "tuning": {
+    "offsets": [
+     0,
+     2,
+     4,
+     7,
+     9,
+     12
+    ],
+    "letters": [
+     "C",
+     "D",
+     "E",
+     "G",
+     "A",
+     "C"
+    ],
+    "rootPitchClass": 0
+   },
+   "lyrics": [],
+   "lyricsStatus": "pending",
+   "notation": [],
+   "notationStatus": "not-in-source",
+   "verification": {
+    "status": "title-only",
+    "issues": [
+     "Listed by the textbook as a recommended mezmur for this qenet; the book gives no lyrics or notation."
+    ]
+   },
+   "collection": "recommended",
+   "internal": {
+    "pages": "61",
+    "images": [
+     "006",
+     "007"
+    ]
+   }
+  },
+  {
+   "id": "rec-14",
+   "title": "እውነተኛ ሰላም",
+   "composer": "ማርታ ኃይለ ሥላሴ",
+   "qenet": "tizita-major",
+   "tuning": {
+    "offsets": [
+     0,
+     2,
+     4,
+     7,
+     9,
+     12
+    ],
+    "letters": [
+     "C",
+     "D",
+     "E",
+     "G",
+     "A",
+     "C"
+    ],
+    "rootPitchClass": 0
+   },
+   "lyrics": [],
+   "lyricsStatus": "pending",
+   "notation": [],
+   "notationStatus": "not-in-source",
+   "verification": {
+    "status": "title-only",
+    "issues": [
+     "Listed by the textbook as a recommended mezmur for this qenet; the book gives no lyrics or notation."
+    ]
+   },
+   "collection": "recommended",
+   "internal": {
+    "pages": "61",
+    "images": [
+     "006",
+     "007"
+    ]
+   }
+  },
+  {
+   "id": "rec-15",
+   "title": "የእሳት ድንኳኖች",
+   "composer": "ሊቀ መዘምራን ይልማ ኃይሉ",
+   "qenet": "anchihoye",
+   "tuning": {
+    "offsets": [
+     0,
+     1,
+     5,
+     6,
+     9,
+     12
+    ],
+    "letters": [
+     "C",
+     "C♯",
+     "F",
+     "F♯",
+     "A",
+     "C"
+    ],
+    "rootPitchClass": 0
+   },
+   "lyrics": [],
+   "lyricsStatus": "pending",
+   "notation": [],
+   "notationStatus": "not-in-source",
+   "verification": {
+    "status": "title-only",
+    "issues": [
+     "Listed by the textbook as a recommended mezmur for this qenet; the book gives no lyrics or notation."
+    ]
+   },
+   "collection": "recommended",
+   "internal": {
+    "pages": "71",
+    "images": [
+     "015",
+     "016"
+    ]
+   }
+  },
+  {
+   "id": "rec-16",
+   "title": "እዩና እመኑ ሰዎች",
+   "composer": "ሊቀ መዘምራን ይልማ ኃይሉ",
+   "qenet": "anchihoye",
+   "tuning": {
+    "offsets": [
+     0,
+     1,
+     5,
+     6,
+     9,
+     12
+    ],
+    "letters": [
+     "C",
+     "C♯",
+     "F",
+     "F♯",
+     "A",
+     "C"
+    ],
+    "rootPitchClass": 0
+   },
+   "lyrics": [],
+   "lyricsStatus": "pending",
+   "notation": [],
+   "notationStatus": "not-in-source",
+   "verification": {
+    "status": "title-only",
+    "issues": [
+     "Listed by the textbook as a recommended mezmur for this qenet; the book gives no lyrics or notation."
+    ]
+   },
+   "collection": "recommended",
+   "internal": {
+    "pages": "71",
+    "images": [
+     "015",
+     "016"
+    ]
+   }
+  },
+  {
+   "id": "rec-17",
+   "title": "ስምህ በሁሉ ተመስገነ",
+   "composer": "ሊቀ መዘምራን ይልማ ኃይሉ",
+   "qenet": "anchihoye",
+   "tuning": {
+    "offsets": [
+     0,
+     1,
+     5,
+     6,
+     9,
+     12
+    ],
+    "letters": [
+     "C",
+     "C♯",
+     "F",
+     "F♯",
+     "A",
+     "C"
+    ],
+    "rootPitchClass": 0
+   },
+   "lyrics": [],
+   "lyricsStatus": "pending",
+   "notation": [],
+   "notationStatus": "not-in-source",
+   "verification": {
+    "status": "title-only",
+    "issues": [
+     "Listed by the textbook as a recommended mezmur for this qenet; the book gives no lyrics or notation."
+    ]
+   },
+   "collection": "recommended",
+   "internal": {
+    "pages": "71",
+    "images": [
+     "015",
+     "016"
+    ]
+   }
+  },
+  {
+   "id": "rec-18",
+   "title": "እርሱ ጻድቅ ሲሆን",
+   "composer": "ሊቀ መዘምራን ይልማ ኃይሉ",
+   "qenet": "anchihoye",
+   "tuning": {
+    "offsets": [
+     0,
+     1,
+     5,
+     6,
+     9,
+     12
+    ],
+    "letters": [
+     "C",
+     "C♯",
+     "F",
+     "F♯",
+     "A",
+     "C"
+    ],
+    "rootPitchClass": 0
+   },
+   "lyrics": [],
+   "lyricsStatus": "pending",
+   "notation": [],
+   "notationStatus": "not-in-source",
+   "verification": {
+    "status": "title-only",
+    "issues": [
+     "Listed by the textbook as a recommended mezmur for this qenet; the book gives no lyrics or notation."
+    ]
+   },
+   "collection": "recommended",
+   "internal": {
+    "pages": "71",
+    "images": [
+     "015",
+     "016"
+    ]
+   }
+  },
+  {
+   "id": "rec-19",
+   "title": "ለኔስ ልዩ ነች",
+   "composer": "ሊቀ መዘምራን ይልማ ኃይሉ",
+   "qenet": "anchihoye",
+   "tuning": {
+    "offsets": [
+     0,
+     1,
+     5,
+     6,
+     9,
+     12
+    ],
+    "letters": [
+     "C",
+     "C♯",
+     "F",
+     "F♯",
+     "A",
+     "C"
+    ],
+    "rootPitchClass": 0
+   },
+   "lyrics": [],
+   "lyricsStatus": "pending",
+   "notation": [],
+   "notationStatus": "not-in-source",
+   "verification": {
+    "status": "title-only",
+    "issues": [
+     "Listed by the textbook as a recommended mezmur for this qenet; the book gives no lyrics or notation."
+    ]
+   },
+   "collection": "recommended",
+   "internal": {
+    "pages": "71",
+    "images": [
+     "015",
+     "016"
+    ]
+   }
+  },
+  {
+   "id": "rec-20",
+   "title": "የማይመረመር",
+   "composer": "ሊቀ መዘምራን ይልማ ኃይሉ",
+   "qenet": "anchihoye",
+   "tuning": {
+    "offsets": [
+     0,
+     1,
+     5,
+     6,
+     9,
+     12
+    ],
+    "letters": [
+     "C",
+     "C♯",
+     "F",
+     "F♯",
+     "A",
+     "C"
+    ],
+    "rootPitchClass": 0
+   },
+   "lyrics": [],
+   "lyricsStatus": "pending",
+   "notation": [],
+   "notationStatus": "not-in-source",
+   "verification": {
+    "status": "title-only",
+    "issues": [
+     "Listed by the textbook as a recommended mezmur for this qenet; the book gives no lyrics or notation."
+    ]
+   },
+   "collection": "recommended",
+   "internal": {
+    "pages": "71",
+    "images": [
+     "015",
+     "016"
+    ]
+   }
+  },
+  {
+   "id": "rec-21",
+   "title": "በማዳኔ ቀን ጠራሁህ",
+   "composer": "ሊቀ መዘምራን ይልማ ኃይሉ",
+   "qenet": "anchihoye",
+   "tuning": {
+    "offsets": [
+     0,
+     1,
+     5,
+     6,
+     9,
+     12
+    ],
+    "letters": [
+     "C",
+     "C♯",
+     "F",
+     "F♯",
+     "A",
+     "C"
+    ],
+    "rootPitchClass": 0
+   },
+   "lyrics": [],
+   "lyricsStatus": "pending",
+   "notation": [],
+   "notationStatus": "not-in-source",
+   "verification": {
+    "status": "title-only",
+    "issues": [
+     "Listed by the textbook as a recommended mezmur for this qenet; the book gives no lyrics or notation."
+    ]
+   },
+   "collection": "recommended",
+   "internal": {
+    "pages": "71",
+    "images": [
+     "015",
+     "016"
+    ]
+   }
+  },
+  {
+   "id": "rec-22",
+   "title": "ያድህ ተጣራ",
+   "composer": "ሊቀ መዘምራን ይልማ ኃይሉ",
+   "qenet": "anchihoye",
+   "tuning": {
+    "offsets": [
+     0,
+     1,
+     5,
+     6,
+     9,
+     12
+    ],
+    "letters": [
+     "C",
+     "C♯",
+     "F",
+     "F♯",
+     "A",
+     "C"
+    ],
+    "rootPitchClass": 0
+   },
+   "lyrics": [],
+   "lyricsStatus": "pending",
+   "notation": [],
+   "notationStatus": "not-in-source",
+   "verification": {
+    "status": "title-only",
+    "issues": [
+     "Listed by the textbook as a recommended mezmur for this qenet; the book gives no lyrics or notation."
+    ]
+   },
+   "collection": "recommended",
+   "internal": {
+    "pages": "71",
+    "images": [
+     "015",
+     "016"
+    ]
+   }
+  },
+  {
+   "id": "rec-23",
+   "title": "በአምሳሉ ፈጥሮናል",
+   "composer": "ሊቀ መዘምራን ኪነጥበብ ወ/ቂርቆስ",
+   "qenet": "anchihoye",
+   "tuning": {
+    "offsets": [
+     0,
+     1,
+     5,
+     6,
+     9,
+     12
+    ],
+    "letters": [
+     "C",
+     "C♯",
+     "F",
+     "F♯",
+     "A",
+     "C"
+    ],
+    "rootPitchClass": 0
+   },
+   "lyrics": [],
+   "lyricsStatus": "pending",
+   "notation": [],
+   "notationStatus": "not-in-source",
+   "verification": {
+    "status": "title-only",
+    "issues": [
+     "Listed by the textbook as a recommended mezmur for this qenet; the book gives no lyrics or notation."
+    ]
+   },
+   "collection": "recommended",
+   "internal": {
+    "pages": "71",
+    "images": [
+     "015",
+     "016"
+    ]
+   }
+  },
+  {
+   "id": "rec-24",
+   "title": "በሥራዬ",
+   "composer": "ሊቀ መዘምራን ኪነጥበብ ወ/ቂርቆስ",
+   "qenet": "anchihoye",
+   "tuning": {
+    "offsets": [
+     0,
+     1,
+     5,
+     6,
+     9,
+     12
+    ],
+    "letters": [
+     "C",
+     "C♯",
+     "F",
+     "F♯",
+     "A",
+     "C"
+    ],
+    "rootPitchClass": 0
+   },
+   "lyrics": [],
+   "lyricsStatus": "pending",
+   "notation": [],
+   "notationStatus": "not-in-source",
+   "verification": {
+    "status": "title-only",
+    "issues": [
+     "Listed by the textbook as a recommended mezmur for this qenet; the book gives no lyrics or notation."
+    ]
+   },
+   "collection": "recommended",
+   "internal": {
+    "pages": "71",
+    "images": [
+     "015",
+     "016"
+    ]
+   }
+  },
+  {
+   "id": "rec-25",
+   "title": "እወርዳለሁ ቆላ",
+   "composer": "ሊቀ መዘምራን ኪነጥበብ ወ/ቂርቆስ",
+   "qenet": "anchihoye",
+   "tuning": {
+    "offsets": [
+     0,
+     1,
+     5,
+     6,
+     9,
+     12
+    ],
+    "letters": [
+     "C",
+     "C♯",
+     "F",
+     "F♯",
+     "A",
+     "C"
+    ],
+    "rootPitchClass": 0
+   },
+   "lyrics": [],
+   "lyricsStatus": "pending",
+   "notation": [],
+   "notationStatus": "not-in-source",
+   "verification": {
+    "status": "title-only",
+    "issues": [
+     "Listed by the textbook as a recommended mezmur for this qenet; the book gives no lyrics or notation."
+    ]
+   },
+   "collection": "recommended",
+   "internal": {
+    "pages": "71",
+    "images": [
+     "015",
+     "016"
+    ]
+   }
+  },
+  {
+   "id": "rec-26",
+   "title": "ባንተ ተሻገርኳት",
+   "composer": "ሊቀ መዘምራን ኪነጥበብ ወ/ቂርቆስ",
+   "qenet": "anchihoye",
+   "tuning": {
+    "offsets": [
+     0,
+     1,
+     5,
+     6,
+     9,
+     12
+    ],
+    "letters": [
+     "C",
+     "C♯",
+     "F",
+     "F♯",
+     "A",
+     "C"
+    ],
+    "rootPitchClass": 0
+   },
+   "lyrics": [],
+   "lyricsStatus": "pending",
+   "notation": [],
+   "notationStatus": "not-in-source",
+   "verification": {
+    "status": "title-only",
+    "issues": [
+     "Listed by the textbook as a recommended mezmur for this qenet; the book gives no lyrics or notation."
+    ]
+   },
+   "collection": "recommended",
+   "internal": {
+    "pages": "71",
+    "images": [
+     "015",
+     "016"
+    ]
+   }
+  },
+  {
+   "id": "rec-27",
+   "title": "ምስጋና ላቅርብ ለሥላሴ",
+   "composer": "ዲ/ን ልዑል ሰገድ ጌታቸው",
+   "qenet": "anchihoye",
+   "tuning": {
+    "offsets": [
+     0,
+     1,
+     5,
+     6,
+     9,
+     12
+    ],
+    "letters": [
+     "C",
+     "C♯",
+     "F",
+     "F♯",
+     "A",
+     "C"
+    ],
+    "rootPitchClass": 0
+   },
+   "lyrics": [],
+   "lyricsStatus": "pending",
+   "notation": [],
+   "notationStatus": "not-in-source",
+   "verification": {
+    "status": "title-only",
+    "issues": [
+     "Listed by the textbook as a recommended mezmur for this qenet; the book gives no lyrics or notation."
+    ]
+   },
+   "collection": "recommended",
+   "internal": {
+    "pages": "71",
+    "images": [
+     "015",
+     "016"
+    ]
+   }
+  },
+  {
+   "id": "rec-28",
+   "title": "ከፊተኛው ይልቅ",
+   "composer": "ዲ/ን ልዑል ሰገድ ጌታቸው",
+   "qenet": "anchihoye",
+   "tuning": {
+    "offsets": [
+     0,
+     1,
+     5,
+     6,
+     9,
+     12
+    ],
+    "letters": [
+     "C",
+     "C♯",
+     "F",
+     "F♯",
+     "A",
+     "C"
+    ],
+    "rootPitchClass": 0
+   },
+   "lyrics": [],
+   "lyricsStatus": "pending",
+   "notation": [],
+   "notationStatus": "not-in-source",
+   "verification": {
+    "status": "title-only",
+    "issues": [
+     "Listed by the textbook as a recommended mezmur for this qenet; the book gives no lyrics or notation."
+    ]
+   },
+   "collection": "recommended",
+   "internal": {
+    "pages": "71",
+    "images": [
+     "015",
+     "016"
+    ]
+   }
+  },
+  {
+   "id": "rec-29",
+   "title": "በቤተ ልሔም ድንግል ወለደች",
+   "composer": "ገ/ዮሐንስ ገ/ጻድቅ",
+   "qenet": "anchihoye",
+   "tuning": {
+    "offsets": [
+     0,
+     1,
+     5,
+     6,
+     9,
+     12
+    ],
+    "letters": [
+     "C",
+     "C♯",
+     "F",
+     "F♯",
+     "A",
+     "C"
+    ],
+    "rootPitchClass": 0
+   },
+   "lyrics": [],
+   "lyricsStatus": "pending",
+   "notation": [],
+   "notationStatus": "not-in-source",
+   "verification": {
+    "status": "title-only",
+    "issues": [
+     "Listed by the textbook as a recommended mezmur for this qenet; the book gives no lyrics or notation."
+    ]
+   },
+   "collection": "recommended",
+   "internal": {
+    "pages": "71",
+    "images": [
+     "015",
+     "016"
+    ]
+   }
+  },
+  {
+   "id": "rec-30",
+   "title": "የአንደበቴ ጣፋጭ ውዳሴ",
+   "composer": "ገ/ዮሐንስ ገ/ጻድቅ",
+   "qenet": "anchihoye",
+   "tuning": {
+    "offsets": [
+     0,
+     1,
+     5,
+     6,
+     9,
+     12
+    ],
+    "letters": [
+     "C",
+     "C♯",
+     "F",
+     "F♯",
+     "A",
+     "C"
+    ],
+    "rootPitchClass": 0
+   },
+   "lyrics": [],
+   "lyricsStatus": "pending",
+   "notation": [],
+   "notationStatus": "not-in-source",
+   "verification": {
+    "status": "title-only",
+    "issues": [
+     "Listed by the textbook as a recommended mezmur for this qenet; the book gives no lyrics or notation."
+    ]
+   },
+   "collection": "recommended",
+   "internal": {
+    "pages": "71",
+    "images": [
+     "015",
+     "016"
+    ]
+   }
+  },
+  {
+   "id": "rec-31",
+   "title": "ዘሰማየ ገብረ",
+   "composer": "",
+   "qenet": "anchihoye",
+   "tuning": {
+    "offsets": [
+     0,
+     1,
+     5,
+     6,
+     9,
+     12
+    ],
+    "letters": [
+     "C",
+     "C♯",
+     "F",
+     "F♯",
+     "A",
+     "C"
+    ],
+    "rootPitchClass": 0
+   },
+   "lyrics": [],
+   "lyricsStatus": "pending",
+   "notation": [],
+   "notationStatus": "not-in-source",
+   "verification": {
+    "status": "title-only",
+    "issues": [
+     "Listed by the textbook as a recommended mezmur for this qenet; the book gives no lyrics or notation."
+    ]
+   },
+   "collection": "recommended",
+   "internal": {
+    "pages": "71",
+    "images": [
+     "015",
+     "016"
+    ]
+   }
+  },
+  {
+   "id": "rec-32",
+   "title": "ያቺን የጥሪ ቀን",
+   "composer": "ሊቀ መዘምራን ኪነጥበብ ወ/ቂርቆስ",
+   "qenet": "tizita-minor",
+   "tuning": {
+    "offsets": [
+     0,
+     2,
+     3,
+     7,
+     8,
+     12
+    ],
+    "letters": [
+     "C",
+     "D",
+     "E♭",
+     "G",
+     "A♭",
+     "C"
+    ],
+    "rootPitchClass": 0
+   },
+   "lyrics": [],
+   "lyricsStatus": "pending",
+   "notation": [],
+   "notationStatus": "not-in-source",
+   "verification": {
+    "status": "title-only",
+    "issues": [
+     "Listed by the textbook as a recommended mezmur for this qenet; the book gives no lyrics or notation."
+    ]
+   },
+   "collection": "recommended",
+   "internal": {
+    "pages": "94-95",
+    "images": [
+     "033",
+     "034"
+    ]
+   }
+  },
+  {
+   "id": "rec-33",
+   "title": "የተወደደ ስምሽ",
+   "composer": "ሊቀ መዘምራን ይልማ ኃይሉ",
+   "qenet": "tizita-minor",
+   "tuning": {
+    "offsets": [
+     0,
+     2,
+     3,
+     7,
+     8,
+     12
+    ],
+    "letters": [
+     "C",
+     "D",
+     "E♭",
+     "G",
+     "A♭",
+     "C"
+    ],
+    "rootPitchClass": 0
+   },
+   "lyrics": [],
+   "lyricsStatus": "pending",
+   "notation": [],
+   "notationStatus": "not-in-source",
+   "verification": {
+    "status": "title-only",
+    "issues": [
+     "Listed by the textbook as a recommended mezmur for this qenet; the book gives no lyrics or notation."
+    ]
+   },
+   "collection": "recommended",
+   "internal": {
+    "pages": "94-95",
+    "images": [
+     "033",
+     "034"
+    ]
+   }
+  },
+  {
+   "id": "rec-34",
+   "title": "ምሳሌሽ ግሩም ነው",
+   "composer": "አዳነች",
+   "qenet": "tizita-minor",
+   "tuning": {
+    "offsets": [
+     0,
+     2,
+     3,
+     7,
+     8,
+     12
+    ],
+    "letters": [
+     "C",
+     "D",
+     "E♭",
+     "G",
+     "A♭",
+     "C"
+    ],
+    "rootPitchClass": 0
+   },
+   "lyrics": [],
+   "lyricsStatus": "pending",
+   "notation": [],
+   "notationStatus": "not-in-source",
+   "verification": {
+    "status": "title-only",
+    "issues": [
+     "Listed by the textbook as a recommended mezmur for this qenet; the book gives no lyrics or notation."
+    ]
+   },
+   "collection": "recommended",
+   "internal": {
+    "pages": "94-95",
+    "images": [
+     "033",
+     "034"
+    ]
+   }
+  },
+  {
+   "id": "rec-35",
+   "title": "ቁና አረከኝ ቀን አውጭቱህ",
+   "composer": "ዲ/ን እንዳለ ደረጀ",
+   "qenet": "tizita-minor",
+   "tuning": {
+    "offsets": [
+     0,
+     2,
+     3,
+     7,
+     8,
+     12
+    ],
+    "letters": [
+     "C",
+     "D",
+     "E♭",
+     "G",
+     "A♭",
+     "C"
+    ],
+    "rootPitchClass": 0
+   },
+   "lyrics": [],
+   "lyricsStatus": "pending",
+   "notation": [],
+   "notationStatus": "not-in-source",
+   "verification": {
+    "status": "title-only",
+    "issues": [
+     "Listed by the textbook as a recommended mezmur for this qenet; the book gives no lyrics or notation.",
+     "Title reading uncertain."
+    ]
+   },
+   "collection": "recommended",
+   "internal": {
+    "pages": "94-95",
+    "images": [
+     "033",
+     "034"
+    ]
+   }
+  },
+  {
+   "id": "rec-36",
+   "title": "ገብረ መንፈስ ቅዱስ አባቴ",
+   "composer": "ዲ/ን እንዳለ ደረጀ",
+   "qenet": "tizita-minor",
+   "tuning": {
+    "offsets": [
+     0,
+     2,
+     3,
+     7,
+     8,
+     12
+    ],
+    "letters": [
+     "C",
+     "D",
+     "E♭",
+     "G",
+     "A♭",
+     "C"
+    ],
+    "rootPitchClass": 0
+   },
+   "lyrics": [],
+   "lyricsStatus": "pending",
+   "notation": [],
+   "notationStatus": "not-in-source",
+   "verification": {
+    "status": "title-only",
+    "issues": [
+     "Listed by the textbook as a recommended mezmur for this qenet; the book gives no lyrics or notation."
+    ]
+   },
+   "collection": "recommended",
+   "internal": {
+    "pages": "94-95",
+    "images": [
+     "033",
+     "034"
+    ]
+   }
+  },
+  {
+   "id": "rec-37",
+   "title": "አትቁረጡ ተስፋ",
+   "composer": "ሊቀ መዘምራን ቴዎድሮስ ዮሴፍ",
+   "qenet": "tizita-second",
+   "tuning": {
+    "offsets": [
+     0,
+     2,
+     5,
+     7,
+     10,
+     12
+    ],
+    "letters": [
+     "D",
+     "E",
+     "G",
+     "A",
+     "C",
+     "D"
+    ],
+    "rootPitchClass": 2
+   },
+   "lyrics": [],
+   "lyricsStatus": "pending",
+   "notation": [],
+   "notationStatus": "not-in-source",
+   "verification": {
+    "status": "title-only",
+    "issues": [
+     "Listed by the textbook as a recommended mezmur for this qenet; the book gives no lyrics or notation."
+    ]
+   },
+   "collection": "recommended",
+   "internal": {
+    "pages": "99",
+    "images": [
+     "037"
+    ]
+   }
+  },
+  {
+   "id": "rec-38",
+   "title": "ይላል አንደበቱ",
+   "composer": "ሊቀ መዘምራን ቴዎድሮስ ዮሴፍ",
+   "qenet": "tizita-second",
+   "tuning": {
+    "offsets": [
+     0,
+     2,
+     5,
+     7,
+     10,
+     12
+    ],
+    "letters": [
+     "D",
+     "E",
+     "G",
+     "A",
+     "C",
+     "D"
+    ],
+    "rootPitchClass": 2
+   },
+   "lyrics": [],
+   "lyricsStatus": "pending",
+   "notation": [],
+   "notationStatus": "not-in-source",
+   "verification": {
+    "status": "title-only",
+    "issues": [
+     "Listed by the textbook as a recommended mezmur for this qenet; the book gives no lyrics or notation."
+    ]
+   },
+   "collection": "recommended",
+   "internal": {
+    "pages": "99",
+    "images": [
+     "037"
+    ]
+   }
+  },
+  {
+   "id": "rec-39",
+   "title": "ጌታዬ ከሰጠኝ",
+   "composer": "ሊቀ መዘምራን ቴዎድሮስ ዮሴፍ",
+   "qenet": "tizita-second",
+   "tuning": {
+    "offsets": [
+     0,
+     2,
+     5,
+     7,
+     10,
+     12
+    ],
+    "letters": [
+     "D",
+     "E",
+     "G",
+     "A",
+     "C",
+     "D"
+    ],
+    "rootPitchClass": 2
+   },
+   "lyrics": [],
+   "lyricsStatus": "pending",
+   "notation": [],
+   "notationStatus": "not-in-source",
+   "verification": {
+    "status": "title-only",
+    "issues": [
+     "Listed by the textbook as a recommended mezmur for this qenet; the book gives no lyrics or notation."
+    ]
+   },
+   "collection": "recommended",
+   "internal": {
+    "pages": "99",
+    "images": [
+     "037"
+    ]
+   }
+  },
+  {
+   "id": "rec-40",
+   "title": "ኢትዮጵያዊ ጻድቅ",
+   "composer": "ሊቀ መዘምራን ቴዎድሮስ ዮሴፍ",
+   "qenet": "tizita-second",
+   "tuning": {
+    "offsets": [
+     0,
+     2,
+     5,
+     7,
+     10,
+     12
+    ],
+    "letters": [
+     "D",
+     "E",
+     "G",
+     "A",
+     "C",
+     "D"
+    ],
+    "rootPitchClass": 2
+   },
+   "lyrics": [],
+   "lyricsStatus": "pending",
+   "notation": [],
+   "notationStatus": "not-in-source",
+   "verification": {
+    "status": "title-only",
+    "issues": [
+     "Listed by the textbook as a recommended mezmur for this qenet; the book gives no lyrics or notation."
+    ]
+   },
+   "collection": "recommended",
+   "internal": {
+    "pages": "99",
+    "images": [
+     "037"
+    ]
+   }
+  },
+  {
+   "id": "rec-41",
+   "title": "ዘምሩለት",
+   "composer": "ሊቀ መዘምራን ኪነጥበብ ወ/ቂርቆስ",
+   "qenet": "tizita-second",
+   "tuning": {
+    "offsets": [
+     0,
+     2,
+     5,
+     7,
+     10,
+     12
+    ],
+    "letters": [
+     "D",
+     "E",
+     "G",
+     "A",
+     "C",
+     "D"
+    ],
+    "rootPitchClass": 2
+   },
+   "lyrics": [],
+   "lyricsStatus": "pending",
+   "notation": [],
+   "notationStatus": "not-in-source",
+   "verification": {
+    "status": "title-only",
+    "issues": [
+     "Listed by the textbook as a recommended mezmur for this qenet; the book gives no lyrics or notation."
+    ]
+   },
+   "collection": "recommended",
+   "internal": {
+    "pages": "99",
+    "images": [
+     "037"
+    ]
+   }
+  },
+  {
+   "id": "rec-42",
+   "title": "እያለፈ ነው ዘመኔ",
+   "composer": "ተስፋዬ ኢዱ",
+   "qenet": "tizita-second",
+   "tuning": {
+    "offsets": [
+     0,
+     2,
+     5,
+     7,
+     10,
+     12
+    ],
+    "letters": [
+     "D",
+     "E",
+     "G",
+     "A",
+     "C",
+     "D"
+    ],
+    "rootPitchClass": 2
+   },
+   "lyrics": [],
+   "lyricsStatus": "pending",
+   "notation": [],
+   "notationStatus": "not-in-source",
+   "verification": {
+    "status": "title-only",
+    "issues": [
+     "Listed by the textbook as a recommended mezmur for this qenet; the book gives no lyrics or notation."
+    ]
+   },
+   "collection": "recommended",
+   "internal": {
+    "pages": "99",
+    "images": [
+     "037"
+    ]
+   }
+  },
+  {
+   "id": "rec-43",
+   "title": "ምሬሃለሁ በለኝ",
+   "composer": "ሊቀ መዘምራን ቴዎድሮስ ዮሴፍ",
+   "qenet": "ambassel",
+   "tuning": {
+    "offsets": [
+     0,
+     1,
+     5,
+     7,
+     8,
+     12
+    ],
+    "letters": [
+     "C",
+     "C♯",
+     "F",
+     "G",
+     "G♯",
+     "C"
+    ],
+    "rootPitchClass": 0
+   },
+   "lyrics": [],
+   "lyricsStatus": "pending",
+   "notation": [],
+   "notationStatus": "not-in-source",
+   "verification": {
+    "status": "title-only",
+    "issues": [
+     "Listed by the textbook as a recommended mezmur for this qenet; the book gives no lyrics or notation."
+    ]
+   },
+   "collection": "recommended",
+   "internal": {
+    "pages": "87",
+    "images": [
+     "065",
+     "067"
+    ]
+   }
+  },
+  {
+   "id": "rec-44",
+   "title": "ወደ ቀድሞ ነገር እንመለስ",
+   "composer": "ሊቀ መዘምራን ቴዎድሮስ ዮሴፍ",
+   "qenet": "ambassel",
+   "tuning": {
+    "offsets": [
+     0,
+     1,
+     5,
+     7,
+     8,
+     12
+    ],
+    "letters": [
+     "C",
+     "C♯",
+     "F",
+     "G",
+     "G♯",
+     "C"
+    ],
+    "rootPitchClass": 0
+   },
+   "lyrics": [],
+   "lyricsStatus": "pending",
+   "notation": [],
+   "notationStatus": "not-in-source",
+   "verification": {
+    "status": "title-only",
+    "issues": [
+     "Listed by the textbook as a recommended mezmur for this qenet; the book gives no lyrics or notation."
+    ]
+   },
+   "collection": "recommended",
+   "internal": {
+    "pages": "87",
+    "images": [
+     "065",
+     "067"
+    ]
+   }
+  },
+  {
+   "id": "rec-45",
+   "title": "የደማስቆ ምርኮኛ ነኝ",
+   "composer": "ሊቀ መዘምራን ቴዎድሮስ ዮሴፍ",
+   "qenet": "ambassel",
+   "tuning": {
+    "offsets": [
+     0,
+     1,
+     5,
+     7,
+     8,
+     12
+    ],
+    "letters": [
+     "C",
+     "C♯",
+     "F",
+     "G",
+     "G♯",
+     "C"
+    ],
+    "rootPitchClass": 0
+   },
+   "lyrics": [],
+   "lyricsStatus": "pending",
+   "notation": [],
+   "notationStatus": "not-in-source",
+   "verification": {
+    "status": "title-only",
+    "issues": [
+     "Listed by the textbook as a recommended mezmur for this qenet; the book gives no lyrics or notation."
+    ]
+   },
+   "collection": "recommended",
+   "internal": {
+    "pages": "87",
+    "images": [
+     "065",
+     "067"
+    ]
+   }
+  },
+  {
+   "id": "rec-46",
+   "title": "እረድተሃልና ባሕራንን",
+   "composer": "ቀሲስ ምንዳዬ ብርሃኑ",
+   "qenet": "ambassel",
+   "tuning": {
+    "offsets": [
+     0,
+     1,
+     5,
+     7,
+     8,
+     12
+    ],
+    "letters": [
+     "C",
+     "C♯",
+     "F",
+     "G",
+     "G♯",
+     "C"
+    ],
+    "rootPitchClass": 0
+   },
+   "lyrics": [],
+   "lyricsStatus": "pending",
+   "notation": [],
+   "notationStatus": "not-in-source",
+   "verification": {
+    "status": "title-only",
+    "issues": [
+     "Listed by the textbook as a recommended mezmur for this qenet; the book gives no lyrics or notation."
+    ]
+   },
+   "collection": "recommended",
+   "internal": {
+    "pages": "87",
+    "images": [
+     "065",
+     "067"
+    ]
+   }
+  },
+  {
+   "id": "rec-47",
+   "title": "ሁሉን የፈጠርክ ቀዳማዊ",
+   "composer": "ዘውዱ ጌታቸው",
+   "qenet": "ambassel",
+   "tuning": {
+    "offsets": [
+     0,
+     1,
+     5,
+     7,
+     8,
+     12
+    ],
+    "letters": [
+     "C",
+     "C♯",
+     "F",
+     "G",
+     "G♯",
+     "C"
+    ],
+    "rootPitchClass": 0
+   },
+   "lyrics": [],
+   "lyricsStatus": "pending",
+   "notation": [],
+   "notationStatus": "not-in-source",
+   "verification": {
+    "status": "title-only",
+    "issues": [
+     "Listed by the textbook as a recommended mezmur for this qenet; the book gives no lyrics or notation."
+    ]
+   },
+   "collection": "recommended",
+   "internal": {
+    "pages": "87",
+    "images": [
+     "065",
+     "067"
+    ]
+   }
+  },
+  {
+   "id": "rec-48",
+   "title": "ዮሐንስ ድንግል",
+   "composer": "ዘውዱ ጌታቸው",
+   "qenet": "ambassel",
+   "tuning": {
+    "offsets": [
+     0,
+     1,
+     5,
+     7,
+     8,
+     12
+    ],
+    "letters": [
+     "C",
+     "C♯",
+     "F",
+     "G",
+     "G♯",
+     "C"
+    ],
+    "rootPitchClass": 0
+   },
+   "lyrics": [],
+   "lyricsStatus": "pending",
+   "notation": [],
+   "notationStatus": "not-in-source",
+   "verification": {
+    "status": "title-only",
+    "issues": [
+     "Listed by the textbook as a recommended mezmur for this qenet; the book gives no lyrics or notation."
+    ]
+   },
+   "collection": "recommended",
+   "internal": {
+    "pages": "87",
+    "images": [
+     "065",
+     "067"
+    ]
+   }
+  },
+  {
+   "id": "rec-49",
+   "title": "የአባ ሕርያቆስ",
+   "composer": "ዘውዱ ጌታቸው",
+   "qenet": "ambassel",
+   "tuning": {
+    "offsets": [
+     0,
+     1,
+     5,
+     7,
+     8,
+     12
+    ],
+    "letters": [
+     "C",
+     "C♯",
+     "F",
+     "G",
+     "G♯",
+     "C"
+    ],
+    "rootPitchClass": 0
+   },
+   "lyrics": [],
+   "lyricsStatus": "pending",
+   "notation": [],
+   "notationStatus": "not-in-source",
+   "verification": {
+    "status": "title-only",
+    "issues": [
+     "Listed by the textbook as a recommended mezmur for this qenet; the book gives no lyrics or notation."
+    ]
+   },
+   "collection": "recommended",
+   "internal": {
+    "pages": "87",
+    "images": [
+     "065",
+     "067"
+    ]
+   }
+  },
+  {
+   "id": "rec-50",
+   "title": "ሰላም ልበልሽ",
+   "composer": "ዘውዱ ጌታቸው",
+   "qenet": "ambassel",
+   "tuning": {
+    "offsets": [
+     0,
+     1,
+     5,
+     7,
+     8,
+     12
+    ],
+    "letters": [
+     "C",
+     "C♯",
+     "F",
+     "G",
+     "G♯",
+     "C"
+    ],
+    "rootPitchClass": 0
+   },
+   "lyrics": [],
+   "lyricsStatus": "pending",
+   "notation": [],
+   "notationStatus": "not-in-source",
+   "verification": {
+    "status": "title-only",
+    "issues": [
+     "Listed by the textbook as a recommended mezmur for this qenet; the book gives no lyrics or notation."
+    ]
+   },
+   "collection": "recommended",
+   "internal": {
+    "pages": "87",
+    "images": [
+     "065",
+     "067"
+    ]
+   }
+  },
+  {
+   "id": "rec-51",
+   "title": "በባዕድ ሀገር",
+   "composer": "ቀሲስ ዳዊት ፋንታዬ",
+   "qenet": "ambassel",
+   "tuning": {
+    "offsets": [
+     0,
+     1,
+     5,
+     7,
+     8,
+     12
+    ],
+    "letters": [
+     "C",
+     "C♯",
+     "F",
+     "G",
+     "G♯",
+     "C"
+    ],
+    "rootPitchClass": 0
+   },
+   "lyrics": [],
+   "lyricsStatus": "pending",
+   "notation": [],
+   "notationStatus": "not-in-source",
+   "verification": {
+    "status": "title-only",
+    "issues": [
+     "Listed by the textbook as a recommended mezmur for this qenet; the book gives no lyrics or notation."
+    ]
+   },
+   "collection": "recommended",
+   "internal": {
+    "pages": "87",
+    "images": [
+     "065",
+     "067"
+    ]
+   }
+  },
+  {
+   "id": "rec-52",
+   "title": "ያቺን የተስፋ ምድር",
+   "composer": "ቀሲስ ዳዊት ፋንታዬ",
+   "qenet": "ambassel",
+   "tuning": {
+    "offsets": [
+     0,
+     1,
+     5,
+     7,
+     8,
+     12
+    ],
+    "letters": [
+     "C",
+     "C♯",
+     "F",
+     "G",
+     "G♯",
+     "C"
+    ],
+    "rootPitchClass": 0
+   },
+   "lyrics": [],
+   "lyricsStatus": "pending",
+   "notation": [],
+   "notationStatus": "not-in-source",
+   "verification": {
+    "status": "title-only",
+    "issues": [
+     "Listed by the textbook as a recommended mezmur for this qenet; the book gives no lyrics or notation."
+    ]
+   },
+   "collection": "recommended",
+   "internal": {
+    "pages": "87",
+    "images": [
+     "065",
+     "067"
+    ]
+   }
+  },
+  {
+   "id": "rec-53",
+   "title": "አደባባይ ዋለ",
+   "composer": "ቀሲስ ዳዊት ፋንታዬ",
+   "qenet": "ambassel",
+   "tuning": {
+    "offsets": [
+     0,
+     1,
+     5,
+     7,
+     8,
+     12
+    ],
+    "letters": [
+     "C",
+     "C♯",
+     "F",
+     "G",
+     "G♯",
+     "C"
+    ],
+    "rootPitchClass": 0
+   },
+   "lyrics": [],
+   "lyricsStatus": "pending",
+   "notation": [],
+   "notationStatus": "not-in-source",
+   "verification": {
+    "status": "title-only",
+    "issues": [
+     "Listed by the textbook as a recommended mezmur for this qenet; the book gives no lyrics or notation."
+    ]
+   },
+   "collection": "recommended",
+   "internal": {
+    "pages": "87",
+    "images": [
+     "065",
+     "067"
+    ]
+   }
+  },
+  {
+   "id": "rec-54",
+   "title": "እንደ ኤልሳቤጥ",
+   "composer": "ፋንቱ ወልዴ",
+   "qenet": "ambassel",
+   "tuning": {
+    "offsets": [
+     0,
+     1,
+     5,
+     7,
+     8,
+     12
+    ],
+    "letters": [
+     "C",
+     "C♯",
+     "F",
+     "G",
+     "G♯",
+     "C"
+    ],
+    "rootPitchClass": 0
+   },
+   "lyrics": [],
+   "lyricsStatus": "pending",
+   "notation": [],
+   "notationStatus": "not-in-source",
+   "verification": {
+    "status": "title-only",
+    "issues": [
+     "Listed by the textbook as a recommended mezmur for this qenet; the book gives no lyrics or notation."
+    ]
+   },
+   "collection": "recommended",
+   "internal": {
+    "pages": "87",
+    "images": [
+     "065",
+     "067"
+    ]
+   }
+  },
+  {
+   "id": "rec-55",
+   "title": "አንተ በምድር",
+   "composer": "",
+   "qenet": "ambassel",
+   "tuning": {
+    "offsets": [
+     0,
+     1,
+     5,
+     7,
+     8,
+     12
+    ],
+    "letters": [
+     "C",
+     "C♯",
+     "F",
+     "G",
+     "G♯",
+     "C"
+    ],
+    "rootPitchClass": 0
+   },
+   "lyrics": [],
+   "lyricsStatus": "pending",
+   "notation": [],
+   "notationStatus": "not-in-source",
+   "verification": {
+    "status": "title-only",
+    "issues": [
+     "Listed by the textbook as a recommended mezmur for this qenet; the book gives no lyrics or notation."
+    ]
+   },
+   "collection": "recommended",
+   "internal": {
+    "pages": "87",
+    "images": [
+     "065",
+     "067"
+    ]
+   }
+  },
+  {
+   "id": "rec-56",
+   "title": "አንቺን የያዘ ሰው",
+   "composer": "",
+   "qenet": "ambassel",
+   "tuning": {
+    "offsets": [
+     0,
+     1,
+     5,
+     7,
+     8,
+     12
+    ],
+    "letters": [
+     "C",
+     "C♯",
+     "F",
+     "G",
+     "G♯",
+     "C"
+    ],
+    "rootPitchClass": 0
+   },
+   "lyrics": [],
+   "lyricsStatus": "pending",
+   "notation": [],
+   "notationStatus": "not-in-source",
+   "verification": {
+    "status": "title-only",
+    "issues": [
+     "Listed by the textbook as a recommended mezmur for this qenet; the book gives no lyrics or notation."
+    ]
+   },
+   "collection": "recommended",
+   "internal": {
+    "pages": "87",
+    "images": [
+     "065",
+     "067"
+    ]
+   }
+  },
+  {
+   "id": "rec-57",
+   "title": "መንክር ግርማ",
+   "composer": "",
+   "qenet": "ambassel",
+   "tuning": {
+    "offsets": [
+     0,
+     1,
+     5,
+     7,
+     8,
+     12
+    ],
+    "letters": [
+     "C",
+     "C♯",
+     "F",
+     "G",
+     "G♯",
+     "C"
+    ],
+    "rootPitchClass": 0
+   },
+   "lyrics": [],
+   "lyricsStatus": "pending",
+   "notation": [],
+   "notationStatus": "not-in-source",
+   "verification": {
+    "status": "title-only",
+    "issues": [
+     "Listed by the textbook as a recommended mezmur for this qenet; the book gives no lyrics or notation."
+    ]
+   },
+   "collection": "recommended",
+   "internal": {
+    "pages": "87",
+    "images": [
+     "065",
+     "067"
+    ]
+   }
+  }
+ ],
+ "lyricsOnly": [
+  {
+   "id": "sebhat",
+   "title": "ስብሐት ለእግዚአብሔር",
+   "titleLatin": "Sebhat LeEgziabher",
+   "qenet": null,
+   "recording": "https://ethiopianorthodox.org/churchmusic/mezmuretewhedo/no3/06%20sebhat%20legziabher%20.mp3",
+   "recordingCredit": "Ethiopian Orthodox Tewahedo Church · Mezmure Tewahedo, no. 3",
+   "lyrics": [],
+   "lyricsStatus": "pending",
+   "notation": [],
+   "notationStatus": "not-available",
+   "verification": {
+    "status": "tuning-unverified",
+    "issues": [
+     "Carried over from the previous app. Not in the scanned textbook; no verified qenet, lyrics or notation."
+    ]
+   },
+   "collection": "lyrics-only",
+   "internal": {
+    "origin": "Krar Academy v2 catalog (church archive recording)"
+   }
+  },
+  {
+   "id": "medhanealem",
+   "title": "አምላክ መድኃኔ ዓለም",
+   "titleLatin": "Amlak Medhane Alem",
+   "qenet": null,
+   "recording": "https://ethiopianorthodox.org/churchmusic/mezmuretewhedo/no3/10%20amlak%20medhanealem.mp3",
+   "recordingCredit": "Ethiopian Orthodox Tewahedo Church · Mezmure Tewahedo, no. 3",
+   "lyrics": [],
+   "lyricsStatus": "pending",
+   "notation": [],
+   "notationStatus": "not-available",
+   "verification": {
+    "status": "tuning-unverified",
+    "issues": [
+     "Carried over from the previous app. Not in the scanned textbook; no verified qenet, lyrics or notation."
+    ]
+   },
+   "collection": "lyrics-only",
+   "internal": {
+    "origin": "Krar Academy v2 catalog (church archive recording)"
+   }
+  },
+  {
+   "id": "abetu",
+   "title": "አቤቱ ፈጣሪያችን",
+   "titleLatin": "Abetu Fetariyachin",
+   "qenet": null,
+   "recording": "https://ethiopianorthodox.org/churchmusic/mezmuretewhedo/no2/05%20abetu%20fetariachin.mp3",
+   "recordingCredit": "Ethiopian Orthodox Tewahedo Church · Mezmure Tewahedo, no. 2",
+   "lyrics": [],
+   "lyricsStatus": "pending",
+   "notation": [],
+   "notationStatus": "not-available",
+   "verification": {
+    "status": "tuning-unverified",
+    "issues": [
+     "Carried over from the previous app. Not in the scanned textbook; no verified qenet, lyrics or notation."
+    ]
+   },
+   "collection": "lyrics-only",
+   "internal": {
+    "origin": "Krar Academy v2 catalog (church archive recording)"
+   }
+  }
+ ]
+}

@@ -1,5 +1,7 @@
-import { lessons, routine, songs, tunings } from './catalog.mjs';
-import { enableSound, frequency, noteName, noteNames, pitchClass, playClick, playNote, playTestTone, releaseSound, reportSoundError, setClickLevel, soundEvents, soundStatus, stopNotes } from './sound.mjs';
+import { lessons, routine, tunings } from './catalog.mjs';
+import { enableSound, frequency, noteName, noteNames, pitchClass, playClick, playNote, playTestTone, reportSoundError, setClickLevel, soundEvents, soundStatus, stopNotes, suspendSound, unlockAudio } from './sound.mjs';
+import { enterSong, findEntry, handleAction as mezmurAction, handleChange as mezmurChange, handleInput as mezmurInput, historyMarkup, initMezmur, keyboard as mezmurKeyboard, leaveSong, libraryView, loadLibrary, songView, stopMelody } from './mezmur.mjs';
+import { loadEntries, mergeEntries, saveEntries, storageAvailable } from './store.mjs';
 
 const icons = {
   home: '<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/>',
@@ -50,8 +52,6 @@ let tuningId = tunings[0].id;
 let key = 0;
 let octave = 4;
 let voice = 'krar';
-let query = '';
-let filter = 'all';
 let level = 'All';
 let quizTarget = null;
 let quizMessage = '';
@@ -82,7 +82,6 @@ const box = (name, variant = '') => `<span class="icon-box ${variant}">${icon(na
 const badge = (label, variant = '') => `<span class="badge ${variant}">${label}</span>`;
 const pct = (currentValue, max) => Math.min(100, Math.round((currentValue / max) * 100));
 const picked = (condition) => condition ? ' selected' : '';
-const hasRecording = (song) => Boolean(song.audio || song.video);
 
 function notify(message) {
   const toast = byId('toast');
@@ -104,44 +103,51 @@ function streak() {
   return days;
 }
 
+// Progress is local-first: the journal lives in this browser, so the app works on any
+// static host and offline. If the optional Netlify progress service answers, its
+// entries are merged in once and new entries are mirrored to it.
+let serverSync = false;
+
 function requestProgress() {
-  loadState = 'loading';
+  entries = loadEntries();
+  loadState = 'ready';
+  if (!timerEnd && !current[1] && todaySteps().has(routine[currentStep].id)) selectStep(Math.max(0, routine.findIndex((step) => !todaySteps().has(step.id))));
   fetch('/api/progress', { cache: 'no-store' }).then(async (response) => {
-    if (!response.ok) throw new Error('Progress service unavailable.');
+    if (!response.ok || !response.headers.get('content-type')?.includes('json')) return;
     const result = await response.json();
-    if (!Array.isArray(result.entries)) throw new Error('Progress service unavailable.');
-    entries = result.entries;
-    loadState = 'ready';
-    if (!timerEnd && !current[1] && todaySteps().has(routine[currentStep].id)) selectStep(Math.max(0, routine.findIndex((step) => !todaySteps().has(step.id))));
-  }).catch(() => { loadState = 'error'; }).finally(() => {
-    if (['home', 'progress', 'practice', 'lessons'].includes(current[0]) && !activeSequence) render(true);
-  });
+    if (!Array.isArray(result.entries)) return;
+    serverSync = true;
+    const merged = mergeEntries(entries, result.entries);
+    if (merged.length !== entries.length) {
+      entries = merged;
+      saveEntries(entries);
+      if (['home', 'progress', 'practice', 'lessons'].includes(current[0]) && !activeSequence) render(true);
+    }
+  }).catch(() => {});
+}
+
+function localEntry(input) {
+  const day = dayKey();
+  if (input.kind === 'step') return { kind: 'step', item: `${day}:${input.id}`, day, minutes: routine.find((step) => step.id === input.id)?.minutes || 0, note: '' };
+  if (input.kind === 'lesson') return { kind: 'lesson', item: input.id, day, minutes: 0, note: '' };
+  return { kind: 'log', item: input.id, day, minutes: Math.min(300, Math.max(1, Math.round(input.minutes))), note: String(input.note || '').trim().slice(0, 350) };
 }
 
 async function saveProgress(input) {
-  if (loadState !== 'ready') {
-    notify('Reconnect or reload progress before saving.');
-    return false;
-  }
   if (saving) return false;
   saving = true;
   try {
-    const response = await fetch('/api/progress', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ day: dayKey(), ...input }) });
-    const result = await response.json();
-    if (!response.ok) throw new Error(result.error || 'Could not save progress.');
-    const item = result.entry?.item || result.removed;
-    entries = entries.filter((entry) => entry.kind !== input.kind || entry.item !== item);
-    if (result.entry) entries.unshift(result.entry);
+    const entry = localEntry(input);
+    entries = entries.filter((item) => item.kind !== entry.kind || item.item !== entry.item);
+    if (input.kind === 'log' || input.done) entries.unshift(entry);
+    if (!saveEntries(entries) && !storageAvailable) notify('This browser is blocking storage, so progress lasts only until you close the page.');
+    if (serverSync) fetch('/api/progress', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ day: entry.day, ...input }) }).catch(() => {});
     return true;
-  } catch (error) {
-    notify(error.message === 'Failed to fetch' ? 'Could not save offline. Try again when you’re connected.' : error.message);
-    return false;
   } finally { saving = false; }
 }
 
 function storageStatus() {
-  if (loadState === 'loading') return '<p class="quiet storage" role="status">Loading your practice journal…</p>';
-  if (loadState === 'error') return '<p class="storage error" role="status">Progress couldn’t load. You can still use the practice tools. <button class="text-button" type="button" data-action="retry">Retry</button></p>';
+  if (!storageAvailable) return '<p class="storage error" role="status">This browser is blocking site storage. Practice tools work, but progress won’t be kept after you close the page.</p>';
   return '';
 }
 
@@ -156,11 +162,12 @@ function home() {
   const dailyLabel = checked === routine.length ? 'Review today’s practice' : checked || timerEnd || remaining < routine[currentStep].minutes * 60 ? 'Resume practice' : 'Start today’s practice';
   return `
     <section class="hero" aria-labelledby="hero-heading">
-      <picture><img class="hero-art" src="/.netlify/images?url=/img/krar-hero.png&w=1240&fm=webp" srcset="/.netlify/images?url=/img/krar-hero.png&w=720&fm=webp 720w, /.netlify/images?url=/img/krar-hero.png&w=1240&fm=webp 1240w" sizes="(max-width: 680px) 100vw, 69vw" alt="A wooden Ethiopian krar beside an ivory netela with woven tibeb bands" fetchpriority="high"></picture>
+      <picture><img class="hero-art" src="/img/krar-hero-1240.webp" srcset="/img/krar-hero-720.webp 720w, /img/krar-hero-1240.webp 1240w" width="1240" height="832" sizes="(max-width: 680px) 100vw, 69vw" alt="A wooden Ethiopian krar beside an ivory netela with woven tibeb bands" fetchpriority="high"></picture>
       <div class="hero-content"><p class="eyebrow hero-kicker"><span></span> ETHIOPIAN ORTHODOX HERITAGE EDITION</p>
         <h1 id="hero-heading">Krar Academy</h1>
         <p class="motto amharic" lang="am">ተማር <b>•</b> ተለማመድ <b>•</b> ዘምር</p>
         <p class="motto-en">Learn <i>·</i> Practice <i>·</i> Sing</p>
+        <p class="motto-glory amharic" lang="am">ሁሉ ለእግዚአብሔር ክብር</p>
         <p class="hero-deck">Learn the Ethiopian six-string krar and carry the tradition of Orthodox mezmur into your daily practice.</p>
         <a class="button button-gold" href="#practice">${icon('play', 17)} ${dailyLabel} ${icon('arrow', 17)}</a>
       </div><div class="hero-edge" aria-hidden="true"></div>
@@ -267,41 +274,12 @@ function pianoKeys() {
 function tuningPage() {
   const tuning = selectedTuning();
   return `${heading('THE TUNING STUDIO', `Tuning <span class="title-am">${am('ቅኝት')}</span>`, 'Set a qenet, hear the six strings and find the same pitches on the piano.')}
-    <section class="panel padded tuning-controls"><div class="section-label">${box('sliders')}<div><p class="eyebrow">YOUR INSTRUMENT</p><h2>Choose a qenet</h2></div></div><div class="settings tuning-settings"><label>Qenet (tuning)<select id="tuning-select">${tunings.map((item) => `<option value="${item.id}"${picked(item.id === tuningId)}>${item.name} · ${item.am}</option>`).join('')}</select></label><label>Key<select id="key-select">${noteNames.map((name, index) => `<option value="${index}"${picked(key === index)}>${name}</option>`).join('')}</select></label><label>Octave<select id="octave-select">${[2,3,4,5].map((value) => `<option${picked(octave === value)}>${value}</option>`).join('')}</select></label><label>String sound<select id="voice-select"><option value="krar"${picked(voice === 'krar')}>Krar-like</option><option value="piano"${picked(voice === 'piano')}>Piano-like</option></select></label></div><p class="quiet">The ten supplied teaching charts use equal-tempered reference pitches and include variants. For a physical krar, use a safe register and take guidance from a teacher.</p></section>
+    <section class="panel padded tuning-controls"><div class="section-label">${box('sliders')}<div><p class="eyebrow">YOUR INSTRUMENT</p><h2>Choose a qenet</h2></div></div><div class="settings tuning-settings"><label>Qenet (tuning)<select id="tuning-select">${tunings.map((item) => `<option value="${item.id}"${picked(item.id === tuningId)}>${item.number}. ${item.am} · ${item.name}</option>`).join('')}</select></label><label>Key<select id="key-select">${noteNames.map((name, index) => `<option value="${index}"${picked(key === index)}>${name}</option>`).join('')}</select></label><label>Octave<select id="octave-select">${[2,3,4,5].map((value) => `<option${picked(octave === value)}>${value}</option>`).join('')}</select></label><label>String sound<select id="voice-select"><option value="krar"${picked(voice === 'krar')}>Krar-like</option><option value="piano"${picked(voice === 'piano')}>Piano-like</option></select></label></div><p class="quiet">Choosing a qenet sets the textbook’s default key. Reference pitches are equal-tempered; for a physical krar, use a safe register and take guidance from a teacher.</p></section>
     <div class="instrument-grid"><section class="panel padded krar-panel"><div class="section-label">${box('music')}<div><p class="eyebrow">${am(tuning.am)}</p><h2>Six-string krar</h2></div></div><p class="quiet">Tap a string or use keyboard numbers 1–6.</p><div class="strings">${pitches().map((pitch, index) => `<button type="button" class="string" data-action="string-note" data-id="${index}" aria-label="String ${index + 1}: ${noteName(pitch)}"><span class="string-number">${index + 1}</span><span class="string-wire"></span><strong>${noteName(pitch)}</strong></button>`).join('')}</div><div class="actions"><button type="button" class="button button-primary" data-action="play-scale">${icon('play', 16)} Play scale</button><button class="button button-icon" type="button" aria-label="Stop playback" data-action="stop">${icon('stop', 17)}</button></div></section>
     <section class="panel padded piano-panel"><div class="section-label">${box('piano')}<div><p class="eyebrow">PITCH REFERENCE</p><h2>Interactive piano</h2></div></div><p class="quiet">Gold dots mark pitches in the selected qenet. Swipe for higher notes.</p><div class="piano-scroll" tabindex="0" aria-label="Scrollable two-octave piano"><div class="piano-board">${pianoKeys()}</div></div><p id="piano-reading" class="quiet" aria-live="polite">Tap a key to hear its pitch. Reference: A4 = 440 Hz.</p></section></div>
-    <section class="panel padded ear-panel" id="ear-tool"><div class="section-label">${box('wave', 'green-box')}<div><p class="eyebrow">EAR & VOICE</p><h2>Find the mystery string</h2></div></div><p>Listen, hum the note softly, then choose the string you heard.</p><div class="actions"><button type="button" class="button button-primary" data-action="ear-new">${icon('volume', 17)} New mystery note</button><button type="button" class="button button-outline" data-action="ear-repeat">Hear again</button></div><div class="quiz-answers">${pitches().map((pitch, index) => `<button class="button button-outline" type="button" data-action="ear-answer" data-id="${index}" aria-label="Guess string ${index + 1}">${index + 1}</button>`).join('')}</div><p class="quiet" id="quiz-status" aria-live="polite">${quizMessage || 'Start with a mystery note.'}</p></section>`;
-}
-
-function songCards() {
-  const term = query.trim().toLocaleLowerCase();
-  const visible = songs.filter((song) => (filter === 'all' || (filter === 'scores' ? song.notation : hasRecording(song))) && `${song.title} ${song.am} ${tunings.find((item) => item.id === song.tuning)?.name || ''}`.toLocaleLowerCase().includes(term));
-  if (!visible.length) return `<div class="panel padded empty">${box('search')}<h2>No hymns found</h2><p>Try a different title or change the library filter.</p><button type="button" class="button button-outline" data-action="clear-search">Clear search</button></div>`;
-  return visible.map((song) => `<a class="panel song-card" href="#mezmur/${song.id}"><div class="panel-head">${box(hasRecording(song) ? 'volume' : 'music', hasRecording(song) ? 'green-box' : '')}${badge(hasRecording(song) ? 'Source recording' : 'Numbered score', hasRecording(song) ? 'green-box' : '')}</div><h2 class="amharic" lang="am">${song.am}</h2><p>${song.title}</p><div class="song-card-bottom"><span>${tunings.find((item) => item.id === song.tuning)?.name || 'Church archive'}</span>${icon('arrow', 20)}</div></a>`).join('');
-}
-
-function library() {
-  return `${heading('HYMNS & REPERTOIRE', `Mezmur library <span class="title-am">${am('መዝሙር')}</span>`, 'Study numbered krar scores from the teaching notebook and listen to source recordings from the church archive.')}
-    <div class="library-controls"><div class="filters" aria-label="Library collection">${[['all','All hymns'],['scores','Numbered scores'],['recordings','Source recordings']].map(([id, label]) => `<button type="button" class="filter ${id === filter ? 'active' : ''}" data-action="song-filter" data-id="${id}" aria-pressed="${id === filter}">${label}</button>`).join('')}</div><label class="search">${icon('search', 18)}<input id="song-search" type="search" placeholder="Search hymns…" value="${safe(query)}" aria-label="Search hymns"></label></div>
-    <div id="song-results" class="lesson-grid">${songCards()}</div><p class="library-note quiet">Notebook scores group notes and repeat marks but don’t specify every duration. The academy does not synthesize these scores as if they were verified melodies.</p>`;
-}
-
-function songDetail(song) {
-  const tuning = tunings.find((item) => item.id === song.tuning);
-  const recording = hasRecording(song);
-  const lyricStatus = !song.lyrics ? 'missing' : song.lyricStatus === 'complete' ? 'complete' : 'partial';
-  const lyricLabels = { complete: 'Complete transcription', partial: 'Partial lyrics', missing: 'Lyrics missing' };
-  const sourceNeeded = song.notation ? 'The original teaching-book page cited below, plus any continuation pages, is needed to verify the full text.' : 'A lyric sheet or booklet for this exact archive track is needed. The recording link is not a lyric source.';
-  const lyrics = `<section class="panel padded" aria-labelledby="mezmur-lyrics"><div class="section-label">${box('book')}<div><p class="eyebrow">${lyricLabels[lyricStatus]}</p><h2 id="mezmur-lyrics">${song.lang === 'gez' ? 'Ge’ez lyrics' : song.lang === 'am' ? 'Amharic lyrics' : 'Lyrics'}</h2></div></div>
-    ${song.lyrics ? `<div class="lyrics amharic" lang="${song.lang}">${safe(song.lyrics)}</div>` : ''}
-    ${song.lyricSource ? `<p class="quiet lyric-source">${lyricStatus === 'complete' ? 'Lyric source' : 'Excerpt attribution'}: ${safe(song.lyricSource)}.</p>` : ''}
-    ${lyricStatus !== 'complete' ? `<p class="quiet lyric-source">${sourceNeeded}</p>` : ''}</section>`;
-  const score = !song.notation ? '' : `<section class="panel padded" aria-labelledby="mezmur-score"><div class="section-label">${box('music')}<div><p class="eyebrow">STRING NUMBERS 1–6</p><h2 id="mezmur-score">Krar notation</h2></div></div><pre class="notation source-notation"><span>${safe(song.notation)}</span></pre><p class="quiet">An underscore marks an underlined note in the transcription. Repeat marks are retained. The score doesn’t specify every duration.</p></section>`;
-  const player = !recording ? '' : `<section class="panel padded source-player"><div class="section-label">${box('volume', 'green-box')}<div><p class="eyebrow">LISTEN</p><h2>Source recording</h2></div></div><p class="quiet">${safe(song.recordingCredit || song.source)}${song.notation ? ' · This recording has not been matched to the teaching score.' : ''}</p>
-    ${song.audio ? `<audio controls preload="none" src="${song.audio}" aria-label="${song.title} source recording"></audio><p class="quiet" id="audio-status" aria-live="polite">If the player doesn’t load, <a href="${song.audio}" target="_blank" rel="noopener">open the recording directly</a>.</p>` : `<div class="actions" id="video-player"><button class="button button-primary" type="button" data-action="load-video" data-id="${song.id}">${icon('play', 16)} Load video</button><a href="${song.link}" target="_blank" rel="noopener" class="text-link">Watch on YouTube ${icon('external', 16)}</a></div>`}</section>`;
-  return `<a href="#mezmur" class="back-link">${icon('left', 17)} Mezmur library</a>${heading(song.notation ? 'NUMBERED KRAR SCORE' : 'CHURCH ARCHIVE RECORDING', am(song.am), song.title, badge(recording ? 'Source recording' : 'Reading practice'))}
-    <div class="mezmur-study${score ? ' detail-grid' : ''}">${lyrics}${score}</div>
-    <div${player ? ' class="detail-grid"' : ''}><section class="panel padded"><div class="section-label">${box('sliders')}<div><p class="eyebrow">TUNING & SOURCE</p><h2>Study notes</h2></div></div><h3>Qenet</h3><p>${tuning ? `${tuning.name} · ${am(tuning.am)}` : 'Not identified in the source recording.'}</p>${tuning ? `<button type="button" class="button button-outline" data-action="song-tuning" data-id="${tuning.id}">${icon('sliders', 16)} Open in tuning studio</button>` : '<p class="quiet">A matching numbered krar transcription is not available yet.</p>'}${song.notation ? `<h3>Textbook score reference</h3><p>${safe(song.source)}</p>` : ''}${song.link ? `<h3>Recording reference</h3><p><a href="${song.link}" target="_blank" rel="noopener">${safe(song.recordingCredit || song.source)}</a></p>` : ''}</section>${player}</div>`;
+    <section class="panel padded ear-panel" id="ear-tool"><div class="section-label">${box('wave', 'green-box')}<div><p class="eyebrow">EAR & VOICE</p><h2>Find the mystery string</h2></div></div><p>Listen, hum the note softly, then choose the string you heard.</p><div class="actions"><button type="button" class="button button-primary" data-action="ear-new">${icon('volume', 17)} New mystery note</button><button type="button" class="button button-outline" data-action="ear-repeat">Hear again</button></div><div class="quiz-answers">${pitches().map((pitch, index) => `<button class="button button-outline" type="button" data-action="ear-answer" data-id="${index}" aria-label="Guess string ${index + 1}">${index + 1}</button>`).join('')}</div><p class="quiet" id="quiz-status" aria-live="polite">${quizMessage || 'Start with a mystery note.'}</p></section>
+    <section class="panel padded recap" id="qenet-recap"><div class="section-label">${box('book')}<div><p class="eyebrow">${am('የቅኝቶች ማጠቃለያ')}</p><h2>Qenet recap</h2></div></div><p class="quiet">All ten qenet from Tizita Major. Steps are in whole tones between strings 1–6.</p>
+      <div class="recap-table" role="table">${tunings.map((item) => `<button type="button" class="recap-row${item.id === tuningId ? ' current' : ''}" data-action="recap-tuning" data-id="${item.id}" role="row"><span role="cell">${item.number}</span><strong role="cell">${am(item.am)}<small>${item.name}</small></strong><span role="cell" class="recap-steps">${item.intervals}</span><span role="cell" class="recap-notes">${item.offsets.map((offset) => pitchClass(item.root + offset)).join(' ')}</span></button>`).join('')}</div></section>`;
 }
 
 function progressPage() {
@@ -322,8 +300,9 @@ function progressPage() {
   return `${heading('YOUR PRACTICE JOURNAL', 'Learning progress', 'Track your practice time, build a streak and see how far you’ve come.')}${storageStatus()}
     <div class="stats-grid">${[['clock', 'Minutes practiced', minutesTotal()], ['book', 'Lessons complete', `${done.size} / ${lessons.length}`], ['flame', 'Day streak', streak()]].map(([name, title, value]) => `<section class="panel stat-card">${box(name)}<div><strong>${stat(value)}</strong><span>${title}</span></div></section>`).join('')}</div>
     <div class="detail-grid progress-grid"><section class="panel padded"><div class="panel-head"><div><p class="eyebrow">PRACTICE ACTIVITY</p><h2>The last seven days</h2></div>${badge(`${stat(tally(dayKey()))} min today`)}</div><div class="bar-chart" aria-label="Daily practice minutes">${days.map(({ date, minutes }) => `<div class="chart-day" aria-label="${dateLabel(date, { weekday: 'long', month: 'long', day: 'numeric' })}: ${minutes} minutes"><span>${minutes ? `${minutes}m` : '–'}</span><div class="chart-track"><i style="--fill:${pct(minutes, ceiling)}%"></i></div><small>${dateLabel(date, { weekday: 'short' })}</small></div>`).join('')}</div><div class="lesson-meter"><div><strong>Curriculum</strong><span>${stat(pct(done.size, lessons.length))}% complete</span></div><div class="meter" role="progressbar" aria-label="Curriculum completed" aria-valuenow="${done.size}" aria-valuemax="${lessons.length}"><span style="--fill:${pct(done.size, lessons.length)}%"></span></div>${textLink('Browse lessons', '#lessons')}</div></section>
-    <section class="panel padded"><div class="section-label">${box('plus', 'green-box')}<div><p class="eyebrow">PRACTICE LOG</p><h2>Log extra practice</h2></div></div><p class="quiet">Guided steps count when you mark them complete. Use this form for practice outside those steps.</p><form id="log-form" class="log-form"><label>Minutes practiced<input type="number" name="minutes" min="1" max="300" value="15" required></label><label>Reflection <span class="quiet">(optional)</span><textarea name="note" rows="3" maxlength="350" placeholder="What improved? What needs work?"></textarea></label><button class="button button-primary" type="submit"${loadState !== 'ready' ? ' disabled' : ''}>${icon('plus', 17)} Save practice</button></form></section></div>
-    <section class="panel padded history"><h2>Practice history</h2>${history.length ? history.map(([day, records]) => `<div class="history-row"><div><strong>${dateLabel(dateFromDay(day), { weekday: 'long', month: 'short', day: 'numeric', year: 'numeric' })}</strong><span>${records.filter((entry) => entry.kind === 'step').length} guided steps · ${records.filter((entry) => entry.kind === 'log').length} extra sessions</span>${records.filter((entry) => entry.note).map((entry) => `<p>${safe(entry.note)}</p>`).join('')}</div>${badge(`${records.reduce((total, entry) => total + entry.minutes, 0)} min`)}</div>`).join('') : '<p class="quiet">Your practice history appears here once you complete a guided step or log a session.</p>'}<p class="quiet small">Progress is saved on this site for this browser. Clearing your site cookies or using another browser starts a separate journal.</p></section>`;
+    <section class="panel padded"><div class="section-label">${box('plus', 'green-box')}<div><p class="eyebrow">PRACTICE LOG</p><h2>Log extra practice</h2></div></div><p class="quiet">Guided steps count when you mark them complete. Use this form for practice outside those steps.</p><form id="log-form" class="log-form"><label>Minutes practiced<input type="number" name="minutes" min="1" max="300" value="15" required></label><label>Reflection <span class="quiet">(optional)</span><textarea name="note" rows="3" maxlength="350" placeholder="What improved? What needs work?"></textarea></label><button class="button button-primary" type="submit">${icon('plus', 17)} Save practice</button></form></section></div>
+    <section class="panel padded history"><h2>Practice history</h2>${history.length ? history.map(([day, records]) => `<div class="history-row"><div><strong>${dateLabel(dateFromDay(day), { weekday: 'long', month: 'short', day: 'numeric', year: 'numeric' })}</strong><span>${records.filter((entry) => entry.kind === 'step').length} guided steps · ${records.filter((entry) => entry.kind === 'log').length} extra sessions</span>${records.filter((entry) => entry.note).map((entry) => `<p>${safe(entry.note)}</p>`).join('')}</div>${badge(`${records.reduce((total, entry) => total + entry.minutes, 0)} min`)}</div>`).join('') : '<p class="quiet">Your practice history appears here once you complete a guided step or log a session.</p>'}<p class="quiet small">Progress is saved in this browser on this device and works offline. Clearing site data or using another browser starts a separate journal.</p></section>
+    <section class="panel padded history"><h2>Mezmur practice</h2>${historyMarkup()}</section>`;
 }
 
 function render(preserveFocus = false) {
@@ -337,9 +316,11 @@ function render(preserveFocus = false) {
     const lesson = lessons.find((item) => item.id === detail);
     view.innerHTML = lesson ? lessonDetail(lesson) : lessonList();
   } else if (page === 'mezmur') {
-    const song = songs.find((item) => item.id === detail);
-    view.innerHTML = song ? songDetail(song) : library();
+    const entry = detail && findEntry(decodeURIComponent(detail));
+    if (entry) enterSong(entry); else leaveSong();
+    view.innerHTML = entry ? songView(entry) : libraryView();
   } else view.innerHTML = home();
+  if (page !== 'mezmur') leaveSong();
 
   if (active?.id) byId(active.id)?.focus({ preventScroll: true });
   else if (active?.dataset.action) [...view.querySelectorAll('[data-action]')].find((item) => item.dataset.action === active.dataset.action && item.dataset.id === active.dataset.id)?.focus({ preventScroll: true });
@@ -351,7 +332,7 @@ function render(preserveFocus = false) {
     if (hero.complete && !hero.naturalWidth) fallback();
   }
   const audio = view.querySelector('audio');
-  audio?.addEventListener('play', stopSequence);
+  audio?.addEventListener('play', () => { stopSequence(); stopMelody(); });
   audio?.addEventListener('error', () => {
     const status = byId('audio-status');
     if (status) status.firstChild.textContent = 'The archive player couldn’t load this recording. Try to ';
@@ -574,11 +555,17 @@ document.addEventListener('click', async (event) => {
     }
     notify(done ? isStep && todaySteps().size === routine.length ? 'Your daily practice is complete.' : 'Progress saved.' : 'Completion removed.');
   } else if (action === 'level') { level = id; render(true); }
-  else if (action === 'song-filter') { filter = id; render(true); }
-  else if (action === 'clear-search') { query = ''; filter = 'all'; render(); byId('song-search')?.focus(); }
-  else if (action === 'song-tuning') { tuningId = id; quizTarget = null; quizMessage = ''; location.hash = '#tuning'; }
+  else if (action === 'recap-tuning') { const tuning = tunings.find((item) => item.id === id); tuningId = id; key = tuning.root; quizTarget = null; quizMessage = ''; stopSequence(); render(true); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  else if (action === 'retry-library') loadLibrary(() => { if (current[0] === 'mezmur') render(); });
+  else if (['mezmur-collection', 'clear-search', 'toggle-favorite', 'melody-toggle', 'melody-restart', 'loop-line', 'song-string'].includes(action)) {
+    if (['melody-toggle', 'melody-restart', 'song-string', 'loop-line'].includes(action)) stopSequence();
+    const result = mezmurAction(action, id, button);
+    if (result === 'render') { render(true); if (action === 'clear-search') byId('song-search')?.focus(); }
+    else if (typeof result === 'string') notify(result);
+  }
+  else if (action === 'song-tuning') { const tuning = tunings.find((item) => item.id === id); tuningId = id; key = tuning?.root ?? key; quizTarget = null; quizMessage = ''; location.hash = '#tuning'; }
   else if (action === 'load-video') {
-    const song = songs.find((item) => item.id === id);
+    const song = findEntry(id);
     if (song?.video) {
       const frame = document.createElement('iframe');
       frame.src = `https://www.youtube-nocookie.com/embed/${song.video}`;
@@ -625,8 +612,9 @@ document.addEventListener('change', (event) => {
     clickMuted = !event.target.checked;
     updateClickLevel();
   }
+  if (mezmurChange(event.target)) return;
   if (!['tuning-select', 'key-select', 'octave-select', 'voice-select'].includes(id)) return;
-  if (id === 'tuning-select') tuningId = value;
+  if (id === 'tuning-select') { tuningId = value; key = selectedTuning().root; }
   if (id === 'key-select') key = Number(value);
   if (id === 'octave-select') octave = Number(value);
   if (id === 'voice-select') voice = value;
@@ -641,10 +629,7 @@ document.addEventListener('input', (event) => {
     clickVolume = Number(event.target.value);
     updateClickLevel();
   }
-  if (event.target.id === 'song-search') {
-    query = event.target.value;
-    byId('song-results').innerHTML = songCards();
-  }
+  mezmurInput(event.target);
   if (event.target.closest('#log-form')) logId = undefined;
 });
 
@@ -663,6 +648,7 @@ document.addEventListener('submit', async (event) => {
 });
 
 window.addEventListener('keydown', (event) => {
+  if (event.isTrusted && current[0] === 'mezmur' && !byId('install-dialog').open && mezmurKeyboard(event)) return;
   if (event.isTrusted && current[0] === 'tuning' && !event.repeat && !event.altKey && !event.ctrlKey && !event.metaKey && /^[1-6]$/.test(event.key) && !event.target.closest('input, select, textarea, [contenteditable], dialog') && !byId('install-dialog').open) {
     const index = Number(event.key) - 1;
     const button = view.querySelector(`[data-action="string-note"][data-id="${index}"]`);
@@ -675,7 +661,19 @@ function parkAudio() {
   if (state === 'not created' && !starting) return;
   soundHint = 'Tap any practice sound to restart audio after returning.';
   stopSequence();
-  releaseSound();
+  stopMelody();
+  suspendSound();
+}
+
+// Safari (iPhone, iPad and installed PWAs) only starts or resumes Web Audio inside the
+// call stack of a user gesture, so every trusted tap unlocks audio before any await.
+for (const type of ['pointerdown', 'touchend', 'keydown']) {
+  document.addEventListener(type, (event) => {
+    if (!event.isTrusted) return;
+    if (type === 'keydown' && !['Enter', ' ', '1', '2', '3', '4', '5', '6', 'k'].includes(event.key)) return;
+    const target = event.target.closest?.('[data-action], .string, .piano-key, .tune-string');
+    if (target) unlockAudio();
+  }, { capture: true, passive: true });
 }
 
 window.addEventListener('hashchange', () => route());
@@ -690,7 +688,7 @@ soundEvents.addEventListener('interruption', () => {
 });
 window.addEventListener('beforeinstallprompt', (event) => { event.preventDefault(); installPrompt = event; });
 window.addEventListener('appinstalled', () => { installPrompt = null; byId('install-button').hidden = true; });
-window.addEventListener('online', () => { if (loadState === 'error') requestProgress(); });
+window.addEventListener('online', () => { if (!serverSync) requestProgress(); });
 
 byId('install-button').innerHTML = `${icon('download', 17)} <span>Install app</span>`;
 view.insertAdjacentHTML('beforebegin', `<div class="sound-check">
@@ -701,6 +699,8 @@ updateSoundStatus();
 byId('install-icon').innerHTML = icon('download');
 byId('close-install').innerHTML = icon('close');
 if (window.matchMedia('(display-mode: standalone)').matches || navigator.standalone) byId('install-button').hidden = true;
-route(Boolean(location.hash));
+initMezmur({ icon, am, safe, badge, box, heading });
 requestProgress();
+route(Boolean(location.hash));
+loadLibrary(() => { if (current[0] === 'mezmur' || current[0] === 'progress') render(true); });
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});

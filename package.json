@@ -2,12 +2,22 @@
   "name": "krar-academy",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=24" },
-  "scripts": { "dev": "netlify dev --port 8889", "db:generate": "drizzle-kit generate" },
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "npx --yes serve public",
+    "check": "node scripts/check-mezmur-catalog.mjs",
+    "dev": "netlify dev --port 8889",
+    "db:generate": "drizzle-kit generate"
+  },
   "dependencies": {
     "@netlify/database": "latest",
     "@netlify/server": "latest",
     "drizzle-orm": "beta"
   },
-  "devDependencies": { "drizzle-kit": "beta" }
+  "devDependencies": {
+    "drizzle-kit": "beta"
+  },
+  "version": "3.0.0"
 }

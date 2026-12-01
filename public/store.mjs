@@ -1,0 +1,76 @@
+// Local-first storage for practice progress, favourites, mezmur history and tempo
+// preferences. Everything lives in this browser (localStorage), so the app works on
+// any static host. When the optional /api/progress service exists (Netlify), entries
+// from the server journal are merged in and new entries are mirrored to it.
+
+const keys = {
+  entries: 'krar-academy:v3:entries',
+  favorites: 'krar-academy:v3:favorites',
+  history: 'krar-academy:v3:mezmur-history',
+  prefs: 'krar-academy:v3:mezmur-prefs',
+};
+
+function read(key, fallback) {
+  try {
+    const value = JSON.parse(localStorage.getItem(key));
+    return value ?? fallback;
+  } catch { return fallback; }
+}
+
+function write(key, value) {
+  try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch { return false; }
+}
+
+export const storageAvailable = (() => {
+  try { localStorage.setItem('krar-academy:probe', '1'); localStorage.removeItem('krar-academy:probe'); return true; } catch { return false; }
+})();
+
+const entryKey = (entry) => `${entry.kind}|${entry.item}`;
+const validEntry = (entry) => entry && typeof entry.kind === 'string' && typeof entry.item === 'string' && typeof entry.day === 'string' && Number.isFinite(entry.minutes);
+
+export function loadEntries() {
+  const entries = read(keys.entries, []);
+  return Array.isArray(entries) ? entries.filter(validEntry) : [];
+}
+
+export function saveEntries(entries) {
+  return write(keys.entries, entries);
+}
+
+// Union by kind+item: keeps every local entry and adds server entries not yet stored here.
+export function mergeEntries(local, remote) {
+  const seen = new Set(local.map(entryKey));
+  const merged = [...local];
+  for (const entry of remote.filter(validEntry)) {
+    if (!seen.has(entryKey(entry))) { merged.push({ kind: entry.kind, item: entry.item, day: entry.day, minutes: entry.minutes, note: entry.note || '' }); seen.add(entryKey(entry)); }
+  }
+  return merged.sort((first, second) => second.day.localeCompare(first.day));
+}
+
+export const favorites = () => new Set(read(keys.favorites, []));
+export function toggleFavorite(id) {
+  const set = favorites();
+  if (set.has(id)) set.delete(id); else set.add(id);
+  write(keys.favorites, [...set]);
+  return set.has(id);
+}
+
+export const mezmurHistory = () => {
+  const history = read(keys.history, []);
+  return Array.isArray(history) ? history : [];
+};
+// One entry per song visit: a repeated call with the same visit id updates the entry.
+export function recordMezmurPractice(id, seconds, visit = '') {
+  if (!id || seconds < 3) return;
+  const history = mezmurHistory();
+  const entry = { id, at: new Date().toISOString(), seconds: Math.round(seconds), visit };
+  if (visit && history[0]?.visit === visit) history[0] = entry; else history.unshift(entry);
+  write(keys.history, history.slice(0, 300));
+}
+
+export const songPrefs = (id) => ({ bpm: 72, instrument: 'krar', transpose: 0, octave: 4, ...(read(keys.prefs, {})[id] || {}) });
+export function saveSongPrefs(id, changes) {
+  const all = read(keys.prefs, {});
+  all[id] = { ...(all[id] || {}), ...changes };
+  write(keys.prefs, all);
+}

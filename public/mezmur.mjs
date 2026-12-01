@@ -1,0 +1,304 @@
+// Mezmur library views and the numbered-notation melody player.
+import { libraryUrl, tunings } from './catalog.mjs';
+import { MelodyPlayer, assignPitches, buildEvents, parseNotation } from './melody.mjs';
+import { noteName, pitchClass, playNote, enableSound, soundEvents } from './sound.mjs';
+import { favorites, mezmurHistory, recordMezmurPractice, saveSongPrefs, songPrefs, toggleFavorite } from './store.mjs';
+
+let library = null;
+let loadError = '';
+let loading;
+const state = { query: '', collection: 'all' };
+const player = new MelodyPlayer();
+let activeSong = null;
+let practiceStart = 0;
+let ui;
+
+export const libraryState = () => ({ ready: Boolean(library), error: loadError });
+
+export function loadLibrary(onReady) {
+  loading ??= fetch(libraryUrl).then((response) => {
+    if (!response.ok) throw new Error(`Library request failed (${response.status}).`);
+    return response.json();
+  }).then((data) => { library = data; }).catch((error) => { loadError = error.message; loading = undefined; }).finally(onReady);
+  return loading;
+}
+
+const qenetOf = (id) => tunings.find((tuning) => tuning.id === id);
+const allEntries = () => library ? [...library.songs, ...library.recommended, ...library.lyricsOnly] : [];
+export const findEntry = (id) => allEntries().find((entry) => entry.id === id);
+const lyricText = (entry) => (entry.lyrics || []).flatMap((section) => section.lines).join(' ');
+const partLabel = { chorus: 'Chorus · አዝማች', verse: 'Verse' };
+
+function matches(entry, term) {
+  if (!term) return true;
+  const qenet = qenetOf(entry.qenet);
+  const haystack = [entry.title, entry.titleLatin, entry.composer, lyricText(entry), qenet?.name, qenet?.am, qenet?.bookName, `${qenet?.number ?? ''}`].join(' ').toLocaleLowerCase();
+  return term.split(/\s+/).every((word) => haystack.includes(word));
+}
+
+function collectionEntries(collection) {
+  if (!library) return [];
+  if (collection === 'all') return library.songs;
+  if (collection === 'favorites') { const set = favorites(); return allEntries().filter((entry) => set.has(entry.id)); }
+  if (collection === 'recent') {
+    const seen = new Set();
+    return mezmurHistory().map((item) => item.id).filter((id) => !seen.has(id) && seen.add(id)).map(findEntry).filter(Boolean);
+  }
+  if (collection === 'pending') return library.songs.filter((song) => song.lyricsStatus !== 'complete');
+  if (collection === 'recommended') return library.recommended;
+  if (collection === 'lyrics-only') return library.lyricsOnly;
+  return [...library.songs, ...library.recommended].filter((entry) => entry.qenet === collection);
+}
+
+function row(entry) {
+  const { am, icon } = ui;
+  const qenet = qenetOf(entry.qenet);
+  const fav = favorites().has(entry.id);
+  const kind = entry.collection === 'recommended' ? 'Title only' : entry.collection === 'lyrics-only' ? 'Recording' : entry.lyricsStatus === 'complete' ? '' : 'Lyrics pending';
+  return `<a class="song-row" href="#mezmur/${entry.id}">
+    <span class="song-num">${entry.number ? String(entry.number).padStart(2, '0') : icon(entry.collection === 'lyrics-only' ? 'volume' : 'book', 16)}</span>
+    <span class="song-row-main"><strong class="amharic" lang="am">${ui.safe(entry.title)}</strong><small>${ui.safe(entry.titleLatin || entry.composer || '')}</small></span>
+    <span class="song-row-meta">${qenet ? `<span class="qenet-tag">${qenet.number} · ${am(qenet.am)}</span>` : ''}${kind ? `<span class="status-tag">${kind}</span>` : ''}${fav ? `<span class="fav-dot" aria-label="Favorite">★</span>` : ''}</span>
+  </a>`;
+}
+
+export function libraryResults() {
+  const term = state.query.trim().toLocaleLowerCase();
+  const pool = term && ['all'].includes(state.collection) ? allEntries() : collectionEntries(state.collection);
+  const visible = pool.filter((entry) => matches(entry, term));
+  if (!visible.length) return `<div class="panel padded empty"><h2>No mezmur found</h2><p>Try another title, a lyric phrase or a qenet name.</p><button type="button" class="button button-outline" data-action="clear-search">Clear search</button></div>`;
+  const note = state.collection === 'recommended' ? '<p class="quiet collection-note">Recommended by the textbook for each qenet. Lyrics and notation are not printed there yet; they stay here until verified.</p>'
+    : state.collection === 'pending' ? '<p class="quiet collection-note">Notation and tuning are verified, but a few lyric words could not be read and are marked […]. They stay here until checked against a printed copy.</p>'
+    : state.collection === 'lyrics-only' ? '<p class="quiet collection-note">Church archive recordings kept from the previous version. Their qenet is not verified, so they have no melody playback.</p>' : '';
+  return `${note}<div class="song-list">${visible.map(row).join('')}</div>`;
+}
+
+export function libraryView() {
+  const { heading, am, icon, safe } = ui;
+  if (!library) return `${heading('HYMNS & REPERTOIRE', `Mezmur <span class="title-am">${am('መዝሙር')}</span>`, loadError ? 'The library could not load. Connect once to cache it for offline use.' : 'Loading the library…')}${loadError ? '<button class="button button-outline" type="button" data-action="retry-library">Try again</button>' : ''}`;
+  const counts = (id) => library.songs.filter((song) => song.qenet === id).length;
+  const chip = (id, label, count) => `<button type="button" class="chip ${state.collection === id ? 'active' : ''}" data-action="mezmur-collection" data-id="${id}" aria-pressed="${state.collection === id}">${label}${count !== undefined ? ` <b>${count}</b>` : ''}</button>`;
+  return `<header class="compact-heading"><h1>Mezmur ${am('መዝሙር')}</h1><p class="quiet">${library.songs.length} mezmurs with krar notation · ${library.recommended.length} recommended titles · 10 qenet</p></header>
+    <label class="search">${icon('search', 18)}<input id="song-search" type="search" placeholder="Search title, lyrics or qenet…" value="${safe(state.query)}" aria-label="Search mezmur by title, lyrics or qenet" autocomplete="off"></label>
+    <div class="chip-row" aria-label="Qenet">${chip('all', 'All', library.songs.length)}${tunings.map((tuning) => chip(tuning.id, `${tuning.number}. ${am(tuning.am)}`, counts(tuning.id))).join('')}</div>
+    <div class="chip-row" aria-label="Collections">${chip('favorites', '★ Favorites', favorites().size)}${chip('recent', 'Recently practiced')}${chip('pending', 'Lyrics pending', library.songs.filter((song) => song.lyricsStatus !== 'complete').length)}${chip('recommended', 'Recommended', library.recommended.length)}${chip('lyrics-only', 'Lyrics-only', library.lyricsOnly.length)}</div>
+    <div id="song-results">${libraryResults()}</div>`;
+}
+
+function notationMarkup(song) {
+  const parsed = parseNotation(song.notation);
+  return `<div class="score" aria-label="Numbered krar notation">${parsed.map((line, lineIndex) => `<div class="score-line${line.bracket ? ' bracketed' : ''}" data-line="${lineIndex}">
+      <button type="button" class="line-loop" data-action="loop-line" data-id="${lineIndex}" aria-label="Repeat line ${lineIndex + 1}" title="Repeat this phrase">↻</button>
+      <span class="score-tokens">${line.tokens.map((token, tokenIndex) => token.type === 'notes'
+        ? `<span class="group${token.underlined ? ' underlined' : ''}${token.uncertain ? ' uncertain' : ''}">${token.digits.map((digit, digitIndex) => `<span class="n" data-n="${lineIndex}-${tokenIndex}-${digitIndex}">${digit}</span>`).join('')}</span>`
+        : token.type === 'repeat' ? `<span class="mark">/${token.times}/</span>` : `<span class="mark syl${token.underlined ? ' underlined' : ''}">${ui.safe(token.text)}</span>`).join('')}</span>
+      ${line.bracket ? `<span class="bracket-mark" title="Repeat bracketed lines">×${line.bracket}</span>` : ''}</div>`).join('')}</div>`;
+}
+
+function lyricsMarkup(entry) {
+  if (!entry.lyrics?.length) return '<p class="quiet">Lyrics are not in the library yet.</p>';
+  const lang = entry.language === 'gez' ? 'gez' : 'am';
+  return `<div class="lyrics-block" lang="${lang}">${entry.lyrics.map((section) => `<section class="lyric-section ${section.part}"><p class="lyric-label">${partLabel[section.part] || ''}</p>${section.lines.map((line) => `<p class="amharic">${ui.safe(line).replace(/\[(gutter|\?)\]/g, '<span class="gap" title="Unreadable in the source">[…]</span>')}</p>`).join('')}</section>`).join('')}</div>`;
+}
+
+function tuningStrip(entry, prefs) {
+  const tuning = entry.tuning;
+  if (!tuning) return '';
+  const base = ((prefs?.octave ?? 4) + 1) * 12 + (tuning.rootPitchClass || 0) + (prefs?.transpose || 0);
+  return `<div class="tuning-strip" aria-label="Six-string tuning">${tuning.offsets.map((offset, index) => `<button type="button" class="tune-string" data-action="song-string" data-id="${base + offset}" aria-label="String ${index + 1}, ${noteName(base + offset)}"><b>${index + 1}</b><span>${prefs?.transpose ? pitchClass(base + offset) : tuning.letters[index]}</span></button>`).join('')}</div>`;
+}
+
+export function songView(entry) {
+  const { am, icon, safe } = ui;
+  const qenet = qenetOf(entry.qenet);
+  const fav = favorites().has(entry.id);
+  const prefs = songPrefs(entry.id);
+  const head = `<a href="#mezmur" class="back-link">${icon('left', 16)} Mezmur</a>
+    <header class="song-head"><div><h1 class="amharic" lang="${entry.language === 'gez' ? 'gez' : 'am'}">${safe(entry.title)}</h1>
+      <p class="quiet">${[entry.titleLatin, entry.composer].filter(Boolean).map(safe).join(' · ')}</p></div>
+      <button type="button" class="fav-button${fav ? ' on' : ''}" data-action="toggle-favorite" data-id="${entry.id}" aria-pressed="${fav}" aria-label="${fav ? 'Remove from favorites' : 'Add to favorites'}">${fav ? '★' : '☆'}</button></header>
+    ${qenet ? `<div class="song-qenet"><span class="qenet-tag">${qenet.number} · ${am(qenet.am)} · ${qenet.name}</span><button type="button" class="text-button" data-action="song-tuning" data-id="${qenet.id}">${icon('sliders', 15)} Tuning studio</button></div>${tuningStrip(entry, prefs)}` : '<p class="quiet">Qenet not verified for this recording.</p>'}`;
+  const issues = entry.verification?.issues?.length && entry.collection !== 'recommended' && entry.collection !== 'lyrics-only'
+    ? `<p class="review-note">${entry.lyricsStatus !== 'complete' ? 'Lyrics pending: ' : 'Note: '}${safe(entry.verification.issues.join(' '))}</p>` : '';
+  const recording = entry.recording || entry.video ? `<section class="panel padded source-player"><p class="eyebrow">LISTEN</p><p class="quiet">${safe(entry.recordingCredit || '')}${entry.recordingNote ? ` · ${safe(entry.recordingNote)}` : ''}</p>${entry.recording ? `<audio controls preload="none" src="${entry.recording}"></audio>` : `<div class="actions" id="video-player"><button class="button button-outline" type="button" data-action="load-video" data-id="${entry.id}">${icon('play', 16)} Load video</button></div>`}</section>` : '';
+  if (!entry.notation?.length) {
+    return `${head}<section class="panel padded"><p>${entry.collection === 'recommended' ? 'The textbook recommends this mezmur for practice in this qenet but prints no lyrics or notation for it. It will be filled in once a verified source is added.' : 'This recording is kept from the previous library. Its qenet, lyrics and notation are not verified, so there is no melody playback.'}</p></section>${recording}`;
+  }
+  return `${head}${issues}
+    <div class="player" id="player" role="group" aria-label="Melody player">
+      <div class="player-main">
+        <button type="button" class="play-button" data-action="melody-toggle" aria-label="${player.playing ? 'Pause' : 'Play'}">${icon(player.playing ? 'pause' : 'play', 20)}</button>
+        <button type="button" class="button-icon small-icon" data-action="melody-restart" aria-label="Restart">↺</button>
+        <label class="tempo"><span>Tempo <output id="bpm-out">${prefs.bpm}</output> BPM</span><input id="bpm" type="range" min="30" max="180" step="1" value="${prefs.bpm}" aria-label="Tempo in beats per minute"></label>
+      </div>
+      <div class="player-options">
+        <label>Sound <select id="melody-voice"><option value="krar"${prefs.instrument === 'krar' ? ' selected' : ''}>Krar</option><option value="piano"${prefs.instrument === 'piano' ? ' selected' : ''}>Piano</option></select></label>
+        <label>Key <select id="melody-key">${Array.from({ length: 13 }, (_, index) => index - 6).map((step) => `<option value="${step}"${prefs.transpose === step ? ' selected' : ''}>${step > 0 ? '+' : ''}${step || 'Book'}${step ? '' : ''}</option>`).join('')}</select></label>
+        <label>Octave <select id="melody-octave">${[3, 4, 5].map((value) => `<option${prefs.octave === value ? ' selected' : ''}>${value}</option>`).join('')}</select></label>
+        <label class="check-label"><input type="checkbox" id="melody-loop"${player.loop ? ' checked' : ''}> Loop</label>
+      </div>
+      <p class="rhythm-note"><strong>Simplified practice rhythm.</strong> The book gives no note lengths: one pulse per number, underlined endings held, repeat marks followed.</p>
+      <p class="player-status quiet" id="player-status" aria-live="polite">Press play to hear the melody in this song’s tuning.</p>
+    </div>
+    <div class="study-grid">
+      <section class="panel study-panel"><p class="eyebrow">KRAR NOTATION · STRINGS 1–6</p>${notationMarkup(entry)}</section>
+      <section class="panel study-panel"><p class="eyebrow">${entry.language === 'gez' ? 'GE’EZ' : 'AMHARIC'} LYRICS</p>${lyricsMarkup(entry)}</section>
+    </div>${recording}`;
+}
+
+// ---- player wiring ----
+function setStatus(text) {
+  const status = document.getElementById('player-status');
+  if (status) status.textContent = text;
+}
+
+function prepare(entry) {
+  const prefs = songPrefs(entry.id);
+  const events = assignPitches(buildEvents(parseNotation(entry.notation)), entry.tuning, prefs);
+  player.load(events);
+  player.bpm = prefs.bpm;
+  player.instrument = prefs.instrument;
+}
+
+export function enterSong(entry) {
+  if (activeSong?.id !== entry?.id) {
+    leaveSong();
+    activeSong = entry;
+    visitSeconds = 0;
+    visitId = `${entry?.id}:${Date.now()}`;
+    if (entry?.notation?.length) prepare(entry);
+  }
+}
+
+export function leaveSong() {
+  if (player.playing) logPractice();
+  player.stop();
+  activeSong = null;
+}
+
+// Practice time is added up per song visit; one history entry per visit once it
+// passes a few seconds, updated as the learner keeps playing.
+let visitSeconds = 0;
+let visitId = '';
+function logPractice() {
+  if (practiceStart && activeSong) {
+    visitSeconds += (Date.now() - practiceStart) / 1000;
+    if (visitSeconds >= 3) recordMezmurPractice(activeSong.id, visitSeconds, visitId);
+  }
+  practiceStart = 0;
+}
+addEventListener('pagehide', () => { if (player.playing) logPractice(); });
+
+function refreshButton() {
+  const button = document.querySelector('[data-action="melody-toggle"]');
+  if (button) { button.innerHTML = ui.icon(player.playing ? 'pause' : 'play', 20); button.setAttribute('aria-label', player.playing ? 'Pause' : 'Play'); }
+}
+
+let litElement;
+player.addEventListener('note', (event) => {
+  litElement?.classList.remove('sounding');
+  litElement = null;
+  const detail = event.detail;
+  if (!detail) return;
+  const { line, token, digit } = detail.event;
+  litElement = document.querySelector(`[data-n="${line}-${token}-${digit}"]`);
+  litElement?.classList.add('sounding');
+  if (litElement && document.documentElement.dataset.follow !== 'off') {
+    const rect = litElement.getBoundingClientRect();
+    if (rect.top < 80 || rect.bottom > window.innerHeight - 140) litElement.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  }
+});
+player.addEventListener('state', () => {
+  refreshButton();
+  if (player.playing) { practiceStart ||= Date.now(); setStatus(`Playing · ${player.bpm} BPM${player.range ? ' · repeating one phrase' : player.loop ? ' · looping' : ''}`); }
+  else { logPractice(); setStatus('Paused. Press play to continue from this note.'); }
+});
+player.addEventListener('ended', () => setStatus('Finished. Press play to start again.'));
+player.addEventListener('error', () => setStatus('Audio stopped. Tap play to restart sound.'));
+soundEvents.addEventListener('interruption', () => { if (player.playing) player.pause(); });
+
+export function stopMelody() { if (player.playing) player.pause(); }
+
+export function handleAction(action, id, button) {
+  if (action === 'mezmur-collection') { state.collection = id; state.query = state.collection === 'all' ? state.query : ''; return 'render'; }
+  if (action === 'clear-search') { state.query = ''; state.collection = 'all'; return 'render'; }
+  if (action === 'toggle-favorite') {
+    const on = toggleFavorite(id);
+    button.classList.toggle('on', on); button.textContent = on ? '★' : '☆'; button.setAttribute('aria-pressed', on);
+    return on ? 'Added to favorites.' : 'Removed from favorites.';
+  }
+  if (action === 'melody-toggle') { if (player.playing) player.pause(); else player.play(); return true; }
+  if (action === 'melody-restart') { player.restart(); return true; }
+  if (action === 'loop-line') {
+    const line = Number(id);
+    const indices = player.events.map((event, index) => event.line === line ? index : -1).filter((index) => index >= 0);
+    const already = player.range && player.events[player.range[0]]?.line === line;
+    document.querySelectorAll('.score-line.looping').forEach((element) => element.classList.remove('looping'));
+    if (already || !indices.length) { player.setRange(null); setStatus('Phrase repeat off.'); }
+    else {
+      // first contiguous run of that line
+      let end = indices[0];
+      while (indices.includes(end + 1)) end += 1;
+      player.setRange([indices[0], end + 1]);
+      button.closest('.score-line').classList.add('looping');
+      setStatus(`Repeating line ${line + 1}. Tap ↻ again to stop repeating.`);
+      if (!player.playing) player.play(); else player.restart();
+    }
+    return true;
+  }
+  if (action === 'song-string') {
+    enableSound().then((audio) => { if (audio) { try { playNote(Number(id), { instrument: activeSong ? songPrefs(activeSong.id).instrument : 'krar' }); } catch {} } });
+    return true;
+  }
+  return false;
+}
+
+export function handleChange(target) {
+  if (!activeSong) return false;
+  const { id, value } = target;
+  if (id === 'melody-voice') { player.instrument = value; saveSongPrefs(activeSong.id, { instrument: value }); return true; }
+  if (id === 'melody-loop') { player.loop = target.checked; return true; }
+  if (id === 'melody-key' || id === 'melody-octave') {
+    const wasPlaying = player.playing;
+    saveSongPrefs(activeSong.id, id === 'melody-key' ? { transpose: Number(value) } : { octave: Number(value) });
+    const position = player.position; const range = player.range;
+    if (wasPlaying) player.pause();
+    const events = assignPitches(buildEvents(parseNotation(activeSong.notation)), activeSong.tuning, songPrefs(activeSong.id));
+    player.events = events; player.range = range; player.position = position;
+    const strip = document.querySelector('.tuning-strip');
+    if (strip) strip.outerHTML = tuningStrip(activeSong, songPrefs(activeSong.id));
+    if (wasPlaying) player.play();
+    return true;
+  }
+  return false;
+}
+
+export function handleInput(target) {
+  if (target.id === 'song-search') {
+    state.query = target.value;
+    const results = document.getElementById('song-results');
+    if (results) results.innerHTML = libraryResults();
+    return true;
+  }
+  if (target.id === 'bpm' && activeSong) {
+    player.bpm = Number(target.value);
+    document.getElementById('bpm-out').textContent = target.value;
+    saveSongPrefs(activeSong.id, { bpm: player.bpm });
+    return true;
+  }
+  return false;
+}
+
+export function keyboard(event) {
+  if (!activeSong?.notation?.length || event.target.closest('input, select, textarea')) return false;
+  if (event.key === ' ' || event.key === 'k') { event.preventDefault(); handleAction('melody-toggle'); return true; }
+  return false;
+}
+
+export function initMezmur(helpers) { ui = helpers; }
+
+export function historyMarkup() {
+  const history = mezmurHistory();
+  if (!history.length || !library) return '<p class="quiet">Mezmur you play with the melody player appear here.</p>';
+  return `<ul class="mezmur-history">${history.slice(0, 12).map((item) => { const entry = findEntry(item.id); return entry ? `<li><a href="#mezmur/${entry.id}" class="amharic">${ui.safe(entry.title)}</a><span class="quiet">${new Intl.DateTimeFormat('en', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }).format(new Date(item.at))} · ${Math.max(1, Math.round(item.seconds / 60))} min</span></li>` : ''; }).join('')}</ul>`;
+}

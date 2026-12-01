@@ -93,9 +93,10 @@ const countOsc = () => {
     const cents = Number((reading.match(/([+-]?\d+) cents/) || [])[1]);
     ok(`${label}: tuner hears the fake mic as string 3 (E)`, /String 3 · E/.test(reading), reading);
     ok(`${label}: tuner reads about 20 cents flat`, cents <= -15 && cents >= -25 && /Flat: tighten/.test(hint), `${reading} · ${hint}`);
+    ok(`${label}: dial shows the flat zone and a tighten instruction`, await page.locator('#tuner-readout').getAttribute('data-state') === 'off' && /Tighten/.test(await page.locator('#tuner-pill').innerText()) && /E/.test(await page.locator('#tuner-letter').innerText()), await page.locator('#tuner-pill').innerText());
     if (shots) { await page.locator('#tuner-tool').scrollIntoViewIfNeeded(); await page.screenshot({ path: `${shots}/${label}-tuner.png` }); }
     await tap('[data-action="tuner-string"][data-id="4"]'); await page.waitForTimeout(600);
-    ok(`${label}: choosing string 5 measures against A`, /String 5 · A · -5\d\d? cents|String 5 · A · -[5-9]\d\d cents/.test(await page.locator('#tuner-note').innerText()) && /by a lot/.test(await page.locator('#tuner-hint').innerText()), await page.locator('#tuner-note').innerText());
+    ok(`${label}: choosing string 5 measures against A`, /String 5 · A · -5\d\d? cents|String 5 · A · -[5-9]\d\d cents/.test(await page.locator('#tuner-note').innerText()) && /You are playing E\. String 5 needs A.*tighten the string a lot/.test(await page.locator('#tuner-hint').innerText()), await page.locator('#tuner-note').innerText());
     await tap('[data-action="tuner-toggle"]'); await page.waitForTimeout(200);
     ok(`${label}: tuner stops and releases the mic`, /Start tuner/.test(await page.locator('[data-action="tuner-toggle"]').innerText()) && await page.evaluate(async () => { const s = await navigator.mediaDevices.enumerateDevices(); return Array.isArray(s); }));
     ok(`${label}: no overflow on tuning page`, await overflow() <= 1, `${await overflow()}px`);

@@ -1,7 +1,7 @@
 import { lessons, qenetLetters, routine, tunings } from './catalog.mjs';
 import { enableSound, frequency, noteName, noteNames, pitchClass, playClick, playNote, playTestTone, reportSoundError, setClickLevel, soundEvents, soundStatus, stopNotes, suspendSound, unlockAudio } from './sound.mjs';
 import { lessonLines, lessonMove } from './lesson-links.mjs';
-import { nearestString, startTuner, stopTuner, tunerActive } from './tuner.mjs';
+import { centsZone, midiFromHz, nearestString, startTuner, stopTuner, tunerActive } from './tuner.mjs';
 import { armLine, enterSong, findEntry, libraryData, libraryState, handleAction as mezmurAction, handleChange as mezmurChange, handleInput as mezmurInput, historyMarkup, initMezmur, keyboard as mezmurKeyboard, leaveSong, libraryView, loadLibrary, songView, stopMelody } from './mezmur.mjs';
 import { lessonMarks, loadEntries, mergeEntries, mezmurPracticeDays, saveEntries, saveLessonMarks, storageAvailable } from './store.mjs';
 
@@ -350,30 +350,162 @@ function pianoKeys() {
   }).join('');
 }
 
+// ---- microphone tuner readout ----
+// A dial from -50 to +50 cents with green (±5), gold (±15) and terracotta zones, a
+// needle that glides to each reading, the note in large type with its cents, and a
+// plain tighten or loosen instruction. Holding within ±5 cents for a moment locks
+// the readout green. Strings that lock are ticked on the string buttons until the
+// qenet, key or octave changes.
+const dial = { cx: 130, cy: 132, r: 108, sweep: 64 };
+const dialPoint = (cents, radius) => {
+  const angle = (Math.max(-50, Math.min(50, cents)) / 50) * dial.sweep * Math.PI / 180;
+  return [dial.cx + radius * Math.sin(angle), dial.cy - radius * Math.cos(angle)].map((value) => value.toFixed(1));
+};
+const dialArc = (from, to, radius) => { const [x1, y1] = dialPoint(from, radius); const [x2, y2] = dialPoint(to, radius); return `M${x1} ${y1}A${radius} ${radius} 0 0 1 ${x2} ${y2}`; };
+const tunerState = { lastString: -1, target: 0, shown: 0, frame: 0, lastHeard: 0, goodSince: 0, locked: false, phrase: '', tuned: new Set(), tunedFor: '' };
+
+function tunerDial() {
+  const zones = [[-50, -15, 'far'], [-15, -5, 'near'], [-5, 5, 'good'], [5, 15, 'near'], [15, 50, 'far']];
+  const ticks = Array.from({ length: 21 }, (_, index) => index * 5 - 50).map((cents) => {
+    const major = cents % 25 === 0;
+    const [x1, y1] = dialPoint(cents, dial.r - 16); const [x2, y2] = dialPoint(cents, dial.r - (major ? 30 : 23));
+    return `<line class="tick${major ? ' major' : ''}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
+  }).join('');
+  const labels = [[-50, '−50'], [50, '+50']].map(([cents, text]) => { const [x, y] = dialPoint(cents, dial.r + 2); return `<text x="${x}" y="${Number(y) + 24}">${text}</text>`; }).join('');
+  return `<svg class="tuner-dial" viewBox="0 0 260 140" aria-hidden="true" focusable="false">
+    ${zones.map(([from, to, zone]) => `<path class="zone zone-${zone}" d="${dialArc(from, to, dial.r)}"/>`).join('')}
+    ${ticks}${labels}<text class="flat-sign" x="${dialPoint(-50, dial.r)[0] - 10}" y="${Number(dialPoint(-50, dial.r)[1]) + 40}">♭</text><text class="sharp-sign" x="${Number(dialPoint(50, dial.r)[0]) + 10}" y="${Number(dialPoint(50, dial.r)[1]) + 40}">♯</text>
+    <g id="tuner-needle" class="needle" transform="rotate(0 ${dial.cx} ${dial.cy})"><line x1="${dial.cx}" y1="${dial.cy - dial.r + 26}" x2="${dial.cx}" y2="${dial.cy - dial.r - 9}"/><path d="M${dial.cx - 6} ${dial.cy - dial.r - 15}h12l-6 8z"/></g>
+  </svg>`;
+}
+
 function tunerPanel(tuning) {
   const on = tunerActive();
+  syncTunedStrings();
+  Object.assign(tunerState, { target: 0, shown: 0, lastHeard: 0, goodSince: 0, locked: false, phrase: '' });
   return `<section class="panel padded tuner-panel" id="tuner-tool"><div class="section-label">${box('wave', 'green-box')}<div><p class="eyebrow">MICROPHONE TUNER</p><h2>Tune your krar</h2></div></div>
     <p class="quiet">${tuning.name} (${am(tuning.am)}) in ${noteNames[key]}: ${stringNames().map((name, index) => `${index + 1} = ${name}`).join(' · ')}. Pluck one string near the microphone. The sound stays on this device and is never recorded or sent.</p>
-    <div class="tuner-strings" role="group" aria-label="String to tune">${[-1, 0, 1, 2, 3, 4, 5].map((index) => `<button type="button" class="tuner-choice${tunerString === index ? ' active' : ''}" data-action="tuner-string" data-id="${index}" aria-pressed="${tunerString === index}">${index < 0 ? 'Auto' : index + 1}</button>`).join('')}</div>
-    <div class="tuner-readout"><div class="tuner-meter" aria-hidden="true"><i class="tuner-centre"></i><span class="tuner-needle" id="tuner-needle"></span></div><p class="tuner-note" id="tuner-note">${on ? 'Listening…' : '—'}</p><p class="quiet" id="tuner-hint" aria-live="polite">${on ? 'Pluck a string and let it ring.' : 'Start the tuner, then pluck a string.'}</p></div>
+    <div class="tuner-strings" role="group" aria-label="String to tune">${[-1, 0, 1, 2, 3, 4, 5].map((index) => { const tuned = tunerState.tuned.has(index); const working = index >= 0 && index === (tunerString >= 0 ? tunerString : tunerState.lastString); return `<button type="button" class="tuner-choice${tunerString === index ? ' active' : ''}${tuned ? ' tuned' : ''}${working ? ' current' : ''}" data-action="tuner-string" data-id="${index}" aria-pressed="${tunerString === index}" aria-label="${index < 0 ? 'Auto: nearest string' : `String ${index + 1}, ${stringNames()[index]}${tuned ? ', in tune' : ''}`}">${index < 0 ? 'Auto' : `${index + 1}<small>${stringNames()[index]}</small>`}</button>`; }).join('')}</div>
+    <div class="tuner-readout" id="tuner-readout" data-state="${on ? 'listening' : 'idle'}">
+      <div class="tuner-gauge">${tunerDial()}
+      <div class="tuner-face">${tunerFace(on)}</div></div>
+      <p class="tuner-pill" id="tuner-pill">${on ? 'Listening' : 'Off'}</p>
+      <p class="tuner-note visually-hidden" id="tuner-note">${on ? 'Listening…' : '—'}</p>
+      <p class="tuner-hint" id="tuner-hint" aria-live="polite">${on ? 'Pluck a string and let it ring.' : 'Start the tuner, then pluck a string.'}</p>
+      <div class="tuner-level" title="Microphone level" aria-hidden="true"><i id="tuner-level"></i></div>
+    </div>
     <div class="actions"><button type="button" class="button ${on ? 'button-outline' : 'button-primary'}" data-action="tuner-toggle">${icon(on ? 'stop' : 'volume', 16)} ${on ? 'Stop tuner' : 'Start tuner'}</button></div></section>`;
 }
 
-function showTuning(reading) {
-  const note = byId('tuner-note');
-  const hint = byId('tuner-hint');
+// The string being tuned, large: its number in a badge and its target note. In Auto it
+// follows the nearest string heard (and keeps the last one between plucks); a chosen
+// string always shows that string.
+function tunerFace(on) {
+  const index = tunerString >= 0 ? tunerString : tunerState.lastString;
+  const known = index >= 0;
+  const label = !on ? 'Tuner off' : tunerString >= 0 ? 'Tuning string' : known ? 'Auto · tuning string' : 'Auto · pluck any string';
+  return `<p class="tuner-target" id="tuner-target">${label}</p><p class="tuner-letter${known ? '' : ' empty'}" id="tuner-letter"><span class="tuner-num" id="tuner-num">${known ? index + 1 : '?'}</span><span class="tuner-pitch" id="tuner-pitch">${known ? stringNames()[index] : '…'}</span></p><p class="tuner-cents" id="tuner-cents">&nbsp;</p>`;
+}
+
+function showTarget(index) {
+  const letter = byId('tuner-letter');
+  if (!letter) return;
+  const known = index >= 0;
+  letter.classList.toggle('empty', !known);
+  byId('tuner-num').textContent = known ? index + 1 : '?';
+  byId('tuner-pitch').textContent = known ? stringNames()[index] : '…';
+  byId('tuner-target').textContent = tunerString >= 0 ? 'Tuning string' : known ? 'Auto · tuning string' : 'Auto · pluck any string';
+  view.querySelectorAll('.tuner-choice').forEach((chip) => chip.classList.toggle('current', known && Number(chip.dataset.id) === index));
+}
+
+// Ticks belong to one set of six target pitches; a new qenet, key or octave clears them.
+function syncTunedStrings() {
+  const signature = pitches().join(',');
+  if (tunerState.tunedFor !== signature) { tunerState.tuned.clear(); tunerState.tunedFor = signature; tunerState.lastString = -1; }
+}
+
+function moveNeedle() {
   const needle = byId('tuner-needle');
-  if (!note || !hint || !needle) return;
-  if (!reading) { needle.classList.remove('live', 'good'); note.textContent = 'Listening…'; return; }
+  if (!needle || !tunerActive()) { tunerState.frame = 0; return; }
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  tunerState.shown += (tunerState.target - tunerState.shown) * (still ? 1 : 0.28);
+  if (Math.abs(tunerState.target - tunerState.shown) < 0.05) tunerState.shown = tunerState.target;
+  needle.setAttribute('transform', `rotate(${(tunerState.shown / 50 * dial.sweep).toFixed(2)} ${dial.cx} ${dial.cy})`);
+  tunerState.frame = requestAnimationFrame(moveNeedle);
+}
+
+function tunerSay(text) {
+  // The hint is a live region: only change it when the advice changes, not on every reading.
+  const hint = byId('tuner-hint');
+  if (hint && tunerState.phrase !== text) { tunerState.phrase = text; hint.textContent = text; }
+}
+
+function farAdvice(heard, target, string, cents) {
+  const steps = Math.round(Math.abs(cents) / 100);
+  const distance = steps >= 1 ? `about ${steps} semitone${steps > 1 ? 's' : ''} ${cents < 0 ? 'higher' : 'lower'}` : (cents < 0 ? 'higher' : 'lower');
+  const action = cents < 0 ? 'tighten the string a lot' : 'loosen the string a lot';
+  return heard === target ? `Far off: ${action} (${distance}).` : `You are playing ${heard}. String ${string + 1} needs ${target}, ${distance}: ${action}.`;
+}
+
+function showTuning(reading, level = 0) {
+  const readout = byId('tuner-readout');
+  if (!readout) return;
+  const levelBar = byId('tuner-level');
+  if (levelBar) levelBar.style.transform = `scaleX(${level.toFixed(3)})`;
+  if (!tunerState.frame) tunerState.frame = requestAnimationFrame(moveNeedle);
+  const now = performance.now();
+  if (!reading) {
+    // Keep the last reading on screen briefly as the string fades, then reset.
+    if (now - tunerState.lastHeard < 1400 && readout.dataset.state !== 'listening') { readout.classList.add('held'); return; }
+    readout.classList.remove('held');
+    readout.dataset.state = 'listening';
+    tunerState.target = 0; tunerState.goodSince = 0; tunerState.locked = false;
+    showTarget(tunerString >= 0 ? tunerString : tunerState.lastString);
+    byId('tuner-cents').innerHTML = '&nbsp;';
+    byId('tuner-pill').textContent = 'Listening';
+    byId('tuner-note').textContent = 'Listening…';
+    tunerSay('Pluck a string and let it ring.');
+    return;
+  }
+  tunerState.lastHeard = now;
+  readout.classList.remove('held');
   const strings = pitches();
   const match = nearestString(reading.hz, strings, tunerString);
   const cents = Math.round(match.cents);
-  const good = Math.abs(cents) <= 5;
-  needle.style.setProperty('--cents', Math.max(-50, Math.min(50, cents)));
-  needle.classList.add('live');
-  needle.classList.toggle('good', good);
-  note.textContent = `String ${match.string + 1} · ${stringNames()[match.string]} · ${cents > 0 ? '+' : ''}${cents} cents`;
-  hint.textContent = good ? 'In tune.' : cents < 0 ? `Flat${cents < -50 ? ' by a lot' : ''}: tighten the string a little.` : `Sharp${cents > 50 ? ' by a lot' : ''}: loosen the string a little.`;
+  const target = stringNames()[match.string];
+  const heardClass = ((Math.round(midiFromHz(reading.hz)) % 12) + 12) % 12;
+  const heard = heardClass === strings[match.string] % 12 ? target : pitchClass(heardClass);
+  let zone = centsZone(cents);
+  // Lock-in: stay within ±5 cents for 0.35 s. Once locked, allow ±7 before letting go.
+  if (zone === 'good' || (tunerState.locked && Math.abs(cents) <= 7)) {
+    if (!tunerState.goodSince) tunerState.goodSince = now;
+    if (!tunerState.locked && now - tunerState.goodSince >= 350 && reading.steady) {
+      tunerState.locked = true;
+      tunerState.tuned.add(match.string);
+      const chip = view.querySelector(`.tuner-choice[data-id="${match.string}"]`);
+      if (chip) { chip.classList.add('tuned'); chip.setAttribute('aria-label', `String ${match.string + 1}, ${target}, in tune`); }
+      try { navigator.vibrate?.(25); } catch {}
+    }
+    zone = tunerState.locked ? 'locked' : 'good';
+  } else { tunerState.goodSince = 0; tunerState.locked = false; }
+  readout.dataset.state = zone;
+  readout.dataset.side = cents < 0 ? 'flat' : 'sharp';
+  tunerState.target = Math.max(-50, Math.min(50, cents));
+  const signed = `${cents > 0 ? '+' : cents < 0 ? '−' : '±'}${Math.abs(cents)}`;
+  tunerState.lastString = match.string;
+  showTarget(match.string);
+  const distance = Math.abs(cents) >= 100 ? `${(Math.abs(cents) / 100).toFixed(1)} semitones ${cents < 0 ? 'low' : 'high'}` : `${signed} cents`;
+  byId('tuner-cents').innerHTML = zone === 'far' ? (heard === target ? distance : `Hearing ${heard} · ${distance}`) : `${signed}<small> cents</small>`;
+  byId('tuner-note').textContent = `String ${match.string + 1} · ${target} · ${cents > 0 ? '+' : ''}${cents} cents`;
+  const pill = { locked: 'In tune ✓', good: 'Hold it…', near: cents < 0 ? 'Tighten a touch ↑' : 'Loosen a touch ↓', off: cents < 0 ? 'Tighten ↑' : 'Loosen ↓', far: cents < 0 ? 'Tighten a lot ↑' : 'Loosen a lot ↓' }[zone];
+  byId('tuner-pill').textContent = pill;
+  tunerSay({
+    locked: `String ${match.string + 1} is in tune.${tunerState.tuned.size < 6 && tunerString < 0 ? ' Pluck the next string.' : ''}`,
+    good: 'Almost there. Let it ring.',
+    near: cents < 0 ? 'A little flat: tighten the string slightly.' : 'A little sharp: loosen the string slightly.',
+    off: cents < 0 ? 'Flat: tighten the string.' : 'Sharp: loosen the string.',
+    far: farAdvice(heard, target, match.string, cents),
+  }[zone]);
 }
 
 async function toggleTuner() {
@@ -709,6 +841,7 @@ document.addEventListener('click', async (event) => {
   else if (action === 'tuner-string') {
     tunerString = Number(id);
     view.querySelectorAll('.tuner-choice').forEach((item) => { const on = Number(item.dataset.id) === tunerString; item.classList.toggle('active', on); item.setAttribute('aria-pressed', on); });
+    showTarget(tunerString >= 0 ? tunerString : tunerState.lastString);
     if (tunerString >= 0 && !tunerActive()) singleNote(pitches()[tunerString], voice, button);
   }
   else if (action === 'test-sound') testSound();

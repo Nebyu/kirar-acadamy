@@ -1,5 +1,5 @@
 // Unit tests for the microphone tuner's pitch detection: node tests/tuner-unit.mjs
-import { detectPitch, nearestString, midiFromHz } from '../public/tuner.mjs';
+import { centsZone, detectPitch, inputLevel, nearestString, midiFromHz } from '../public/tuner.mjs';
 const rate = 48000;
 let passed = 0; let total = 0;
 const ok = (name, pass, detail = '') => { total += 1; if (pass) passed += 1; console.log(`${pass ? 'PASS' : 'FAIL'} ${name}${detail ? ' — ' + detail : ''}`); };
@@ -34,5 +34,8 @@ ok('an octave lower still matches string 1 or 6', [0, 5].includes(lowOctave.stri
 const forced = nearestString(392, strings, 4); // G played while tuning string 5 (A)
 ok('chosen string reports offset to that string', forced.string === 4 && Math.round(forced.cents) === -200, JSON.stringify(forced));
 ok('midi of A4 is 69', Math.abs(midiFromHz(440) - 69) < 1e-9);
+ok('±5 cents is the green lock-in band', centsZone(5) === 'good' && centsZone(-4.6) === 'good' && centsZone(6) === 'near');
+ok('±15 cents is near, ±50 is off, beyond is far', centsZone(-15) === 'near' && centsZone(30) === 'off' && centsZone(-51) === 'far');
+ok('input level: silence 0, a full-scale tone near 1', inputLevel(new Float32Array(4096)) === 0 && inputLevel(tone(220, { amp: 0.9, noise: 0 })) > 0.9);
 console.log(`${passed}/${total} tuner tests passed`);
 process.exitCode = passed === total ? 0 : 1;

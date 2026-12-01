@@ -14,6 +14,7 @@ let practiceStart = 0;
 let ui;
 
 export const libraryState = () => ({ ready: Boolean(library), error: loadError });
+export const libraryData = () => library;
 
 export function loadLibrary(onReady) {
   loading ??= fetch(libraryUrl).then((response) => {
@@ -109,6 +110,52 @@ function tuningStrip(entry, prefs) {
 }
 
 const speeds = [1, 0.9, 0.75, 0.6, 0.5];
+
+// Record yourself: kept in memory for this song only, never stored or uploaded.
+let recording = null; // { recorder, stream, chunks }
+let take = null; // { url, seconds }
+const takeMarkup = () => `<span>Your take${take.seconds ? ` · ${take.seconds} s` : ''} <small>(not saved)</small></span><audio controls preload="auto" src="${take.url}"></audio><button type="button" class="text-button" data-action="discard-take">Discard</button>`;
+function clearTake() {
+  if (take) URL.revokeObjectURL(take.url);
+  take = null;
+}
+function stopRecording() {
+  if (!recording) return;
+  try { if (recording.recorder.state !== 'inactive') recording.recorder.stop(); } catch {}
+  recording.stream.getTracks().forEach((track) => track.stop());
+}
+function refreshRecordUi() {
+  const button = document.querySelector('[data-action="record-take"]');
+  if (button) { button.classList.toggle('on', Boolean(recording)); button.textContent = recording ? '■ Stop' : '● Record yourself'; button.setAttribute('aria-pressed', Boolean(recording)); }
+  const body = document.getElementById('take-body');
+  if (body) body.innerHTML = take ? takeMarkup() : '';
+}
+async function toggleRecording() {
+  if (recording) { stopRecording(); return; }
+  if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === 'undefined') { setStatus('Recording is not available in this browser.'); return; }
+  let stream;
+  try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
+  catch (error) { setStatus(error?.name === 'NotAllowedError' ? 'Microphone access was blocked. Allow it for this site to record yourself.' : 'The microphone could not start.'); return; }
+  const recorder = new MediaRecorder(stream);
+  const chunks = [];
+  const started = Date.now();
+  const song = activeSong?.id;
+  recording = { recorder, stream, chunks };
+  recorder.addEventListener('dataavailable', (event) => { if (event.data.size) chunks.push(event.data); });
+  recorder.addEventListener('stop', () => {
+    recording = null;
+    if (chunks.length && activeSong?.id === song) {
+      clearTake();
+      take = { url: URL.createObjectURL(new Blob(chunks, { type: recorder.mimeType || 'audio/mp4' })), seconds: Math.round((Date.now() - started) / 1000) };
+      setStatus('Recorded. Listen back below, then play the melody again to compare.');
+    }
+    refreshRecordUi();
+  });
+  recorder.start();
+  refreshRecordUi();
+  setStatus('Recording… play along with the melody or on your own, then tap Stop.');
+  setTimeout(() => { if (recording?.recorder === recorder) stopRecording(); }, 120_000);
+}
 const percent = (speed) => `${Math.round(speed * 100)}%`;
 const speedText = () => player.speed < 1 ? ` · ${percent(player.speed)} = ${effectiveBpm(player.bpm, player.speed)}` : '';
 const toolsActive = (prefs, tools) => prefs.speed < 1 || tools.rampUp || tools.countIn > 0;
@@ -119,7 +166,8 @@ function practiceRow(prefs, tools) {
         <label>Speed <select id="melody-speed" aria-label="Practice speed, percent of the song tempo">${options.map((value) => `<option value="${value}"${prefs.speed === value ? ' selected' : ''}>${value === 1 ? 'Full' : percent(value)}</option>`).join('')}</select></label>
         <label class="check-label" title="Each time a line or the song repeats, play ${Math.round(RAMP_STEP * 100)}% faster until full tempo"><input type="checkbox" id="melody-ramp"${tools.rampUp ? ' checked' : ''}> Speed up on repeat</label>
         <label>Count-in <select id="melody-countin" aria-label="Count-in beats before the melody">${[0, 2, 3, 4].map((value) => `<option value="${value}"${tools.countIn === value ? ' selected' : ''}>${value || 'Off'}</option>`).join('')}</select></label>
-        <p class="practice-hint">Tap ↻ beside a line to repeat it. Slow it down, then let it speed up each time.</p>
+        <p class="practice-hint">Tap ↻ beside a line to repeat it. Slow it down, then let it speed up each time. Record yourself to listen back.</p>
+        <div class="take" id="take"><button type="button" class="record-button${recording ? ' on' : ''}" data-action="record-take" aria-pressed="${Boolean(recording)}">${recording ? '■ Stop' : '● Record yourself'}</button><span id="take-body" class="take-body">${take ? takeMarkup() : ''}</span></div>
       </div>`;
 }
 
@@ -212,6 +260,8 @@ export function enterSong(entry) {
 }
 
 export function leaveSong() {
+  stopRecording();
+  clearTake();
   if (player.playing) logPractice();
   player.stop();
   activeSong = null;
@@ -268,6 +318,29 @@ soundEvents.addEventListener('interruption', () => { if (player.playing) player.
 
 export function stopMelody() { if (player.playing) player.pause(); }
 
+// Event range of the first contiguous run of a printed line.
+function lineRange(line) {
+  const indices = player.events.map((event, index) => event.line === line ? index : -1).filter((index) => index >= 0);
+  if (!indices.length) return null;
+  let end = indices[0];
+  while (indices.includes(end + 1)) end += 1;
+  return [indices[0], end + 1];
+}
+
+// Opened from a lesson link (#mezmur/<id>/line-N): set that line to repeat and show it.
+// Playback still waits for the learner's tap, which iOS needs to start audio.
+export function armLine(line) {
+  const range = activeSong?.notation?.length ? lineRange(line) : null;
+  const element = document.querySelector(`.score-line[data-line="${line}"]`);
+  if (!range || !element) return false;
+  if (!player.playing) { player.setRange(range); resetSpeed(); }
+  document.querySelectorAll('.score-line.looping').forEach((item) => item.classList.remove('looping'));
+  if (player.range?.[0] === range[0]) element.classList.add('looping');
+  element.scrollIntoView({ block: 'center' });
+  setStatus(`Line ${line + 1} is set to repeat. Press play to start; tap ↻ to stop repeating.`);
+  return true;
+}
+
 export function handleAction(action, id, button) {
   if (action === 'mezmur-collection') { state.collection = id; state.query = state.collection === 'all' ? state.query : ''; return 'render'; }
   if (action === 'clear-search') { state.query = ''; state.collection = 'all'; return 'render'; }
@@ -278,6 +351,8 @@ export function handleAction(action, id, button) {
   }
   if (action === 'melody-toggle') { if (player.playing) player.pause(); else player.play(); return true; }
   if (action === 'melody-restart') { resetSpeed(); player.restart(); return true; }
+  if (action === 'record-take') { toggleRecording(); return true; }
+  if (action === 'discard-take') { clearTake(); refreshRecordUi(); return true; }
   if (action === 'practice-tools') {
     const open = button.getAttribute('aria-expanded') !== 'true';
     button.setAttribute('aria-expanded', open);
@@ -287,15 +362,12 @@ export function handleAction(action, id, button) {
   }
   if (action === 'loop-line') {
     const line = Number(id);
-    const indices = player.events.map((event, index) => event.line === line ? index : -1).filter((index) => index >= 0);
+    const range = lineRange(line);
     const already = player.range && player.events[player.range[0]]?.line === line;
     document.querySelectorAll('.score-line.looping').forEach((element) => element.classList.remove('looping'));
-    if (already || !indices.length) { player.setRange(null); setStatus('Phrase repeat off.'); }
+    if (already || !range) { player.setRange(null); setStatus('Phrase repeat off.'); }
     else {
-      // first contiguous run of that line
-      let end = indices[0];
-      while (indices.includes(end + 1)) end += 1;
-      player.setRange([indices[0], end + 1]);
+      player.setRange(range);
       button.closest('.score-line').classList.add('looping');
       resetSpeed();
       setStatus(`Repeating line ${line + 1}${player.speed < 1 ? ` at ${percent(player.speed)} speed` : ''}. Tap ↻ again to stop repeating.`);

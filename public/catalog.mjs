@@ -38,5 +38,32 @@ export const lessons = [
   { id: 'accompaniment', level: 'Advanced', title: 'Accompany a congregation', description: 'Support the singing without crowding it.', bpm: 65, pattern: '1--- 5--- 1--- 1---', focus: ['Ask the group leader which key and version they sing, and when accompaniment is appropriate.', 'Give a clear starting pitch. Rehearse a sparse pulse under the singers and leave space for breaths.', 'Follow the lead singer’s cues rather than imposing the practice tempo. Review one verse together.'] },
 ];
 
+// Qenet track: the same five string-number variations in each of the ten qenet, so the
+// hand learns one set of moves and the ear hears how each tuning colours it. These are
+// practice drills, not hymn melodies; each lesson ends with a real line from the library.
+export const qenetVariations = [
+  { id: 'scale', name: 'Scale up and down', pattern: '123456 654321' },
+  { id: 'pairs', name: 'Neighbour pairs', pattern: '1212 2323 3434 4545 5656' },
+  { id: 'skips', name: 'Skip a string', pattern: '1324 3546 6453 4231' },
+  { id: 'chords', name: 'Broken chords', pattern: '135 246 531 642' },
+  { id: 'jumps', name: 'Wide jumps and octave', pattern: '1515 2626 1616 161-' },
+];
+
+lessons.push(...tunings.map((tuning) => ({
+  id: `qenet-${tuning.id}`,
+  level: 'Qenet',
+  qenet: tuning.id,
+  title: `${tuning.number}. ${tuning.name}`,
+  description: `Five finger variations in ${tuning.name}, then a mezmur line in the same tuning.`,
+  bpm: 66,
+  pattern: qenetVariations[0].pattern,
+  variations: qenetVariations,
+  focus: [
+    'Tune your krar to this qenet with the tuner below the exercise, string by string.',
+    'Play each variation slowly with the click. Tick it once every note sounds clean and even, then try it without looking.',
+    'Finish with the mezmur line from this qenet. Listen first, then play along slowly.',
+  ],
+})));
+
 // The mezmur library lives in /data/mezmur-library.json (static JSON, cached offline).
 export const libraryUrl = '/data/mezmur-library.json';

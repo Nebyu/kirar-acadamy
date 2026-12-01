@@ -1,7 +1,9 @@
 import { lessons, routine, tunings } from './catalog.mjs';
 import { enableSound, frequency, noteName, noteNames, pitchClass, playClick, playNote, playTestTone, reportSoundError, setClickLevel, soundEvents, soundStatus, stopNotes, suspendSound, unlockAudio } from './sound.mjs';
-import { enterSong, findEntry, handleAction as mezmurAction, handleChange as mezmurChange, handleInput as mezmurInput, historyMarkup, initMezmur, keyboard as mezmurKeyboard, leaveSong, libraryView, loadLibrary, songView, stopMelody } from './mezmur.mjs';
-import { loadEntries, mergeEntries, mezmurPracticeDays, saveEntries, storageAvailable } from './store.mjs';
+import { lessonLines, lessonMove } from './lesson-links.mjs';
+import { nearestString, startTuner, stopTuner, tunerActive } from './tuner.mjs';
+import { armLine, enterSong, findEntry, libraryData, libraryState, handleAction as mezmurAction, handleChange as mezmurChange, handleInput as mezmurInput, historyMarkup, initMezmur, keyboard as mezmurKeyboard, leaveSong, libraryView, loadLibrary, songView, stopMelody } from './mezmur.mjs';
+import { lessonMarks, loadEntries, mergeEntries, mezmurPracticeDays, saveEntries, saveLessonMarks, storageAvailable } from './store.mjs';
 
 const icons = {
   home: '<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/>',
@@ -43,7 +45,7 @@ const timestamp = () => Date.now();
 const routes = [
   ['home', 'Home', 'home'], ['lessons', 'Lessons', 'book'], ['tuning', 'Tuning', 'sliders'], ['mezmur', 'Mezmur', 'music'], ['progress', 'Progress', 'chart'],
 ];
-const soundActions = new Set(['test-sound', 'play-scale', 'play-exercise', 'string-note', 'piano-note', 'ear-new', 'ear-repeat']);
+const soundActions = new Set(['tuner-toggle', 'test-sound', 'play-scale', 'play-exercise', 'play-variation', 'check-new', 'check-repeat', 'string-note', 'piano-note', 'ear-new', 'ear-repeat']);
 
 let current = ['home', ''];
 let entries = [];
@@ -56,6 +58,8 @@ let voice = 'krar';
 let level = 'All';
 let quizTarget = null;
 let quizMessage = '';
+let tunerString = -1; // -1 = pick the nearest string automatically
+let checkTarget = null; // { lesson, options, answer, message }
 let installPrompt = null;
 let toastTimeout;
 let sequenceFrame;
@@ -265,20 +269,70 @@ function practice() {
 function lessonList() {
   const done = lessonsDone();
   return `${heading('THE LEARNING PATH', 'Krar lessons', 'From your first pluck to singing and accompanying mezmur.', badge(`${done.size} / ${lessons.length} complete`))}${storageStatus()}
-    <div class="filters" aria-label="Lesson level">${['All', 'Beginner', 'Intermediate', 'Advanced'].map((item) => `<button class="filter ${item === level ? 'active' : ''}" type="button" data-action="level" data-id="${item}" aria-pressed="${item === level}">${item}</button>`).join('')}</div>
+    <div class="filters" aria-label="Lesson level">${['All', 'Beginner', 'Intermediate', 'Advanced', 'Qenet'].map((item) => `<button class="filter ${item === level ? 'active' : ''}" type="button" data-action="level" data-id="${item}" aria-pressed="${item === level}">${item}</button>`).join('')}</div>
     <div class="lesson-grid">${lessons.filter((lesson) => level === 'All' || lesson.level === level).map((lesson) => `<a class="panel lesson-card" href="#lessons/${lesson.id}"><div class="panel-head"><span class="step-count ${done.has(lesson.id) ? 'is-done' : ''}">${done.has(lesson.id) ? icon('check', 18) : String(lessons.indexOf(lesson) + 1).padStart(2, '0')}</span>${badge(lesson.level)}</div><h2>${lesson.title}</h2><p>${lesson.description}</p><span class="text-link">${done.has(lesson.id) ? 'Review lesson' : 'Open lesson'} ${icon('arrow', 17)}</span></a>`).join('')}</div>`;
 }
 
 function lessonDetail(lesson) {
   const done = lessonsDone().has(lesson.id);
   const next = lessons[lessons.indexOf(lesson) + 1];
+  const marks = lessonMarks(lesson.id);
+  const tempo = marks.tempo || lesson.bpm;
+  const qenet = lesson.qenet && tunings.find((item) => item.id === lesson.qenet);
+  const qenetKey = qenet && tuningId === qenet.id ? key : qenet?.root;
+  const letters = qenet ? qenet.offsets.map((offset) => pitchClass(qenetKey + offset)).join(' ') : '';
+  const focus = lesson.focus.map((instruction, index) => qenet && index === 0 ? `Tune your krar to ${qenet.name} (${am(qenet.am)}) in ${noteNames[qenetKey]}: strings 1–6 are ${letters}. Use the tuner on the Tuning page, string by string.` : instruction);
+  const groups = (pattern, scope) => pattern.split(' ').map((group) => `<span class="pattern-group">${[...group].map((note) => `<span class="pattern-note"${scope ? ` data-scope="${scope}"` : ''}>${note}</span>`).join('')}</span>`).join('');
+  const variations = lesson.variations ? `<ol class="variation-list">${lesson.variations.map((variation, index) => { const ticked = marks.variations.includes(variation.id); return `<li class="variation${ticked ? ' ticked' : ''}"><div class="variation-head"><strong>${String(index + 1).padStart(2, '0')} · ${variation.name}</strong><button type="button" class="button-icon small-play" data-action="play-variation" data-id="${index}" aria-label="Play ${variation.name}">${icon('play', 14)}</button><label class="check-label"><input type="checkbox" data-variation="${variation.id}"${ticked ? ' checked' : ''}> Clean</label></div><div class="notation pattern" aria-label="${variation.name}, numbered pattern">${groups(variation.pattern, `v${index}`)}</div></li>`; }).join('')}</ol><p class="quiet variation-count" id="variation-count">${marks.variations.length} of ${lesson.variations.length} variations clean</p>` : `<div class="notation pattern" aria-label="Numbered practice exercise">${groups(lesson.pattern, 'main')}</div>`;
   return `<a href="#lessons" class="back-link">${icon('left', 17)} All lessons</a>${heading(`${lesson.level.toUpperCase()} · LESSON ${String(lessons.indexOf(lesson) + 1).padStart(2, '0')}`, lesson.title, lesson.description, done ? badge(`${icon('check', 16)} Completed`, 'green-box') : '')}${storageStatus()}
-    <div class="detail-grid"><section class="panel padded"><div class="section-label">${box('book')}<div><p class="eyebrow">PRACTICE GUIDE</p><h2>What to do</h2></div></div><ol class="lesson-directions">${lesson.focus.map((instruction, index) => `<li><span class="step-count">${String(index + 1).padStart(2, '0')}</span><span>${instruction}</span></li>`).join('')}</ol><div class="actions">
+    <div class="detail-grid"><section class="panel padded"><div class="section-label">${box('book')}<div><p class="eyebrow">PRACTICE GUIDE</p><h2>What to do</h2></div></div><ol class="lesson-directions">${focus.map((instruction, index) => `<li><span class="step-count">${String(index + 1).padStart(2, '0')}</span><span>${instruction}</span></li>`).join('')}</ol>${qenet ? `<p>${textLink(`Tune to ${qenet.name}`, '#tuning/tuner')}</p>` : ''}<div class="actions">
     <button class="button ${done ? 'button-outline' : 'button-primary'}" type="button" data-action="complete-lesson" data-id="${lesson.id}">${icon('check', 17)} ${done ? 'Undo completion' : 'Mark lesson complete'}</button>${next ? textLink('Next lesson', `#lessons/${next.id}`) : ''}</div></section>
-    <section class="panel padded"><div class="section-label">${box('music')}<div><p class="eyebrow">ORIGINAL EXERCISE</p><h2>Play the pattern</h2></div></div><p class="quiet">${selectedTuning().name} · ${noteNames[key]}${octave} · <a href="#tuning">Change tuning</a></p><div class="notation pattern" aria-label="Numbered practice exercise">${lesson.pattern.split(' ').map((group) => `<span class="pattern-group">${[...group].map((note) => `<span class="pattern-note">${note}</span>`).join('')}</span>`).join('')}</div><div class="settings lesson-settings"><label>Tempo (BPM)<input type="number" id="tempo" min="40" max="180" step="1" value="${lesson.bpm}"></label><label>Notes per beat<select id="subdivision"><option value="1">1 note</option><option value="2">2 notes</option></select></label></div>
+    <section class="panel padded"><div class="section-label">${box('music')}<div><p class="eyebrow">${lesson.variations ? 'FINGER VARIATIONS' : 'ORIGINAL EXERCISE'}</p><h2>${lesson.variations ? 'Play each variation' : 'Play the pattern'}</h2></div></div>${qenet ? `<div class="settings lesson-key"><label>Key (any of 12)<select id="key-select">${noteNames.map((name, index) => `<option value="${index}"${picked(key === index)}>${name}${index === qenet.root ? ' · book' : ''}</option>`).join('')}</select></label><p class="quiet">${letters}</p></div>` : `<p class="quiet">${selectedTuning().name} · ${noteNames[key]}${octave} · <a href="#tuning">Change tuning</a></p>`}${variations}<div class="settings lesson-settings"><label>Tempo (BPM)<input type="number" id="tempo" min="40" max="180" step="1" value="${tempo}"></label><label>Notes per beat<select id="subdivision"><option value="1">1 note</option><option value="2">2 notes</option></select></label></div>
     <div class="settings metronome-settings"><div><label class="check-label"><input type="checkbox" id="click-track"${clickMuted ? '' : ' checked'}> Metronome click</label><span class="quiet metronome-beat" id="exercise-beat">Beat — / 4</span></div><label>Metronome volume<input type="range" id="click-volume" min="0" max="100" value="${clickVolume}"></label></div>
-    <div class="actions"><button class="button button-primary" type="button" data-action="play-exercise" data-id="${lesson.id}">${icon('play', 16)} Play exercise</button><button class="button button-icon" type="button" aria-label="Stop playback" data-action="stop">${icon('stop', 17)}</button></div>
-    ${lesson.id === 'ear-training' ? textLink('Open the ear quiz', '#tuning/ear') : ['mezmur-phrasing', 'accompaniment'].includes(lesson.id) ? textLink('Open the mezmur library', '#mezmur') : ''}</section></div>`;
+    <div class="actions"><button class="button button-primary" type="button" data-action="play-exercise" data-id="${lesson.id}">${icon('play', 16)} ${lesson.variations ? 'Play all variations' : 'Play exercise'}</button><button class="button button-icon" type="button" aria-label="Stop playback" data-action="stop">${icon('stop', 17)}</button></div>
+    ${tempoGoal(lesson, marks)}
+    ${lesson.id === 'ear-training' ? textLink('Open the ear quiz', '#tuning/ear') : ['mezmur-phrasing', 'accompaniment'].includes(lesson.id) ? textLink('Open the mezmur library', '#mezmur') : ''}</section></div>
+    <div class="detail-grid lesson-extras">${lessonCheck(lesson, marks)}${lessonMezmur(lesson)}</div>`;
+}
+
+// Tempo goal: the exercise counts toward it only when it plays through to the end.
+const goalFor = (lesson) => Math.min(140, lesson.bpm + 20);
+function recordTempo(lesson, bpm) {
+  const marks = lessonMarks(lesson.id);
+  if (bpm <= marks.best) return;
+  const saved = saveLessonMarks(lesson.id, { best: bpm });
+  const goal = byId('tempo-goal');
+  if (goal) goal.outerHTML = tempoGoal(lesson, saved);
+  notify(bpm >= goalFor(lesson) ? `Tempo goal reached: ${bpm} BPM.` : `New best tempo: ${bpm} BPM.`);
+}
+function tempoGoal(lesson, marks) {
+  const goal = goalFor(lesson);
+  return `<div class="tempo-goal" id="tempo-goal"><div><strong>Tempo goal ${goal} BPM</strong><span>${marks.best ? `Best so far: ${marks.best} BPM${marks.best >= goal ? ' · goal reached' : ''}` : 'Play the whole exercise through to record your tempo.'}</span></div><div class="meter" role="progressbar" aria-label="Tempo goal progress" aria-valuenow="${Math.min(marks.best, goal)}" aria-valuemin="0" aria-valuemax="${goal}"><span style="--fill:${pct(Math.max(0, marks.best - lesson.bpm + 1), goal - lesson.bpm + 1)}%"></span></div></div>`;
+}
+
+// Listening check: hear one group from the lesson, pick which one it was.
+const checkGroups = (lesson) => [...new Set((lesson.variations ? lesson.variations.map((variation) => variation.pattern).join(' ') : lesson.pattern).split(' '))];
+function lessonCheck(lesson, marks) {
+  if (checkGroups(lesson).length < 3) return '';
+  const options = checkTarget?.lesson === lesson.id ? checkTarget.options : [];
+  return `<section class="panel padded lesson-check"><div class="section-label">${box('wave', 'green-box')}<div><p class="eyebrow">CHECK YOURSELF</p><h2>Which pattern did you hear?</h2></div></div>
+    <p class="quiet">Listen to one group from this lesson, hum it, then choose the numbers you heard.</p>
+    <div class="actions"><button type="button" class="button button-primary" data-action="check-new" data-id="${lesson.id}">${icon('volume', 16)} ${options.length ? 'New phrase' : 'Play a phrase'}</button><button type="button" class="button button-outline" data-action="check-repeat" data-id="${lesson.id}"${options.length ? '' : ' disabled'}>Hear again</button></div>
+    <div class="check-options">${options.map((group, index) => `<button type="button" class="button button-outline check-option" data-action="check-answer" data-id="${index}">${[...group].join(' ')}</button>`).join('')}</div>
+    <p class="quiet" id="check-status" aria-live="polite">${checkTarget?.lesson === lesson.id && checkTarget.message ? checkTarget.message : marks.tries ? `${marks.right} of ${marks.tries} right so far.` : 'Three right in a row is a good sign the lesson is sinking in.'}</p></section>`;
+}
+
+// Real mezmur lines that use the move this lesson drills.
+function lessonMezmur(lesson) {
+  const label = lessonMove(lesson.id);
+  if (!label) return '';
+  const { ready, error } = libraryState();
+  const lines = ready ? lessonLines(libraryData(), lesson.id) : [];
+  const body = !ready ? `<p class="quiet">${error ? 'The mezmur library is not available offline yet.' : 'Loading the mezmur library…'}</p>`
+    : lines.length ? `<ul class="lesson-lines">${lines.map(({ song, line, digits }) => { const qenet = tunings.find((item) => item.id === song.qenet); return `<li><a href="#mezmur/${song.id}/line-${line + 1}"><span class="lesson-line-head"><strong class="amharic" lang="${song.language === 'gez' ? 'gez' : 'am'}">${safe(song.title)}</strong><small>Line ${line + 1}${qenet ? ` · ${qenet.number}. ${safe(qenet.name)}` : ''}</small></span><span class="lesson-line-notes" aria-label="Strings ${[...digits].join(' ')}">${digits}</span>${icon('chevron', 15)}</a></li>`; }).join('')}</ul>` : '<p class="quiet">No matching lines yet.</p>';
+  const intro = lesson.qenet ? 'These lines from the textbook are written in this qenet.' : `These lines from the textbook use ${label}.`;
+  return `<section class="panel padded lesson-mezmur"><div class="section-label">${box('music', 'green-box')}<div><p class="eyebrow">${am('መዝሙር')} · IN THE LIBRARY</p><h2>Try it in a mezmur</h2></div></div>
+    <p class="quiet">${intro} Each opens the song with that line set to repeat. Use the practice tools to slow it down.</p>${body}</section>`;
 }
 
 function pianoKeys() {
@@ -293,10 +347,51 @@ function pianoKeys() {
   }).join('');
 }
 
+function tunerPanel(tuning) {
+  const on = tunerActive();
+  return `<section class="panel padded tuner-panel" id="tuner-tool"><div class="section-label">${box('wave', 'green-box')}<div><p class="eyebrow">MICROPHONE TUNER</p><h2>Tune your krar</h2></div></div>
+    <p class="quiet">${tuning.name} (${am(tuning.am)}) in ${noteNames[key]}: ${pitches().map((pitch, index) => `${index + 1} = ${pitchClass(pitch)}`).join(' · ')}. Pluck one string near the microphone. The sound stays on this device and is never recorded or sent.</p>
+    <div class="tuner-strings" role="group" aria-label="String to tune">${[-1, 0, 1, 2, 3, 4, 5].map((index) => `<button type="button" class="tuner-choice${tunerString === index ? ' active' : ''}" data-action="tuner-string" data-id="${index}" aria-pressed="${tunerString === index}">${index < 0 ? 'Auto' : index + 1}</button>`).join('')}</div>
+    <div class="tuner-readout"><div class="tuner-meter" aria-hidden="true"><i class="tuner-centre"></i><span class="tuner-needle" id="tuner-needle"></span></div><p class="tuner-note" id="tuner-note">${on ? 'Listening…' : '—'}</p><p class="quiet" id="tuner-hint" aria-live="polite">${on ? 'Pluck a string and let it ring.' : 'Start the tuner, then pluck a string.'}</p></div>
+    <div class="actions"><button type="button" class="button ${on ? 'button-outline' : 'button-primary'}" data-action="tuner-toggle">${icon(on ? 'stop' : 'volume', 16)} ${on ? 'Stop tuner' : 'Start tuner'}</button></div></section>`;
+}
+
+function showTuning(reading) {
+  const note = byId('tuner-note');
+  const hint = byId('tuner-hint');
+  const needle = byId('tuner-needle');
+  if (!note || !hint || !needle) return;
+  if (!reading) { needle.classList.remove('live', 'good'); note.textContent = 'Listening…'; return; }
+  const strings = pitches();
+  const match = nearestString(reading.hz, strings, tunerString);
+  const cents = Math.round(match.cents);
+  const good = Math.abs(cents) <= 5;
+  needle.style.setProperty('--cents', Math.max(-50, Math.min(50, cents)));
+  needle.classList.add('live');
+  needle.classList.toggle('good', good);
+  note.textContent = `String ${match.string + 1} · ${pitchClass(strings[match.string])} · ${cents > 0 ? '+' : ''}${cents} cents`;
+  hint.textContent = good ? 'In tune.' : cents < 0 ? `Flat${cents < -50 ? ' by a lot' : ''}: tighten the string a little.` : `Sharp${cents > 50 ? ' by a lot' : ''}: loosen the string a little.`;
+}
+
+async function toggleTuner() {
+  if (tunerActive()) { stopTuner(); if (current[0] === 'tuning') render(true); return; }
+  stopSequence();
+  stopMelody();
+  try {
+    const started = startTuner(showTuning);
+    await started;
+    if (current[0] === 'tuning') render(true); else stopTuner();
+  } catch (error) {
+    const hint = byId('tuner-hint');
+    if (hint) hint.textContent = error?.name === 'NotAllowedError' ? 'Microphone access was blocked. Allow it for this site in your browser settings, then try again.' : `The tuner could not start: ${error?.message || 'microphone unavailable'}.`;
+  }
+}
+
 function tuningPage() {
   const tuning = selectedTuning();
   return `${heading('THE TUNING STUDIO', `Tuning <span class="title-am">${am('ቅኝት')}</span>`, 'Set a qenet, hear the six strings and find the same pitches on the piano.')}
     <section class="panel padded tuning-controls"><div class="section-label">${box('sliders')}<div><p class="eyebrow">YOUR INSTRUMENT</p><h2>Choose a qenet</h2></div></div><div class="settings tuning-settings"><label>Qenet (tuning)<select id="tuning-select">${tunings.map((item) => `<option value="${item.id}"${picked(item.id === tuningId)}>${item.number}. ${item.am} · ${item.name}</option>`).join('')}</select></label><label>Key<select id="key-select">${noteNames.map((name, index) => `<option value="${index}"${picked(key === index)}>${name}</option>`).join('')}</select></label><label>Octave<select id="octave-select">${[2,3,4,5].map((value) => `<option${picked(octave === value)}>${value}</option>`).join('')}</select></label><label>String sound<select id="voice-select"><option value="krar"${picked(voice === 'krar')}>Krar-like</option><option value="piano"${picked(voice === 'piano')}>Piano-like</option></select></label></div><p class="quiet">Choosing a qenet sets the textbook’s default key. Reference pitches are equal-tempered; for a physical krar, use a safe register and take guidance from a teacher.</p></section>
+    ${tunerPanel(tuning)}
     <div class="instrument-grid"><section class="panel padded krar-panel"><div class="section-label">${box('music')}<div><p class="eyebrow">${am(tuning.am)}</p><h2>Six-string krar</h2></div></div><p class="quiet">Tap a string or use keyboard numbers 1–6.</p><div class="strings">${pitches().map((pitch, index) => `<button type="button" class="string" data-action="string-note" data-id="${index}" aria-label="String ${index + 1}: ${noteName(pitch)}"><span class="string-number">${index + 1}</span><span class="string-wire"></span><strong>${noteName(pitch)}</strong></button>`).join('')}</div><div class="actions"><button type="button" class="button button-primary" data-action="play-scale">${icon('play', 16)} Play scale</button><button class="button button-icon" type="button" aria-label="Stop playback" data-action="stop">${icon('stop', 17)}</button></div></section>
     <section class="panel padded piano-panel"><div class="section-label">${box('piano')}<div><p class="eyebrow">PITCH REFERENCE</p><h2>Interactive piano</h2></div></div><p class="quiet">Gold dots mark pitches in the selected qenet. Swipe for higher notes.</p><div class="piano-scroll" tabindex="0" aria-label="Scrollable two-octave piano"><div class="piano-board">${pianoKeys()}</div></div><p id="piano-reading" class="quiet" aria-live="polite">Tap a key to hear its pitch. Reference: A4 = 440 Hz.</p></section></div>
     <section class="panel padded ear-panel" id="ear-tool"><div class="section-label">${box('wave', 'green-box')}<div><p class="eyebrow">EAR & VOICE</p><h2>Find the mystery string</h2></div></div><p>Listen, hum the note softly, then choose the string you heard.</p><div class="actions"><button type="button" class="button button-primary" data-action="ear-new">${icon('volume', 17)} New mystery note</button><button type="button" class="button button-outline" data-action="ear-repeat">Hear again</button></div><div class="quiz-answers">${pitches().map((pitch, index) => `<button class="button button-outline" type="button" data-action="ear-answer" data-id="${index}" aria-label="Guess string ${index + 1}">${index + 1}</button>`).join('')}</div><p class="quiet" id="quiz-status" aria-live="polite">${quizMessage || 'Start with a mystery note.'}</p></section>
@@ -341,6 +436,8 @@ function render(preserveFocus = false) {
     const entry = detail && findEntry(decodeURIComponent(detail));
     if (entry) enterSong(entry); else leaveSong();
     view.innerHTML = entry ? songView(entry) : libraryView();
+    const line = /^line-(\d+)$/.exec(current[2] || '');
+    if (entry && line) armLine(Number(line[1]) - 1);
   } else view.innerHTML = home();
   if (page !== 'mezmur') leaveSong();
 
@@ -363,9 +460,10 @@ function render(preserveFocus = false) {
 
 function route(moveFocus = true) {
   if (location.hash === '#main') return;
-  const [page, detail = ''] = location.hash.slice(1).split('/');
+  const [page, detail = '', sub = ''] = location.hash.slice(1).split('/');
   stopSequence();
-  current = [routes.some(([id]) => id === page) || page === 'practice' ? page : 'home', detail];
+  if (page !== 'tuning' && tunerActive()) stopTuner();
+  current = [routes.some(([id]) => id === page) || page === 'practice' ? page : 'home', detail, sub];
   if (page === 'practice') {
     const today = dayKey();
     if (practiceDay !== today) {
@@ -379,14 +477,19 @@ function route(moveFocus = true) {
       selectStep(Math.max(0, routine.findIndex((step) => !todaySteps().has(step.id))));
     }
   }
+  if (page === 'lessons') {
+    const lesson = lessons.find((item) => item.id === detail);
+    if (lesson?.qenet && tuningId !== lesson.qenet) { tuningId = lesson.qenet; key = selectedTuning().root; }
+    if (checkTarget && checkTarget.lesson !== detail) checkTarget = null;
+  }
   render();
   if (moveFocus) {
     window.scrollTo(0, 0);
-    const target = page === 'tuning' && detail === 'ear' ? byId('ear-tool') : view.querySelector('h1');
+    const target = page === 'tuning' && detail === 'ear' ? byId('ear-tool') : page === 'tuning' && detail === 'tuner' ? byId('tuner-tool') : view.querySelector('h1');
     if (target) {
       target.setAttribute('tabindex', '-1');
       target.focus({ preventScroll: true });
-      if (target.id === 'ear-tool') target.scrollIntoView({ block: 'start' });
+      if (target.id === 'ear-tool' || target.id === 'tuner-tool') target.scrollIntoView({ block: 'start' });
     }
   }
 }
@@ -463,7 +566,7 @@ function updateClickLevel() {
   setClickLevel(clickMuted ? 0 : clickVolume / 100);
 }
 
-async function sequence(notes, interval, { selector, subdivision = 1, exercise = false }) {
+async function sequence(notes, interval, { selector, subdivision = 1, exercise = false, onDone }) {
   stopSequence();
   soundHint = '';
   const run = sequenceRun;
@@ -503,7 +606,7 @@ async function sequence(notes, interval, { selector, subdivision = 1, exercise =
       : currentTime - latency;
     const position = (audioTime - start) / stepLength;
     const index = Math.floor(position);
-    if (index >= notes.length) { stopSequence(); return; }
+    if (index >= notes.length) { stopSequence(); onDone?.(); return; }
     const nextLit = index >= 0 && position - index < 0.83 ? index : -1;
     if (nextLit !== litIndex || (nextLit >= 0 && !litNote?.isConnected)) {
       litNote?.classList.remove('sounding');
@@ -579,7 +682,7 @@ document.addEventListener('click', async (event) => {
   } else if (action === 'level') { level = id; render(true); }
   else if (action === 'recap-tuning') { const tuning = tunings.find((item) => item.id === id); tuningId = id; key = tuning.root; quizTarget = null; quizMessage = ''; stopSequence(); render(true); window.scrollTo({ top: 0, behavior: 'smooth' }); }
   else if (action === 'retry-library') loadLibrary(() => { if (current[0] === 'mezmur') render(); });
-  else if (['mezmur-collection', 'clear-search', 'toggle-favorite', 'melody-toggle', 'melody-restart', 'loop-line', 'song-string', 'practice-tools'].includes(action)) {
+  else if (['mezmur-collection', 'clear-search', 'toggle-favorite', 'melody-toggle', 'melody-restart', 'loop-line', 'song-string', 'practice-tools', 'record-take', 'discard-take'].includes(action)) {
     if (['melody-toggle', 'melody-restart', 'song-string', 'loop-line'].includes(action)) stopSequence();
     const result = mezmurAction(action, id, button);
     if (result === 'render') { render(true); if (action === 'clear-search') byId('song-search')?.focus(); }
@@ -599,6 +702,12 @@ document.addEventListener('click', async (event) => {
     }
   }
   else if (action === 'stop') stopSequence();
+  else if (action === 'tuner-toggle') toggleTuner();
+  else if (action === 'tuner-string') {
+    tunerString = Number(id);
+    view.querySelectorAll('.tuner-choice').forEach((item) => { const on = Number(item.dataset.id) === tunerString; item.classList.toggle('active', on); item.setAttribute('aria-pressed', on); });
+    if (tunerString >= 0 && !tunerActive()) singleNote(pitches()[tunerString], voice, button);
+  }
   else if (action === 'test-sound') testSound();
   else if (action === 'play-scale') sequence('123456', 480, { selector: '.string' });
   else if (action === 'play-exercise') {
@@ -607,7 +716,39 @@ document.addEventListener('click', async (event) => {
     if (!tempo.reportValidity()) return;
     const bpm = Number(tempo.value) || lesson.bpm;
     const subdivision = Number(byId('subdivision').value);
-    sequence(lesson.pattern.replace(/\s/g, ''), 60_000 / bpm / subdivision, { subdivision, exercise: true, selector: '.pattern-note' });
+    const pattern = lesson.variations ? lesson.variations.map((variation) => variation.pattern).join('') : lesson.pattern;
+    sequence(pattern.replace(/\s/g, ''), 60_000 / bpm / subdivision, { subdivision, exercise: true, selector: '.pattern-note', onDone: () => recordTempo(lesson, bpm * subdivision) });
+  } else if (action === 'play-variation') {
+    const lesson = lessons.find((item) => item.id === current[1]);
+    const variation = lesson?.variations?.[Number(id)];
+    const tempo = byId('tempo');
+    if (!variation || !tempo.reportValidity()) return;
+    const subdivision = Number(byId('subdivision').value);
+    sequence(variation.pattern.replace(/\s/g, ''), 60_000 / (Number(tempo.value) || lesson.bpm) / subdivision, { subdivision, exercise: true, selector: `.pattern-note[data-scope="v${id}"]` });
+  } else if (action === 'check-new' || action === 'check-repeat') {
+    const lesson = lessons.find((item) => item.id === id);
+    if (!lesson) return;
+    if (action === 'check-new' || checkTarget?.lesson !== lesson.id) {
+      const groups = checkGroups(lesson);
+      const answer = groups[Math.floor(Math.random() * groups.length)];
+      const similar = groups.filter((group) => group !== answer && group.length === answer.length);
+      const pool = (similar.length >= 2 ? similar : groups.filter((group) => group !== answer)).sort(() => Math.random() - 0.5).slice(0, 2);
+      const options = [answer, ...pool].sort(() => Math.random() - 0.5);
+      checkTarget = { lesson: lesson.id, options, answer: options.indexOf(answer), message: 'Listen, hum it back, then choose.' };
+      render(true);
+    }
+    const tempo = Number(byId('tempo')?.value) || lesson.bpm;
+    sequence(checkTarget.options[checkTarget.answer], 60_000 / tempo, { selector: '.check-none' });
+  } else if (action === 'check-answer') {
+    if (!checkTarget) return;
+    const lesson = lessons.find((item) => item.id === checkTarget.lesson);
+    const right = Number(id) === checkTarget.answer;
+    const marks = lessonMarks(lesson.id);
+    const saved = saveLessonMarks(lesson.id, { right: marks.right + (right ? 1 : 0), tries: marks.tries + 1 });
+    const pattern = [...checkTarget.options[checkTarget.answer]].join(' ');
+    checkTarget = { lesson: lesson.id, options: [], answer: -1, message: `${right ? 'Right' : `Not this time. It was ${pattern}`}. ${saved.right} of ${saved.tries} right so far.` };
+    render(true);
+    view.querySelector('[data-action="check-new"]')?.focus({ preventScroll: true });
   } else if (action === 'string-note') singleNote(pitches()[Number(id)], voice, button);
   else if (action === 'piano-note') {
     const note = Number(id);
@@ -635,6 +776,18 @@ document.addEventListener('change', (event) => {
     updateClickLevel();
   }
   if (mezmurChange(event.target)) return;
+  if (event.target.dataset?.variation && current[0] === 'lessons') {
+    const lesson = lessons.find((item) => item.id === current[1]);
+    const ticked = new Set(lessonMarks(lesson.id).variations);
+    if (event.target.checked) ticked.add(event.target.dataset.variation); else ticked.delete(event.target.dataset.variation);
+    const variations = lesson.variations.map((variation) => variation.id).filter((item) => ticked.has(item));
+    saveLessonMarks(lesson.id, { variations });
+    event.target.closest('.variation')?.classList.toggle('ticked', event.target.checked);
+    const count = byId('variation-count');
+    if (count) count.textContent = `${variations.length} of ${lesson.variations.length} variations clean${variations.length === lesson.variations.length ? '. Mark the lesson complete when you are ready.' : ''}`;
+    return;
+  }
+  if (id === 'tempo' && current[0] === 'lessons' && Number(value) >= 40 && Number(value) <= 180) { saveLessonMarks(current[1], { tempo: Number(value) }); return; }
   if (!['tuning-select', 'key-select', 'octave-select', 'voice-select'].includes(id)) return;
   if (id === 'tuning-select') { tuningId = value; key = selectedTuning().root; }
   if (id === 'key-select') key = Number(value);
@@ -679,6 +832,7 @@ window.addEventListener('keydown', (event) => {
 });
 
 function parkAudio() {
+  if (tunerActive()) { stopTuner(); if (current[0] === 'tuning') render(true); }
   const { state, starting } = soundStatus();
   if (state === 'not created' && !starting) return;
   soundHint = 'Tap any practice sound to restart audio after returning.';
@@ -724,5 +878,5 @@ if (window.matchMedia('(display-mode: standalone)').matches || navigator.standal
 initMezmur({ icon, am, safe, badge, box, heading });
 requestProgress();
 route(Boolean(location.hash));
-loadLibrary(() => { if (current[0] === 'mezmur' || current[0] === 'progress') render(true); });
+loadLibrary(() => { if (current[0] === 'mezmur' || current[0] === 'progress' || (current[0] === 'lessons' && current[1])) render(true); });
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});

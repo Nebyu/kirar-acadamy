@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Krar Academy — Ethiopian Orthodox Heritage Edition</title>
+  <meta name="description" content="Learn the Ethiopian six-string krar and Ethiopian Orthodox mezmur with daily guided practice, interactive tuning and traditional hymn study.">
+  <meta property="og:site_name" content="Krar Academy">
+  <meta property="og:title" content="Krar Academy — Ethiopian Orthodox Heritage Edition">
+  <meta property="og:description" content="Learn the Ethiopian six-string krar and Ethiopian Orthodox mezmur with guided practice, interactive tuning and traditional hymn study.">
+  <meta name="theme-color" content="#f8f5ed">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Krar Academy">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/img/app-icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/img/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/app.css">
+  <script type="module" src="/app.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="header-inner">
+      <a href="#home" class="brand" aria-label="Krar Academy, home"><span class="brand-mark"><img src="/img/cross.svg" alt="" width="32" height="32"></span><span><strong>Krar Academy</strong><small>HERITAGE EDITION</small></span></a>
+      <nav class="navigation" id="navigation" aria-label="Main navigation"></nav>
+      <button class="button install-button" type="button" data-action="install" id="install-button">Install app</button>
+    </div>
+  </header>
+  <div class="woven" aria-hidden="true"></div>
+  <main id="main" class="wrap" tabindex="-1">
+    <div id="view" aria-live="off"></div>
+    <noscript><p class="panel">Turn on JavaScript to use guided practice, play the virtual instruments, and open the mezmur library.</p></noscript>
+  </main>
+  <footer class="site-footer wrap"><a href="#home" class="footer-brand"><img src="/img/cross.svg" alt="" width="30" height="30"> Krar Academy</a><span>Ethiopian Orthodox Heritage Edition</span><button type="button" class="text-button" data-action="install">Add to home screen</button></footer>
+  <dialog id="install-dialog" aria-labelledby="install-heading">
+    <div class="dialog-inner">
+      <div class="dialog-top"><span class="icon-box" id="install-icon"></span><button type="button" class="button button-icon" aria-label="Close" data-action="close-install" id="close-install"></button></div>
+      <h2 id="install-heading">Keep the academy close</h2>
+      <p>Add Krar Academy to your home screen for quick access to your practice tools.</p>
+      <p><strong>iPhone or iPad:</strong> In Safari, tap Share, then Add to Home Screen.</p>
+      <p><strong>Android:</strong> In Chrome, open the browser menu and choose Install app or Add to Home screen.</p>
+      <p class="quiet">Progress is tied to your browser session. If an installed copy uses separate browser storage, it starts a new journal.</p>
+    </div>
+  </dialog>
+  <div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>

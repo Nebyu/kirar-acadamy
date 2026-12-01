@@ -1,0 +1,169 @@
+let context;
+let clickGain;
+let startup;
+let initialized = false;
+let sessionMode = 'not requested';
+let lastError;
+const voices = new Map();
+export const soundEvents = new EventTarget();
+
+export const noteNames = ['C', 'C♯', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B'];
+export const pitchClass = (midi) => noteNames[midi % 12];
+export const noteName = (midi) => `${pitchClass(midi)}${Math.floor(midi / 12) - 1}`;
+export const frequency = (midi) => 440 * 2 ** ((midi - 69) / 12);
+
+export function soundStatus() {
+  return { state: context?.state ?? 'not created', initialized, starting: Boolean(startup), sessionMode, lastError };
+}
+
+function publishStatus() {
+  soundEvents.dispatchEvent(new Event('change'));
+}
+
+function selectPlaybackSession() {
+  try {
+    const session = navigator.audioSession;
+    if (session && session.type !== 'playback') session.type = 'playback';
+    sessionMode = session?.type ?? 'unavailable';
+  } catch {
+    sessionMode = 'playback request failed';
+  }
+}
+
+function primeAudio(audio) {
+  const primer = audio.createBufferSource();
+  primer.buffer = audio.createBuffer(1, 128, audio.sampleRate);
+  primer.connect(audio.destination);
+  const needsResume = audio.state !== 'running';
+  let cancel;
+  let timeout;
+  const ready = new Promise((resolve, reject) => {
+    cancel = reject;
+    timeout = setTimeout(() => reject(new Error(`Audio startup timed out (${audio.state}).`)), 2000);
+    const rendered = new Promise((finish) => { primer.onended = finish; });
+    primer.start();
+    Promise.all([rendered, needsResume ? audio.resume() : undefined]).then(resolve, reject);
+  }).finally(() => {
+    clearTimeout(timeout);
+    primer.onended = null;
+    primer.disconnect();
+  });
+  return { ready, cancel };
+}
+
+export async function enableSound() {
+  if (startup) return startup.promise;
+  lastError = undefined;
+  try {
+    const Audio = window.AudioContext || window.webkitAudioContext;
+    if (!Audio) throw new Error('This browser does not support Web Audio.');
+    selectPlaybackSession();
+    if (!context || context.state === 'closed') {
+      context = new Audio();
+      clickGain = undefined;
+      initialized = false;
+      const created = context;
+      created.addEventListener('statechange', () => {
+        if (created !== context) return;
+        if (initialized && created.state !== 'running') {
+          initialized = false;
+          stopNotes();
+          soundEvents.dispatchEvent(new Event('interruption'));
+        }
+        publishStatus();
+      });
+    }
+    const audio = context;
+    if (initialized && audio.state === 'running') {
+      publishStatus();
+      return audio;
+    }
+    const { ready, cancel } = primeAudio(audio);
+    startup = { cancel, promise: ready.then(() => {
+      if (audio !== context) return null;
+      if (audio.state !== 'running') throw new Error(`Audio did not start (${audio.state}).`);
+      startup = undefined;
+      initialized = true;
+      publishStatus();
+      return audio;
+    }).catch((error) => {
+      if (audio === context) reportSoundError(error, 'initialization');
+      return null;
+    }) };
+    publishStatus();
+    return startup.promise;
+  } catch (error) {
+    reportSoundError(error, 'initialization');
+    return null;
+  }
+}
+
+export function releaseSound() {
+  const audio = context;
+  context = undefined;
+  clickGain = undefined;
+  initialized = false;
+  startup?.cancel(new Error('Audio startup was canceled.'));
+  startup = undefined;
+  stopNotes();
+  if (audio && audio.state !== 'closed') audio.close().catch(() => {});
+  publishStatus();
+}
+
+export function reportSoundError(error, phase = 'playback') {
+  lastError = { phase, message: error?.message || error?.name || 'Unknown audio error.' };
+  releaseSound();
+}
+
+function playTone(hz, start, amplitude, attack, decay, end, destination) {
+  if (context?.state !== 'running') throw new Error(`Audio playback is not running (${context?.state ?? 'no context'}).`);
+  const oscillator = context.createOscillator();
+  const gain = context.createGain();
+  oscillator.frequency.value = hz;
+  oscillator.connect(gain);
+  gain.connect(destination);
+  gain.gain.setValueAtTime(0.0001, start);
+  gain.gain.exponentialRampToValueAtTime(amplitude, start + attack);
+  gain.gain.exponentialRampToValueAtTime(0.0001, start + decay);
+  voices.set(oscillator, gain);
+  oscillator.onended = () => { oscillator.disconnect(); gain.disconnect(); voices.delete(oscillator); };
+  oscillator.start(start);
+  oscillator.stop(start + end);
+}
+
+export function playNote(midi, { instrument = 'krar', duration = 0.72, start = context?.currentTime } = {}) {
+  const partials = instrument === 'piano' ? [[1, 0.18, 1], [2.002, 0.055, 0.63], [3.01, 0.025, 0.43], [4.02, 0.01, 0.25]] : [[1, 0.19, 1], [2, 0.085, 0.58], [3.006, 0.036, 0.46], [4.013, 0.027, 0.28], [5.02, 0.016, 0.19]];
+  for (const [ratio, amplitude, decay] of partials) {
+    playTone(frequency(midi) * ratio, start, amplitude, 0.007, Math.max(0.027, duration * decay), duration + 0.015, context?.destination);
+  }
+}
+
+export function playTestTone() {
+  const start = context?.currentTime;
+  playTone(660, start, 0.26, 0.012, 0.36, 0.38, context?.destination);
+  return start + 0.38;
+}
+
+export function setClickLevel(level) {
+  if (!context) return;
+  if (!clickGain) {
+    clickGain = context.createGain();
+    clickGain.connect(context.destination);
+  }
+  clickGain.gain.value = level;
+}
+
+export function playClick(start, accented) {
+  playTone(accented ? 1570 : 1070, start, accented ? 0.45 : 0.32, 0.001, accented ? 0.065 : 0.045, 0.07, clickGain);
+  playTone(accented ? 3360 : 2390, start, accented ? 0.18 : 0.14, 0.001, 0.019, 0.024, clickGain);
+}
+
+export function stopNotes() {
+  for (const [voice, gain] of voices) {
+    voice.onended = null;
+    try { voice.stop(); } catch {}
+    voice.disconnect();
+    gain.disconnect();
+  }
+  voices.clear();
+}

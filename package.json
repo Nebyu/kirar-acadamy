@@ -1,0 +1,13 @@
+{
+  "name": "krar-academy",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": { "dev": "netlify dev --port 8889", "db:generate": "drizzle-kit generate" },
+  "dependencies": {
+    "@netlify/database": "latest",
+    "@netlify/server": "latest",
+    "drizzle-orm": "beta"
+  },
+  "devDependencies": { "drizzle-kit": "beta" }
+}

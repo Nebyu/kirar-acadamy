@@ -1,7 +1,7 @@
 // Offline cache for the static app. Works on any static host (Cloudflare Pages,
 // Netlify, GitHub Pages). Network first for shell files so updates arrive promptly;
 // cached copies are used when offline.
-const cacheName = 'krar-academy-v5';
+const cacheName = 'krar-academy-v6';
 const shell = ['/', '/index.html', '/app.css', '/app.mjs', '/catalog.mjs', '/sound.mjs', '/store.mjs', '/melody.mjs', '/mezmur.mjs', '/data/mezmur-library.json', '/manifest.webmanifest', '/fonts/noto-serif-ethiopic.woff2', '/img/cross.svg', '/img/tibeb.svg', '/img/app-icon.svg', '/img/icon-192.png', '/img/icon-512.png', '/img/krar-hero-720.webp', '/img/krar-hero-1240.webp', '/img/krar-hero-fallback.webp'];
 
 self.addEventListener('install', (event) => {

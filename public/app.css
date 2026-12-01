@@ -488,3 +488,36 @@ dialog::backdrop { background: #172a20a8; }
   .player-status { margin-top: 2px; }
 }
 .motto-glory { margin-top: 4px; font-size: .95rem; letter-spacing: .02em; color: #e7cf98; }
+
+/* ---- V3.1: practice tools (speed, build-up, count-in) and the home streak ---- */
+.tools-toggle { position: relative; display: grid; place-items: center; }
+.tools-toggle[aria-expanded="true"] { background: #ffffff1f; border-color: var(--gold); }
+.tools-toggle.active::after { content: ''; position: absolute; top: 3px; right: 3px; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); }
+#speed-out { color: var(--gold); font-weight: 650; }
+.player-practice { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: 6px; padding-top: 6px; border-top: 1px solid #ffffff22; font-size: .78rem; color: #e9dfc4; }
+.player-practice[hidden] { display: none; }
+.player-practice label { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.player-practice .check-label { margin-top: 0; min-height: 30px; }
+.player-practice select { padding: 3px 6px; border-radius: 6px; border: 1px solid #ffffff40; background: #ffffff14; color: #fff8e6; }
+.player-practice select option { color: var(--ink); }
+.practice-hint { margin: 0; font-size: .72rem; color: rgba(255, 250, 238, .7); }
+
+.streak-week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin: 0 0 10px; }
+.streak-day { display: grid; justify-items: center; gap: 3px; }
+.streak-day i { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--line); background: #faf7f0; color: #fff; }
+.streak-day.on i { border-color: var(--green); background: var(--green); }
+.streak-day.today i { box-shadow: 0 0 0 2px var(--surface), 0 0 0 3.5px var(--gold); }
+.streak-day small { color: var(--muted); font-size: .68rem; font-weight: 700; }
+.streak-day.today small { color: var(--bronze); }
+.streak-note { display: flex; align-items: center; gap: 6px; margin: 0 0 14px; color: var(--bronze); font-size: .8rem; font-weight: 700; }
+.streak-note svg { flex: none; }
+.streak-note.done { color: var(--green); }
+@media (max-width: 550px) {
+  .player-practice > * { flex: none; }
+  .player-practice { flex-wrap: nowrap; gap: 8px; overflow-x: auto; margin-top: 5px; padding-top: 5px; }
+  .player-practice label { font-size: .72rem; white-space: nowrap; }
+  .player-practice select { padding: 2px 4px; font-size: .8rem; }
+  .practice-hint { display: none; }
+  .streak-week { gap: 4px; }
+  .streak-note { margin-bottom: 12px; }
+}

@@ -9,6 +9,7 @@ const keys = {
   history: 'krar-academy:v3:mezmur-history',
   prefs: 'krar-academy:v3:mezmur-prefs',
   player: 'krar-academy:v3:player-prefs',
+  lessonMarks: 'krar-academy:v3:lesson-marks',
 };
 
 function read(key, fallback) {
@@ -93,4 +94,17 @@ export function mezmurPracticeDays(dayKey, minSeconds = 60) {
     totals.set(day, (totals.get(day) || 0) + item.seconds);
   }
   return new Set([...totals].filter(([, seconds]) => seconds >= minSeconds).map(([day]) => day));
+}
+
+// Per-lesson practice marks kept on this device: variations ticked, best clean tempo
+// and the listening-check score.
+export function lessonMarks(id) {
+  const mark = read(keys.lessonMarks, {})[id] || {};
+  return { variations: Array.isArray(mark.variations) ? mark.variations : [], best: Number(mark.best) || 0, right: Number(mark.right) || 0, tries: Number(mark.tries) || 0, tempo: Number(mark.tempo) || 0 };
+}
+export function saveLessonMarks(id, changes) {
+  const all = read(keys.lessonMarks, {});
+  all[id] = { ...lessonMarks(id), ...changes };
+  write(keys.lessonMarks, all);
+  return all[id];
 }

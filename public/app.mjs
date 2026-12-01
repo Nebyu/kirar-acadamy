@@ -3,7 +3,7 @@ import { enableSound, frequency, noteName, noteNames, pitchClass, playClick, pla
 import { lessonLines, lessonMove } from './lesson-links.mjs';
 import { centsZone, midiFromHz, nearestString, startTuner, stopTuner, tunerActive } from './tuner.mjs';
 import { armLine, enterSong, findEntry, libraryData, libraryState, handleAction as mezmurAction, handleChange as mezmurChange, handleInput as mezmurInput, historyMarkup, initMezmur, keyboard as mezmurKeyboard, leaveSong, libraryView, loadLibrary, songView, stopMelody } from './mezmur.mjs';
-import { lessonMarks, loadEntries, mergeEntries, mezmurPracticeDays, saveEntries, saveLessonMarks, storageAvailable } from './store.mjs';
+import { lastVisits, lessonMarks, loadEntries, mergeEntries, mezmurHistory, mezmurPracticeDays, recordVisit, saveEntries, saveLessonMarks, storageAvailable } from './store.mjs';
 
 const icons = {
   home: '<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/>',
@@ -183,6 +183,139 @@ function streakWeek() {
     <p class="streak-note${today ? ' done' : ''}">${icon('flame', 15)}<span>${note}</span></p>`;
 }
 
+const qenetOf = (id) => tunings.find((tuning) => tuning.id === id);
+const qenetTag = (id) => { const qenet = qenetOf(id); return qenet ? `<span class="qenet-tag">${qenet.number} · ${am(qenet.am)}</span>` : ''; };
+const lessonNumber = (lesson) => String(lessons.indexOf(lesson) + 1).padStart(2, '0');
+// Variations ticked in a qenet lesson (0–5), or null for lessons without variations.
+const variationsDone = (lesson) => lesson.variations ? lessonMarks(lesson.id).variations.filter((id) => lesson.variations.some((item) => item.id === id)).length : null;
+
+// The last lesson and last mezmur opened on this device, most recent first. Older
+// installs have no visit record, so the mezmur history fills in the last song played.
+function recentPlaces() {
+  const visits = lastVisits();
+  const places = [];
+  const lesson = lessons.find((item) => item.id === visits.lesson?.id);
+  if (lesson) places.push({ kind: 'lesson', at: visits.lesson.at, lesson });
+  const played = mezmurHistory()[0];
+  const song = visits.mezmur?.id ? { id: visits.mezmur.id, at: visits.mezmur.at } : played ? { id: played.id, at: played.at } : null;
+  const entry = song && findEntry(song.id);
+  if (entry) places.push({ kind: 'mezmur', at: song.at, entry });
+  return places.sort((first, second) => String(second.at).localeCompare(String(first.at)));
+}
+
+function placeLink(place, main) {
+  if (place.kind === 'lesson') {
+    const { lesson } = place;
+    const done = lessonsDone().has(lesson.id);
+    const count = variationsDone(lesson);
+    const status = done ? 'Completed · review' : count !== null ? `${count} of ${lesson.variations.length} variations` : 'In progress';
+    return main
+      ? `<a class="continue-main" href="#lessons/${lesson.id}">${box('book')}<span><small>LESSON ${lessonNumber(lesson)} · ${lesson.level.toUpperCase()}</small><strong>${lesson.title}</strong><em>${status}</em></span>${icon('arrow', 19)}</a>`
+      : `<a class="continue-other" href="#lessons/${lesson.id}">${icon('book', 15)}<span>Lesson ${lessonNumber(lesson)} · ${lesson.title}</span>${icon('chevron', 14)}</a>`;
+  }
+  const { entry } = place;
+  return main
+    ? `<a class="continue-main" href="#mezmur/${entry.id}">${box('music')}<span><small>MEZMUR${entry.number ? ` ${String(entry.number).padStart(2, '0')}` : ''}</small><strong class="amharic" lang="am">${safe(entry.title)}</strong><em>${entry.titleLatin ? `${safe(entry.titleLatin)} · ` : ''}${qenetOf(entry.qenet)?.name || 'Open the song'}</em></span>${icon('arrow', 19)}</a>`
+    : `<a class="continue-other" href="#mezmur/${entry.id}">${icon('music', 15)}<span class="amharic" lang="am">${safe(entry.title)}</span>${icon('chevron', 14)}</a>`;
+}
+
+function continueCard() {
+  const places = recentPlaces();
+  const first = lessons[0];
+  const body = places.length
+    ? `${placeLink(places[0], true)}${places[1] ? `<div class="continue-also"><span>Also recent</span>${placeLink(places[1], false)}</div>` : ''}`
+    : `<a class="continue-main" href="#lessons/${first.id}">${box('book')}<span><small>START HERE · LESSON 01</small><strong>${first.title}</strong><em>${first.description}</em></span>${icon('arrow', 19)}</a>
+      <div class="continue-also"><span>New to the krar?</span><a class="continue-other" href="#tuning/tuner">${icon('sliders', 15)}<span>Tune your krar first</span>${icon('chevron', 14)}</a></div>`;
+  return `<section class="panel home-card continue-card" aria-labelledby="continue-title"><p class="eyebrow">${places.length ? 'PICK UP AGAIN' : 'WELCOME'}</p><h2 id="continue-title">${places.length ? 'Continue where you left off' : 'Begin your first lesson'}</h2>${body}</section>`;
+}
+
+// A song for today, rotating daily through the mezmur that have complete lyrics and
+// notation. Only data printed in the library is shown (title, qenet, first lyric line).
+function todaysMezmur() {
+  const library = libraryData();
+  const { error } = libraryState();
+  const head = `<p class="eyebrow">${am('የዕለቱ መዝሙር')} · TODAY’S MEZMUR</p>`;
+  if (!library) return `<section class="panel home-card today-mezmur" aria-label="Today’s mezmur">${head}<h2>Today’s mezmur</h2><p class="quiet">${error ? 'The mezmur library could not load. Connect once to keep it offline.' : 'Loading the library…'}</p></section>`;
+  const pool = library.songs.filter((song) => song.lyricsStatus === 'complete' && song.notation?.length);
+  if (!pool.length) return '';
+  const day = Math.floor(Date.parse(`${dayKey()}T00:00:00Z`) / 86400000);
+  const song = pool[((day % pool.length) + pool.length) % pool.length];
+  const line = song.lyrics?.[0]?.lines?.[0] || '';
+  return `<section class="panel home-card today-mezmur" aria-labelledby="today-mezmur-title">${head}
+    <h2 id="today-mezmur-title" class="amharic" lang="am">${safe(song.title)}</h2>
+    <p class="today-meta">${song.titleLatin ? `<span>${safe(song.titleLatin)}</span>` : ''}${qenetTag(song.qenet)}</p>
+    ${line ? `<p class="today-line amharic" lang="am">${safe(line)}</p>` : ''}
+    <div class="today-actions"><a class="button button-primary" href="#mezmur/${song.id}">${icon('play', 15)} Open &amp; play melody</a><span class="quiet">A new suggestion every day</span></div>
+  </section>`;
+}
+
+function qenetTrack() {
+  const done = lessonsDone();
+  const track = lessons.filter((lesson) => lesson.qenet);
+  const finished = track.filter((lesson) => done.has(lesson.id)).length;
+  return `<section class="qenet-track" aria-labelledby="qenet-track-title"><div class="quick-head"><div><p class="eyebrow"><span></span> ${am('ቅኝቶች')} · THE QENET TRACK</p><h2 id="qenet-track-title">Ten qenet lessons</h2></div><span class="quiet qenet-count">${loadState === 'ready' ? `${finished} of ${track.length} complete` : ''}</span></div>
+    <p class="section-intro">The same five finger moves in each tuning, ending with a real mezmur line.</p>
+    <ol class="qenet-chips">${track.map((lesson) => { const qenet = qenetOf(lesson.qenet); const isDone = done.has(lesson.id); const count = variationsDone(lesson); return `<li><a href="#lessons/${lesson.id}" class="qenet-chip${isDone ? ' is-done' : count ? ' is-started' : ''}"><span class="qenet-no">${isDone ? icon('check', 14) : qenet.number}</span><strong class="amharic" lang="am">${qenet.am}</strong><small>${qenet.name.replace(/ \\(.*\\)$/, '')}</small><span class="qenet-dots" aria-label="${isDone ? 'Completed' : `${count} of 5 variations`}">${lesson.variations.map((_, index) => `<i class="${isDone || index < count ? 'on' : ''}"></i>`).join('')}</span></a></li>`; }).join('')}</ol>
+  </section>`;
+}
+
+function libraryCounts() {
+  const library = libraryData();
+  if (!library) return 'Study and listen to hymns.';
+  const qenets = new Set(library.songs.map((song) => song.qenet)).size;
+  return `${library.songs.length} with melody · ${qenets} qenet · ${library.recommended.length} recommended titles`;
+}
+
+// Streak and today's steps at a glance, beside the hero button.
+function heroStatus(checked) {
+  if (loadState !== 'ready') return '';
+  const practiced = practicedDays();
+  const days = streak(practiced);
+  const today = practiced.has(dayKey());
+  return `<p class="hero-status"><span class="hero-chip${today ? ' lit' : ''}">${icon('flame', 15)} ${days ? `${days}-day streak` : 'Start a streak today'}</span><span class="hero-chip">${icon('check', 15)} ${checked} of ${routine.length} steps today</span></p>`;
+}
+
+// Short background on the instrument. Facts kept to what reference works agree on
+// (Grinnell College musical instrument collection, Britannica, Wikipedia "Krar");
+// the instrument's exact origin and age are left out because they are uncertain.
+// Psalm 150:3: Amharic from the New Amharic Standard Version (አዲሱ መደበኛ ትርጒም), English KJV.
+function aboutKrar() {
+  const facts = [
+    ['The instrument', 'A bowl-shaped lyre of Ethiopia and Eritrea: a round wooden bowl covered with skin, two arms and a crossbar holding the strings. It is one of the most widespread instruments in northern Ethiopia and Eritrea.'],
+    ['Six strings', 'Most krar have six strings, today usually nylon; some have five. You tune them to one of a few pentatonic scales called qenet (<span class="amharic" lang="am">ቅኝት</span>), such as tizita, bati, ambassel and anchihoye.'],
+    ['How it is played', 'Seated, either plucking single notes with the fingers or strumming across the strings while the other hand mutes the ones that should stay silent.'],
+    ['Krar and begena', 'The large begena has long been the instrument of prayer and praise, and the krar was traditionally seen as a secular instrument of the azmari singers. Today the krar is taught in music schools, and this academy uses it to learn and sing mezmur at home.'],
+  ];
+  return `<section class="panel about-krar" aria-labelledby="about-krar-title">
+    <div class="about-head">${box('book')}<div><p class="eyebrow">${am('ስለ ክራር')} · BACKGROUND</p><h2 id="about-krar-title">About the krar</h2></div></div>
+    <blockquote class="about-verse"><p class="amharic" lang="am">በመለከት ድምፅ አመስግኑት፤ በበገናና በመሰንቆ ወድሱት።</p><p>“Praise him with the sound of the trumpet: praise him with the psaltery and harp.” <cite>— Psalm 150:3</cite></p></blockquote>
+    <details class="about-more"><summary><span>Learn about the instrument</span>${icon('chevron', 15)}</summary>
+      <dl>${facts.map(([title, text]) => `<div><dt>${title}</dt><dd>${text}</dd></div>`).join('')}</dl>
+      <p class="quiet">How and when the krar took its present form is not known with certainty, so it is not dated here.</p>
+    </details>
+  </section>`;
+}
+
+// The academy's cross, drawn inline so it can trace today's practice: every path is
+// stroked to the same fraction of its length, so the whole cross draws in together,
+// and the centre fills gold once all steps are done. Motion is CSS only and is turned
+// off for people who ask for reduced motion.
+const crossArm = '<path pathLength="1" d="M27 28v-8l-8-8 5-5 4 4 4-7 4 7 4-4 5 5-8 8v8"/><path pathLength="1" d="m24 13 8 8 8-8m-8 0V27m-4-11 4-4 4 4"/>';
+const crossBody = `${[0, 90, 180, 270].map((angle) => `<g transform="rotate(${angle} 32 32)">${crossArm}</g>`).join('')}<path pathLength="1" d="m32 23 9 9-9 9-9-9 9-9Z"/><path pathLength="1" d="M19 19l5 5m21-5-5 5m5 21-5-5m-21 5 5-5"/><path pathLength="1" d="m15 15 6 1-5 5-1-6Zm34 0-1 6-5-5 6-1Zm0 34-6-1 5-5 1 6Zm-34 0 1-6 5 5-6 1Z"/>`;
+function progressCross(done, total, size = 64) {
+  const fraction = total ? Math.min(1, done / total) : 0;
+  return `<svg class="practice-cross${fraction >= 1 ? ' complete' : ''}" style="--draw:${(1 - fraction).toFixed(3)}" width="${size}" height="${size}" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+    <g class="cross-base">${crossBody}</g><g class="cross-trace">${crossBody}</g><path class="cross-heart" d="m32 28 4 4-4 4-4-4 4-4Z"/></svg>`;
+}
+
+function dailyCross(checked) {
+  const total = routine.length;
+  const note = checked >= total ? 'Today’s practice is complete. ሁሉ ለእግዚአብሔር ክብር.'
+    : checked ? `Each step you finish traces the cross. ${total - checked} to go.`
+    : 'Each step you finish traces the cross. It shines gold when today’s practice is complete.';
+  return `<div class="daily-cross" role="img" aria-label="Today’s cross: ${checked} of ${total} practice steps done">${progressCross(checked, total)}<p><strong>${checked} of ${total} steps</strong><span>${note.replace('ሁሉ ለእግዚአብሔር ክብር', am('ሁሉ ለእግዚአብሔር ክብር'))}</span></p></div>`;
+}
+
 function home() {
   const completed = lessonsDone();
   const next = lessons.find((lesson) => !completed.has(lesson.id));
@@ -192,20 +325,21 @@ function home() {
     <section class="hero" aria-labelledby="hero-heading">
       <picture><img class="hero-art" src="/img/krar-hero-1240.webp" srcset="/img/krar-hero-720.webp 720w, /img/krar-hero-1240.webp 1240w" width="1240" height="832" sizes="(max-width: 680px) 100vw, 69vw" alt="A wooden Ethiopian krar beside an ivory netela with woven tibeb bands" fetchpriority="high"></picture>
       <div class="hero-content"><p class="eyebrow hero-kicker"><span></span> ETHIOPIAN ORTHODOX HERITAGE EDITION</p>
-        <h1 id="hero-heading">Krar Academy</h1>
+        <h1 id="hero-heading">Kirar Academy</h1>
         <p class="motto amharic" lang="am">ተማር <b>•</b> ተለማመድ <b>•</b> ዘምር</p>
         <p class="motto-en">Learn <i>·</i> Practice <i>·</i> Sing</p>
         <p class="motto-glory amharic" lang="am">ሁሉ ለእግዚአብሔር ክብር</p>
         <p class="hero-deck">Learn the Ethiopian six-string krar and carry the tradition of Orthodox mezmur into your daily practice.</p>
-        <a class="button button-gold" href="#practice">${icon('play', 17)} ${dailyLabel} ${icon('arrow', 17)}</a>
-      </div><div class="hero-edge" aria-hidden="true"></div>
+        <div class="hero-actions"><a class="button button-gold" href="#practice">${icon('play', 17)} ${dailyLabel} ${icon('arrow', 17)}</a>${heroStatus(checked)}</div>
+      </div><div class="hero-edge" aria-hidden="true"><span style="--fill:${pct(checked, routine.length)}%"></span></div>
     </section>
+    <div class="home-today">${continueCard()}${todaysMezmur()}</div>
     <div class="dashboard">
       <section class="panel daily-card" aria-labelledby="daily-title">
         <div class="panel-head"><div class="section-label">${box('calendar')}<div><p class="eyebrow">DAILY ROUTINE</p><h2 id="daily-title">Today’s practice</h2></div></div>${badge(`${icon('clock', 15)} 30 min`, 'duration')}</div>
         <p class="section-intro">A guided session for your hands, ear and voice.</p>
         <div class="home-steps">${[['01', 'Tune & warm up', '7 min', 0, 2], ['02', 'Build technique', '16 min', 2, 5], ['03', 'Mezmur & reflection', '7 min', 5, 7]].map(([number, title, duration, start, end]) => `<a href="#practice/${routine[start].id}" class="home-step"><span class="step-count">${routine.slice(start, end).every((step) => todaySteps().has(step.id)) ? icon('check', 16) : number}</span><strong>${title}</strong><span>${duration}</span>${icon('chevron', 15)}</a>`).join('')}</div>
-        ${checked ? `<p class="quiet home-progress">${checked} of ${routine.length} steps completed today</p>` : ''}
+        ${loadState === 'ready' ? dailyCross(checked) : ''}
       </section>
       <section class="panel progress-card" aria-labelledby="home-progress-title">
         <div class="panel-head"><div class="section-label">${box('chart', 'green-box')}<div><p class="eyebrow">YOUR JOURNEY</p><h2 id="home-progress-title">Learning progress</h2></div></div></div>
@@ -218,12 +352,14 @@ function home() {
     <section class="quick-section" aria-labelledby="learn-heading"><div class="quick-head"><div><p class="eyebrow"><span></span> THE ACADEMY</p><h2 id="learn-heading">Keep learning</h2></div>${textLink('View all lessons', '#lessons')}</div>
       <div class="quick-grid">
         <a class="quick-card featured-quick" href="#lessons${next ? `/${next.id}` : ''}">${box('book')}<div><p class="eyebrow">${next ? `LESSON ${String(lessons.indexOf(next) + 1).padStart(2, '0')} · ${next.level.toUpperCase()}` : 'CURRICULUM'}</p><h3>${next?.title || 'Revisit a lesson'}</h3><span>${next?.description || 'Return to any part of the learning path.'}</span></div>${icon('arrow', 20)}</a>
-        <a class="quick-card" href="#tuning">${box('sliders')}<div><p class="eyebrow">${am('ቅኝት')}</p><h3>Tuning studio</h3><span>Explore ten qenet charts.</span></div>${icon('arrow', 18)}</a>
-        <a class="quick-card" href="#mezmur">${box('music')}<div><p class="eyebrow">${am('መዝሙር')}</p><h3>Mezmur library</h3><span>Study and listen to hymns.</span></div>${icon('arrow', 18)}</a>
+        <a class="quick-card" href="#tuning/tuner">${box('gauge')}<div><p class="eyebrow">${am('ቅኝት')} · TUNER</p><h3>Tune your krar</h3><span>Microphone tuner and ten qenet charts.</span></div>${icon('arrow', 18)}</a>
+        <a class="quick-card" href="#mezmur">${box('music')}<div><p class="eyebrow">${am('መዝሙር')} · LIBRARY</p><h3>Mezmur library</h3><span>${libraryCounts()}</span></div>${icon('arrow', 18)}</a>
       </div>
     </section>
+    ${qenetTrack()}
+    ${aboutKrar()}
     <section class="panel goals" aria-labelledby="goals-heading"><div><p class="eyebrow">FROM FIRST NOTE TO MEZMUR</p><h2 id="goals-heading">Learning goals</h2></div><div class="goal-links">${[['first-strings', 'Play six clear notes'], ['sing-and-play', 'Sing while you play'], ['accompaniment', 'Accompany a congregation']].map(([id, title], index) => `<a href="#lessons/${id}"><span class="step-count ${completed.has(id) ? 'is-done' : ''}"${completed.has(id) ? ' aria-label="Completed"' : ''}>${completed.has(id) ? icon('check', 15) : String(index + 1).padStart(2, '0')}</span><strong>${title}</strong>${icon('chevron', 14)}</a>`).join('')}</div></section>
-    <aside class="scripture"><img src="/img/cross.svg" alt="" width="48" height="48"><div><p lang="am" class="amharic">ሁሉን ለእግዚአብሔር ክብር አድርጉ።</p><p>“Do all to the glory of God.” <cite>— 1 Corinthians 10:31</cite></p></div></aside>`;
+    <aside class="scripture">${progressCross(1, 1, 48)}<div><p lang="am" class="amharic">ሁሉን ለእግዚአብሔር ክብር አድርጉ።</p><p>“Do all to the glory of God.” <cite>— 1 Corinthians 10:31</cite></p></div></aside>`;
 }
 
 function stepHref(tool) {
@@ -616,7 +752,9 @@ function route(moveFocus = true) {
     const lesson = lessons.find((item) => item.id === detail);
     if (lesson?.qenet && tuningId !== lesson.qenet) { tuningId = lesson.qenet; key = selectedTuning().root; }
     if (checkTarget && checkTarget.lesson !== detail) checkTarget = null;
+    if (lesson) recordVisit('lesson', lesson.id);
   }
+  if (page === 'mezmur' && detail) recordVisit('mezmur', decodeURIComponent(detail));
   render();
   if (moveFocus) {
     window.scrollTo(0, 0);
@@ -1014,5 +1152,5 @@ if (window.matchMedia('(display-mode: standalone)').matches || navigator.standal
 initMezmur({ icon, am, safe, badge, box, heading });
 requestProgress();
 route(Boolean(location.hash));
-loadLibrary(() => { if (current[0] === 'mezmur' || current[0] === 'progress' || (current[0] === 'lessons' && current[1])) render(true); });
+loadLibrary(() => { if (current[0] === 'home' || current[0] === 'mezmur' || current[0] === 'progress' || (current[0] === 'lessons' && current[1])) render(true); });
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});

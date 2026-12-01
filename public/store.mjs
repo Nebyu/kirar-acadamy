@@ -10,6 +10,7 @@ const keys = {
   prefs: 'krar-academy:v3:mezmur-prefs',
   player: 'krar-academy:v3:player-prefs',
   lessonMarks: 'krar-academy:v3:lesson-marks',
+  visits: 'krar-academy:v3:last-visits',
 };
 
 function read(key, fallback) {
@@ -107,4 +108,15 @@ export function saveLessonMarks(id, changes) {
   all[id] = { ...lessonMarks(id), ...changes };
   write(keys.lessonMarks, all);
   return all[id];
+}
+
+// The last lesson and the last mezmur opened on this device ({ id, at } each), for the
+// home page's "Continue where you left off" shortcut.
+export function lastVisits() {
+  const visits = read(keys.visits, {});
+  return visits && typeof visits === 'object' ? visits : {};
+}
+export function recordVisit(kind, id) {
+  if (!id) return;
+  write(keys.visits, { ...lastVisits(), [kind]: { id, at: new Date().toISOString() } });
 }

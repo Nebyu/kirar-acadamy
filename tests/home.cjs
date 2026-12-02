@@ -21,7 +21,7 @@ const ok = (name, pass, detail = '') => { console.log(`${pass ? 'PASS' : 'FAIL'}
     ok(`${label}: new visitor sees lesson 01`, (await page.getAttribute('.continue-main', 'href')) === '#lessons/first-strings');
     ok(`${label}: ten qenet chips`, (await page.locator('.qenet-chip').count()) === 10);
     const counts = await page.textContent('.quick-card[href="#mezmur"]');
-    ok(`${label}: library counts shown`, /\d+ with melody · \d+ qenet · \d+ recommended/.test(counts), counts.trim().replace(/\s+/g, ' '));
+    ok(`${label}: library counts shown`, /\d+ with melody · \d+ lyrics only · \d+ qenet · \d+ recommended/.test(counts), counts.trim().replace(/\s+/g, ' '));
     const song = await page.getAttribute('.today-mezmur .button', 'href');
     ok(`${label}: today's mezmur links to a song`, /^#mezmur\/[\w-]+$/.test(song), song);
     await page.click('.about-more summary');

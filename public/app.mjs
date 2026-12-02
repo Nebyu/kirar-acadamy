@@ -263,7 +263,8 @@ function libraryCounts() {
   const library = libraryData();
   if (!library) return 'Study and listen to hymns.';
   const qenets = new Set(library.songs.map((song) => song.qenet)).size;
-  return `${library.songs.length} with melody · ${qenets} qenet · ${library.recommended.length} recommended titles`;
+  const lyricsOnly = library.lyricsOnly.filter((entry) => entry.lyrics?.length).length;
+  return `${library.songs.length} with melody · ${lyricsOnly} lyrics only · ${qenets} qenet · ${library.recommended.length} recommended titles`;
 }
 
 // Streak and today's steps at a glance, beside the hero button.
@@ -955,7 +956,7 @@ document.addEventListener('click', async (event) => {
   } else if (action === 'level') { level = id; render(true); }
   else if (action === 'recap-tuning') { const tuning = tunings.find((item) => item.id === id); tuningId = id; key = tuning.root; quizTarget = null; quizMessage = ''; stopSequence(); render(true); window.scrollTo({ top: 0, behavior: 'smooth' }); }
   else if (action === 'retry-library') loadLibrary(() => { if (current[0] === 'mezmur') render(); });
-  else if (['mezmur-collection', 'clear-search', 'toggle-favorite', 'melody-toggle', 'melody-restart', 'loop-line', 'song-string', 'practice-tools', 'record-take', 'discard-take'].includes(action)) {
+  else if (['mezmur-collection', 'mezmur-category', 'clear-search', 'toggle-favorite', 'melody-toggle', 'melody-restart', 'loop-line', 'song-string', 'practice-tools', 'record-take', 'discard-take'].includes(action)) {
     if (['melody-toggle', 'melody-restart', 'song-string', 'loop-line'].includes(action)) stopSequence();
     const result = mezmurAction(action, id, button);
     if (result === 'render') { render(true); if (action === 'clear-search') byId('song-search')?.focus(); }

@@ -9,5 +9,6 @@
 - `node tests/make-tone.mjs <out.wav> <hz> [cents]` writes a steady test tone, e.g. `node tests/make-tone.mjs /tmp/e.wav 329.63 -20` for the lessons test.
 - `node tests/tuner-readout.cjs [shots]` checks the tuner dial states (green lock, gold near, wrong-note advice) through the fake microphone; it makes its own tones.
 - `node tests/home.cjs` checks the home page: Kirar Academy hero, continue shortcut, today's mezmur, the qenet strip, About the krar and the practice cross (desktop and 390px phone).
+- `node tests/study-links.cjs [shots]` checks the YouTube study links: Listen · ያዳምጡ only for high-confidence matches, new tab, no embed, confidence hidden, offline-safe (desktop and 390px phone).
 - `node tests/lyrics-categories.cjs [shots]` checks the lyrics-only collection and categories: chips and counts, filters, search by title, lyrics and category, lyrics-only song pages, favorites and offline reading.
 - `node tests/lessons.cjs <tone.wav>` covers lessons, the qenet track, the tuner (Chromium's fake microphone plays the WAV; the test expects a steady E about 20 cents flat) and record-yourself.

@@ -427,7 +427,15 @@
      "002",
      "003"
     ],
-    "notes": ""
+    "notes": "",
+    "youtube": {
+     "confidence": "medium",
+     "evidence": "Krar lesson video whose title names the song; no lyric line visible to compare.",
+     "checked": "2026-12-02",
+     "method": "Web search of public YouTube titles (2026-12-02). Audio was not heard and descriptions could not be opened; high = title plus an opening lyric line or the book-named singer in the video title, medium = title only or a spelling/singer doubt.",
+     "videoId": "i5rxqPbho1E",
+     "videoTitle": "🟢 የክራር ትምህርት [ ክፍል 4 - ይህንን ጉባኤ ]"
+    }
    },
    "category": "other"
   },
@@ -491,9 +499,21 @@
      "002",
      "003"
     ],
-    "notes": "Underline spans '23 3 እሺ' at end of line 2."
+    "notes": "Underline spans '23 3 እሺ' at end of line 2.",
+    "youtube": {
+     "confidence": "high",
+     "evidence": "Title + book line 2 (ለዚህ ያደረሰን) in video title.",
+     "checked": "2026-12-02",
+     "method": "Web search of public YouTube titles (2026-12-02). Audio was not heard and descriptions could not be opened; high = title plus an opening lyric line or the book-named singer in the video title, medium = title only or a spelling/singer doubt.",
+     "videoId": "zgucrJKKkHQ",
+     "videoTitle": "እግዚአብሔር ይመስገን፣ ለዚህ ያደረሰን። Egziabher Yimesgen Lezih Yaderesen"
+    }
    },
-   "category": "praise"
+   "category": "praise",
+   "youtube": {
+    "url": "https://www.youtube.com/watch?v=zgucrJKKkHQ",
+    "channel": null
+   }
   },
   {
    "id": "mz-03",
@@ -579,9 +599,21 @@
      "004",
      "005"
     ],
-    "notes": "Underlined '451' printed in italic. 'መሸ' at end of notation line 3 printed as in source (likely a sung syllable cue). Verse grouping follows printed indentation; verse boundaries approximate."
+    "notes": "Underlined '451' printed in italic. 'መሸ' at end of notation line 3 printed as in source (likely a sung syllable cue). Verse grouping follows printed indentation; verse boundaries approximate.",
+    "youtube": {
+     "confidence": "high",
+     "evidence": "Book line 1 (የፍቅር እናት የሰላም) + composer named in video title; a separate upload (shorts/zzz_lKfQDz0) quotes book line 2.",
+     "checked": "2026-12-02",
+     "method": "Web search of public YouTube titles (2026-12-02). Audio was not heard and descriptions could not be opened; high = title plus an opening lyric line or the book-named singer in the video title, medium = title only or a spelling/singer doubt.",
+     "videoId": "WNZkCV0QH9g",
+     "videoTitle": "የፍቅር እናት የሰላም| \"Ye Fiker Enat Yeselam\" ሊቀ መዘምራን ቴዎድሮስ ዮሴፍ"
+    }
    },
-   "category": "mary"
+   "category": "mary",
+   "youtube": {
+    "url": "https://www.youtube.com/watch?v=WNZkCV0QH9g",
+    "channel": null
+   }
   },
   {
    "id": "mz-04",
@@ -696,7 +728,15 @@
      "004",
      "005"
     ],
-    "notes": "First word(s) of 7 lyric lines on p59 are hidden in the binding in both photographs; lyrics marked pending. Notation line 3 '444' prints faintly/overstruck. Chorus bracket labelled 'አዝ' (አዝማች). First lyric line completed from the printed title (hidden letters = 'የዓ')."
+    "notes": "First word(s) of 7 lyric lines on p59 are hidden in the binding in both photographs; lyrics marked pending. Notation line 3 '444' prints faintly/overstruck. Chorus bracket labelled 'አዝ' (አዝማች). First lyric line completed from the printed title (hidden letters = 'የዓ').",
+    "youtube": {
+     "confidence": "medium",
+     "evidence": "Title only; book lyrics are incomplete so no second line to compare. Also tIKh2S9LpBI (church choir).",
+     "checked": "2026-12-02",
+     "method": "Web search of public YouTube titles (2026-12-02). Audio was not heard and descriptions could not be opened; high = title plus an opening lyric line or the book-named singer in the video title, medium = title only or a spelling/singer doubt.",
+     "videoId": "sxGtjheA1gY",
+     "videoTitle": "Ethiopia Orthodox Mezmur \"የዓለምን በደል\" Mahibere Kidusan"
+    }
    },
    "category": "feasts"
   },
@@ -800,9 +840,21 @@
      "006",
      "007"
     ],
-    "notes": "Lyrics continue onto p61. Chorus/verse labels inferred from indentation."
+    "notes": "Lyrics continue onto p61. Chorus/verse labels inferred from indentation.",
+    "youtube": {
+     "confidence": "high",
+     "evidence": "Title + composer named in video title; book line 2 (ከአመድ ያነሳሀኝ ከትቢያ ተጥዬ) confirmed in title of another upload (y_nbnIs9SVc).",
+     "checked": "2026-12-02",
+     "method": "Web search of public YouTube titles (2026-12-02). Audio was not heard and descriptions could not be opened; high = title plus an opening lyric line or the book-named singer in the video title, medium = title only or a spelling/singer doubt.",
+     "videoId": "xNOLTMtzuv4",
+     "videoTitle": "ባለውለታዬ| \"Baleweletaye\" ሊቀ መዘምራን ቴዎድሮስ ዮሴፍ"
+    }
    },
-   "category": "christ"
+   "category": "christ",
+   "youtube": {
+    "url": "https://www.youtube.com/watch?v=xNOLTMtzuv4",
+    "channel": null
+   }
   },
   {
    "id": "mz-06",
@@ -896,9 +948,21 @@
      "011",
      "012"
     ],
-    "notes": "Section 6.3.2.1 የስለቸርነትህ /አንቺሆዬ ለኔ/ ቅኝት መለማመጃ መዝሙራት, song 1. Both notation lines printed with /አዝማች/ (chorus). Only chorus notation is given; verses sung to same/related melody (not notated). One word in verse 3 ('ምኞ?ት') uncertain; 'መጸም' printed so (likely መጾም)."
+    "notes": "Section 6.3.2.1 የስለቸርነትህ /አንቺሆዬ ለኔ/ ቅኝት መለማመጃ መዝሙራት, song 1. Both notation lines printed with /አዝማች/ (chorus). Only chorus notation is given; verses sung to same/related melody (not notated). One word in verse 3 ('ምኞ?ት') uncertain; 'መጸም' printed so (likely መጾም).",
+    "youtube": {
+     "confidence": "high",
+     "evidence": "Book line 1 (ስለ ቸርነትህ ጌታ ተመስገን) in video title. Composer not shown.",
+     "checked": "2026-12-02",
+     "method": "Web search of public YouTube titles (2026-12-02). Audio was not heard and descriptions could not be opened; high = title plus an opening lyric line or the book-named singer in the video title, medium = title only or a spelling/singer doubt.",
+     "videoId": "KGBhL_7pA1c",
+     "videoTitle": "ስለ ቸርነትህ ጌታ ተመስገን - Sile chrineth geta temsgen"
+    }
    },
-   "category": "praise"
+   "category": "praise",
+   "youtube": {
+    "url": "https://www.youtube.com/watch?v=KGBhL_7pA1c",
+    "channel": null
+   }
   },
   {
    "id": "mz-07",
@@ -962,9 +1026,21 @@
      "012"
     ],
     "notes": "Ge'ez. Second lyric line's first word partly unclear in print (ተኃ?ባ). Unclear letter resolved 2026-12-01; see lyricsSupplement.",
-    "lyricsSupplement": "The one unclear letter in line 2 (book: 'ተኃ?ባ') was filled as 'ጺ' from the uploaded Sunday school hymn collection, song 627 'ወምድርኒ ትገብር ፋሲካ' ('ወምድርኒ ትገብር ፋሲካ' / 'ተሐጺባ በደመ ክርስቶስ'), whose line 1 and the rest of line 2 match the book. Only the hidden letter was taken; the book's visible 'ተኃ' spelling and its /2/ repeat were kept (the hymn collection spells ተሐጺባ and prints /4/). A YouTube title (watch?v=l9GY4GGNqkE) gives the same ተሐጺባ reading."
+    "lyricsSupplement": "The one unclear letter in line 2 (book: 'ተኃ?ባ') was filled as 'ጺ' from the uploaded Sunday school hymn collection, song 627 'ወምድርኒ ትገብር ፋሲካ' ('ወምድርኒ ትገብር ፋሲካ' / 'ተሐጺባ በደመ ክርስቶስ'), whose line 1 and the rest of line 2 match the book. Only the hidden letter was taken; the book's visible 'ተኃ' spelling and its /2/ repeat were kept (the hymn collection spells ተሐጺባ and prints /4/). A YouTube title (watch?v=l9GY4GGNqkE) gives the same ተሐጺባ reading.",
+    "youtube": {
+     "confidence": "high",
+     "evidence": "Book lines 1 and 2 in video title.",
+     "checked": "2026-12-02",
+     "method": "Web search of public YouTube titles (2026-12-02). Audio was not heard and descriptions could not be opened; high = title plus an opening lyric line or the book-named singer in the video title, medium = title only or a spelling/singer doubt.",
+     "videoId": "l9GY4GGNqkE",
+     "videoTitle": "ወምድርኒ ትገብር ፋሲካ ተሐጺባ በደመ ክርስቶስ(2)…"
+    }
    },
-   "category": "other"
+   "category": "other",
+   "youtube": {
+    "url": "https://www.youtube.com/watch?v=l9GY4GGNqkE",
+    "channel": null
+   }
   },
   {
    "id": "mz-08",
@@ -1068,7 +1144,13 @@
      "013",
      "014"
     ],
-    "notes": "Gutter hides first characters of notation lines 2-3 and the chorus lines in both photos. Continues p68."
+    "notes": "Gutter hides first characters of notation lines 2-3 and the chorus lines in both photos. Continues p68.",
+    "youtube": {
+     "confidence": "none",
+     "evidence": "No video found with this title and line.",
+     "checked": "2026-12-02",
+     "method": "Web search of public YouTube titles (2026-12-02). Audio was not heard and descriptions could not be opened; high = title plus an opening lyric line or the book-named singer in the video title, medium = title only or a spelling/singer doubt."
+    }
    },
    "category": "other"
   },
@@ -1165,9 +1247,21 @@
      "013",
      "014"
     ],
-    "notes": "End of chorus line 2 runs into the binding on p68 ('በም…'); verses on p69."
+    "notes": "End of chorus line 2 runs into the binding on p68 ('በም…'); verses on p69.",
+    "youtube": {
+     "confidence": "high",
+     "evidence": "Book line 1 (አቤቱ ባክህ አሁን አድን) + composer in video title.",
+     "checked": "2026-12-02",
+     "method": "Web search of public YouTube titles (2026-12-02). Audio was not heard and descriptions could not be opened; high = title plus an opening lyric line or the book-named singer in the video title, medium = title only or a spelling/singer doubt.",
+     "videoId": "okaGVdbrlgU",
+     "videoTitle": "አቤቱ እባክህ አሁን አድን ሊቀ መዘምራን ቴዎድሮስ ዮሴፍ"
+    }
    },
-   "category": "repentance"
+   "category": "repentance",
+   "youtube": {
+    "url": "https://www.youtube.com/watch?v=okaGVdbrlgU",
+    "channel": null
+   }
   },
   {
    "id": "mz-10",
@@ -1262,7 +1356,15 @@
      "015",
      "016"
     ],
-    "notes": "Lines 4-5 bracketed with repeat '2'. 'መሽ' printed after underlined 451 (as in የፍቅር እናት). Lyrics on p70. In the lyrics every 'እመቤቴ' is underlined in print (response refrain). Verse grouping by 4 lines is editorial; print runs continuously."
+    "notes": "Lines 4-5 bracketed with repeat '2'. 'መሽ' printed after underlined 451 (as in የፍቅር እናት). Lyrics on p70. In the lyrics every 'እመቤቴ' is underlined in print (response refrain). Verse grouping by 4 lines is editorial; print runs continuously.",
+    "youtube": {
+     "confidence": "medium",
+     "evidence": "Title + first words of line 1 only; no second line or composer to compare.",
+     "checked": "2026-12-02",
+     "method": "Web search of public YouTube titles (2026-12-02). Audio was not heard and descriptions could not be opened; high = title plus an opening lyric line or the book-named singer in the video title, medium = title only or a spelling/singer doubt.",
+     "videoId": "Cql9P7lJtXk",
+     "videoTitle": "ትህትናሽ ግሩም ነው - Tihtnash Girum New"
+    }
    },
    "category": "mary"
   },
@@ -1368,9 +1470,21 @@
      "019",
      "020"
     ],
-    "notes": "Section 6.3.3.1 የሐዘነ ልቡና /ባቲ ሜጀር/ ቅኝት መለማመጃ መዝሙራት, song 1. Lyric phrases before each /2/ are underlined in print (repeated response)."
+    "notes": "Section 6.3.3.1 የሐዘነ ልቡና /ባቲ ሜጀር/ ቅኝት መለማመጃ መዝሙራት, song 1. Lyric phrases before each /2/ are underlined in print (repeated response).",
+    "youtube": {
+     "confidence": "high",
+     "evidence": "Book line 1 + both credited singers (ይልማ ኃይሉ, ፋንቱ ወልዴ) in video title.",
+     "checked": "2026-12-02",
+     "method": "Web search of public YouTube titles (2026-12-02). Audio was not heard and descriptions could not be opened; high = title plus an opening lyric line or the book-named singer in the video title, medium = title only or a spelling/singer doubt.",
+     "videoId": "nuUC3_N_4JY",
+     "videoTitle": "ማርያም ሀዘነ ልቦና ታቀልል ይልማ ኃይሉ እና ፋንቱ ወልዴ"
+    }
    },
-   "category": "mary"
+   "category": "mary",
+   "youtube": {
+    "url": "https://www.youtube.com/watch?v=nuUC3_N_4JY",
+    "channel": null
+   }
   },
   {
    "id": "mz-12",
@@ -1476,7 +1590,13 @@
      "021",
      "022"
     ],
-    "notes": "Lyrics run p75-76. 'ሲበን' printed as seen."
+    "notes": "Lyrics run p75-76. 'ሲበን' printed as seen.",
+    "youtube": {
+     "confidence": "none",
+     "evidence": "No video found with this title and line.",
+     "checked": "2026-12-02",
+     "method": "Web search of public YouTube titles (2026-12-02). Audio was not heard and descriptions could not be opened; high = title plus an opening lyric line or the book-named singer in the video title, medium = title only or a spelling/singer doubt."
+    }
    },
    "category": "praise"
   },
@@ -1584,9 +1704,21 @@
      "021",
      "022"
     ],
-    "notes": "Chorus/verse labels inferred from indentation; final '3' of notation line 7 not clearly underlined."
+    "notes": "Chorus/verse labels inferred from indentation; final '3' of notation line 7 not clearly underlined.",
+    "youtube": {
+     "confidence": "high",
+     "evidence": "Start of book line 1 + composer (ገ/ዮሐንስ ገ/ጻድቅ) in video title.",
+     "checked": "2026-12-02",
+     "method": "Web search of public YouTube titles (2026-12-02). Audio was not heard and descriptions could not be opened; high = title plus an opening lyric line or the book-named singer in the video title, medium = title only or a spelling/singer doubt.",
+     "videoId": "2azk67NvnJk",
+     "videoTitle": "‘’ኢየሱስ ልበል ኢየሱስ’’ ዘማሪ ገብረዮሐንስ ገብረፃድቅ"
+    }
    },
-   "category": "christ"
+   "category": "christ",
+   "youtube": {
+    "url": "https://www.youtube.com/watch?v=2azk67NvnJk",
+    "channel": null
+   }
   },
   {
    "id": "mz-14",
@@ -1684,7 +1816,15 @@
      "023",
      "024"
     ],
-    "notes": "Wedding mezmur. Bracket with '2' spans notation lines 1-2 (repeat twice)."
+    "notes": "Wedding mezmur. Bracket with '2' spans notation lines 1-2 (repeat twice).",
+    "youtube": {
+     "confidence": "medium",
+     "evidence": "Book line 1 matches, but several different wedding songs share this opening; no line 2 visible.",
+     "checked": "2026-12-02",
+     "method": "Web search of public YouTube titles (2026-12-02). Audio was not heard and descriptions could not be opened; high = title plus an opening lyric line or the book-named singer in the video title, medium = title only or a spelling/singer doubt.",
+     "videoId": "T74b8Lod8MQ",
+     "videoTitle": "''ሙሽራዬ አበባዬ፣...'' የሰርግ መዝሙር"
+    }
    },
    "category": "wedding"
   },
@@ -1756,9 +1896,21 @@
      "025",
      "026"
     ],
-    "notes": "Section 6.3.4.1 የቤተስብሐት /አምባሰል/ ቅኝት መለማመጃ መዝሙራት, song 1."
+    "notes": "Section 6.3.4.1 የቤተስብሐት /አምባሰል/ ቅኝት መለማመጃ መዝሙራት, song 1.",
+    "youtube": {
+     "confidence": "high",
+     "evidence": "Book lines 1 and 2 in video title.",
+     "checked": "2026-12-02",
+     "method": "Web search of public YouTube titles (2026-12-02). Audio was not heard and descriptions could not be opened; high = title plus an opening lyric line or the book-named singer in the video title, medium = title only or a spelling/singer doubt.",
+     "videoId": "mMi4ihTppL8",
+     "videoTitle": "ለጌታዬ ለእግዚአብሔር ስላደረገልኝ ምን እከፍለዋለሁ/2 ምስጋና ነው እንጂ/4/ ሌላ ምን እላለሁ/2/"
+    }
    },
-   "category": "mary"
+   "category": "mary",
+   "youtube": {
+    "url": "https://www.youtube.com/watch?v=mMi4ihTppL8",
+    "channel": null
+   }
   },
   {
    "id": "mz-16",
@@ -1859,7 +2011,13 @@
      "026",
      "027"
     ],
-    "notes": "Mixed Amharic/Ge'ez. Lines 1-2 of notation bracketed ×2."
+    "notes": "Mixed Amharic/Ge'ez. Lines 1-2 of notation bracketed ×2.",
+    "youtube": {
+     "confidence": "none",
+     "evidence": "No video found with this title and line.",
+     "checked": "2026-12-02",
+     "method": "Web search of public YouTube titles (2026-12-02). Audio was not heard and descriptions could not be opened; high = title plus an opening lyric line or the book-named singer in the video title, medium = title only or a spelling/singer doubt."
+    }
    },
    "category": "praise"
   },
@@ -1977,9 +2135,21 @@
      "028",
      "054"
     ],
-    "notes": "Lyrics run p83-84; last verse is indented continuation."
+    "notes": "Lyrics run p83-84; last verse is indented continuation.",
+    "youtube": {
+     "confidence": "high",
+     "evidence": "Book line 1 + composer in video title.",
+     "checked": "2026-12-02",
+     "method": "Web search of public YouTube titles (2026-12-02). Audio was not heard and descriptions could not be opened; high = title plus an opening lyric line or the book-named singer in the video title, medium = title only or a spelling/singer doubt.",
+     "videoId": "3NPYhNLltds",
+     "videoTitle": "ቸርነትህ ነው ያደረሰኝ እስከ ዛሬ Chereneteh New ዘማሪ ቀሲስ ምንዳዬ ብርሃኑ"
+    }
    },
-   "category": "christ"
+   "category": "christ",
+   "youtube": {
+    "url": "https://www.youtube.com/watch?v=3NPYhNLltds",
+    "channel": null
+   }
   },
   {
    "id": "mz-18",
@@ -2091,9 +2261,21 @@
      "028",
      "054"
     ],
-    "notes": "Print uses ditto marks (\") for the response 'ሚካኤል' and for the repeated line after 'ሰላም'; these are expanded here verbatim from the line above. Single photo (028)."
+    "notes": "Print uses ditto marks (\") for the response 'ሚካኤል' and for the repeated line after 'ሰላም'; these are expanded here verbatim from the line above. Single photo (028).",
+    "youtube": {
+     "confidence": "high",
+     "evidence": "Book lines 1 and 2 in video title.",
+     "checked": "2026-12-02",
+     "method": "Web search of public YouTube titles (2026-12-02). Audio was not heard and descriptions could not be opened; high = title plus an opening lyric line or the book-named singer in the video title, medium = title only or a spelling/singer doubt.",
+     "videoId": "6twZ5sadwjM",
+     "videoTitle": "ኦ-ሚካኤል ሊቀመላእክት በሀጢያት እንዳንወድቅ እንዳንሞት ፈጥነህ ተራዳን አፅናን በእምነት"
+    }
    },
-   "category": "angels-saints"
+   "category": "angels-saints",
+   "youtube": {
+    "url": "https://www.youtube.com/watch?v=6twZ5sadwjM",
+    "channel": null
+   }
   },
   {
    "id": "yemitsema",
@@ -2209,7 +2391,13 @@
      "030",
      "031"
     ],
-    "notes": "Chapter 7 (ምዕራፍ ፯ ተጨማሪ ቅኝቶች) 7.1.1 የትዝታ ማይነር ቅኝት መዝሙራት, song 1. Existing app id 'yemitsema'."
+    "notes": "Chapter 7 (ምዕራፍ ፯ ተጨማሪ ቅኝቶች) 7.1.1 የትዝታ ማይነር ቅኝት መዝሙራት, song 1. Existing app id 'yemitsema'.",
+    "youtube": {
+     "confidence": "none",
+     "evidence": "No video found with this title and line.",
+     "checked": "2026-12-02",
+     "method": "Web search of public YouTube titles (2026-12-02). Audio was not heard and descriptions could not be opened; high = title plus an opening lyric line or the book-named singer in the video title, medium = title only or a spelling/singer doubt."
+    }
    },
    "category": "praise"
   },
@@ -2328,7 +2516,15 @@
      "031",
      "032"
     ],
-    "notes": "Chorus bracket (አዝ) covers first 3 lines in print. One word in verse 2 unclear (የወ?ነው)."
+    "notes": "Chorus bracket (አዝ) covers first 3 lines in print. One word in verse 2 unclear (የወ?ነው).",
+    "youtube": {
+     "confidence": "medium",
+     "evidence": "Book lines 1 and 2 in title, but the video looks like a medley of several songs; book lyrics for this song are also incomplete.",
+     "checked": "2026-12-02",
+     "method": "Web search of public YouTube titles (2026-12-02). Audio was not heard and descriptions could not be opened; high = title plus an opening lyric line or the book-named singer in the video title, medium = title only or a spelling/singer doubt.",
+     "videoId": "0P9uBulZhSQ",
+     "videoTitle": "ያለሽ ልዩ ጸጋ ያለሽ ልዩ ክብር የሁሉ እመቤት በሰማይ በምድር ... ቸርነትህ ነው ያደረሰኝ እስከ"
+    }
    },
    "category": "mary"
   },
@@ -2433,7 +2629,13 @@
      "033",
      "034"
     ],
-    "notes": "Lyrics continue p94."
+    "notes": "Lyrics continue p94.",
+    "youtube": {
+     "confidence": "none",
+     "evidence": "No video found with this title and line.",
+     "checked": "2026-12-02",
+     "method": "Web search of public YouTube titles (2026-12-02). Audio was not heard and descriptions could not be opened; high = title plus an opening lyric line or the book-named singer in the video title, medium = title only or a spelling/singer doubt."
+    }
    },
    "category": "other"
   },
@@ -2546,12 +2748,24 @@
      "035",
      "036"
     ],
-    "notes": "Section 7.2.1 የአንቺ ሆዬ ዶርያን ሞድ /ትዝታ 2nd/ መዝሙራት. Footnote 14: these mezmurs are played by treating the 2nd degree of Tizita Major as the base (i.e. Dorian = Tizita Major started on string 2). First characters of 4 lines in verse 2 hidden in binding in both photos. Existing app id 'esey-nega'."
+    "notes": "Section 7.2.1 የአንቺ ሆዬ ዶርያን ሞድ /ትዝታ 2nd/ መዝሙራት. Footnote 14: these mezmurs are played by treating the 2nd degree of Tizita Major as the base (i.e. Dorian = Tizita Major started on string 2). First characters of 4 lines in verse 2 hidden in binding in both photos. Existing app id 'esey-nega'.",
+    "youtube": {
+     "confidence": "high",
+     "evidence": "Same video the library already uses as its lyrics source; QT8x742drsM also shows book line 1 + composer.",
+     "checked": "2026-12-02",
+     "method": "Web search of public YouTube titles (2026-12-02). Audio was not heard and descriptions could not be opened; high = title plus an opening lyric line or the book-named singer in the video title, medium = title only or a spelling/singer doubt.",
+     "videoId": "Gu_88l0yQvM",
+     "videoTitle": "(already in the library as this song's source video)"
+    }
    },
    "video": "Gu_88l0yQvM",
    "recordingCredit": "Liqe Mezemran Tewodros Yosef · Mahtot Tube",
    "recordingNote": "Not independently matched to the textbook score.",
-   "category": "praise"
+   "category": "praise",
+   "youtube": {
+    "url": "https://www.youtube.com/watch?v=Gu_88l0yQvM",
+    "channel": "Mahtot Tube"
+   }
   },
   {
    "id": "mz-23",
@@ -2656,9 +2870,21 @@
     "images": [
      "037"
     ],
-    "notes": "Song 7.2.1 no.2. Single photo (037); print is speckled/smudged. Notation line 7: '222' and '512' underlined; chorus line 4 'በምስጋናው ከኋላ ልጮኻል' reading partly uncertain ('ልጮኻል')."
+    "notes": "Song 7.2.1 no.2. Single photo (037); print is speckled/smudged. Notation line 7: '222' and '512' underlined; chorus line 4 'በምስጋናው ከኋላ ልጮኻል' reading partly uncertain ('ልጮኻል').",
+    "youtube": {
+     "confidence": "high",
+     "evidence": "Book line 1 + composer in video title.",
+     "checked": "2026-12-02",
+     "method": "Web search of public YouTube titles (2026-12-02). Audio was not heard and descriptions could not be opened; high = title plus an opening lyric line or the book-named singer in the video title, medium = title only or a spelling/singer doubt.",
+     "videoId": "tN8CcuSFmGE",
+     "videoTitle": "''በድንኳኔ እልልታ ሙሉ ነው'' ሊቀ መዘምራን ቴዎድሮስ ዮሴፍ"
+    }
    },
-   "category": "praise"
+   "category": "praise",
+   "youtube": {
+    "url": "https://www.youtube.com/watch?v=tN8CcuSFmGE",
+    "channel": null
+   }
   },
   {
    "id": "mz-24",
@@ -2719,7 +2945,15 @@
     "images": [
      "037"
     ],
-    "notes": "Short mezmur; complete as printed (2 lines)."
+    "notes": "Short mezmur; complete as printed (2 lines).",
+    "youtube": {
+     "confidence": "medium",
+     "evidence": "Book line 1 only; no second line or singer to compare.",
+     "checked": "2026-12-02",
+     "method": "Web search of public YouTube titles (2026-12-02). Audio was not heard and descriptions could not be opened; high = title plus an opening lyric line or the book-named singer in the video title, medium = title only or a spelling/singer doubt.",
+     "videoId": "-CmJsDbScvo",
+     "videoTitle": "ቤተክርስቲያን ባሕረ ጥበባት"
+    }
    },
    "category": "other"
   },
@@ -2788,12 +3022,24 @@
     "images": [
      "039"
     ],
-    "notes": "Section 7.3.1 የትዝታ 3rd መዝሙራት, song 1. Footnote 15: these songs are played by treating the 3rd degree of Tizita Major as the base (Phrygian). Existing app id 'selam-leki' (had only 2 lyric lines; now 5 lines = complete as printed)."
+    "notes": "Section 7.3.1 የትዝታ 3rd መዝሙራት, song 1. Footnote 15: these songs are played by treating the 3rd degree of Tizita Major as the base (Phrygian). Existing app id 'selam-leki' (had only 2 lyric lines; now 5 lines = complete as printed).",
+    "youtube": {
+     "confidence": "high",
+     "evidence": "Book lines 1 and 2 in video title. This Ge'ez text is sung to more than one tune.",
+     "checked": "2026-12-02",
+     "method": "Web search of public YouTube titles (2026-12-02). Audio was not heard and descriptions could not be opened; high = title plus an opening lyric line or the book-named singer in the video title, medium = title only or a spelling/singer doubt.",
+     "videoId": "3xDW9lSzYC0",
+     "videoTitle": "ሰላም ለኪ እንዘ ንሰግድ ንብለኪ ማርያም እምነ ናስተበቁአኪ ..."
+    }
    },
    "recording": "https://www.ethiopianorthodox.org/churchmusic/zema%20timehert%20bet/mahlet%20yared/6%20aququam%20zemezmur%20zetekle/45%20%20mezmrur%20zefasika/0%20%20ztinae%20beal.mp3",
    "recordingCredit": "Ethiopian Orthodox Tewahedo Church · Mezmur Ze Tinsae",
    "recordingNote": "Not independently matched to the textbook score.",
-   "category": "mary"
+   "category": "mary",
+   "youtube": {
+    "url": "https://www.youtube.com/watch?v=3xDW9lSzYC0",
+    "channel": null
+   }
   },
   {
    "id": "semay-teum",
@@ -2854,9 +3100,21 @@
     "images": [
      "040"
     ],
-    "notes": "Song 7.3.1 no.2. CORRECTS existing app entry 'semay-teum' (ሰማይ ጥዑም, 'title reading provisional'): the printed title is ስምኪ ጥዑም and the notation matches the existing entry. Complete as printed."
+    "notes": "Song 7.3.1 no.2. CORRECTS existing app entry 'semay-teum' (ሰማይ ጥዑም, 'title reading provisional'): the printed title is ስምኪ ጥዑም and the notation matches the existing entry. Complete as printed.",
+    "youtube": {
+     "confidence": "high",
+     "evidence": "Book lines 1 and 2 (with the same repeat pattern) in video title.",
+     "checked": "2026-12-02",
+     "method": "Web search of public YouTube titles (2026-12-02). Audio was not heard and descriptions could not be opened; high = title plus an opening lyric line or the book-named singer in the video title, medium = title only or a spelling/singer doubt.",
+     "videoId": "eocIoj6BgVo",
+     "videoTitle": "ማርያም (3) ስምኪ ጥዑም (2) ማርያም Mariam (3) Simki Tium (2) Mariam ያሬዳዊ ኢ ኦ ተ ቤ ክ መዝሙር"
+    }
    },
-   "category": "mary"
+   "category": "mary",
+   "youtube": {
+    "url": "https://www.youtube.com/watch?v=eocIoj6BgVo",
+    "channel": null
+   }
   },
   {
    "id": "mz-27",
@@ -2959,7 +3217,13 @@
     "images": [
      "041"
     ],
-    "notes": "Section 7.4.1 የአምባሰል ሜክሶሊድያን ሞድ መዝሙራት, song 1. Footnote 16: played by treating the 4th degree of Tizita Major as the base. Line grouping into chorus/verses is editorial (print groups by indentation)."
+    "notes": "Section 7.4.1 የአምባሰል ሜክሶሊድያን ሞድ መዝሙራት, song 1. Footnote 16: played by treating the 4th degree of Tizita Major as the base. Line grouping into chorus/verses is editorial (print groups by indentation).",
+    "youtube": {
+     "confidence": "none",
+     "evidence": "No video found with this title and line.",
+     "checked": "2026-12-02",
+     "method": "Web search of public YouTube titles (2026-12-02). Audio was not heard and descriptions could not be opened; high = title plus an opening lyric line or the book-named singer in the video title, medium = title only or a spelling/singer doubt."
+    }
    },
    "category": "other"
   },
@@ -3074,7 +3338,13 @@
      "041",
      "042"
     ],
-    "notes": "Lyrics p105-106. Underlined phrases before /2/ are repeated responses."
+    "notes": "Lyrics p105-106. Underlined phrases before /2/ are repeated responses.",
+    "youtube": {
+     "confidence": "none",
+     "evidence": "No video found with this title and line.",
+     "checked": "2026-12-02",
+     "method": "Web search of public YouTube titles (2026-12-02). Audio was not heard and descriptions could not be opened; high = title plus an opening lyric line or the book-named singer in the video title, medium = title only or a spelling/singer doubt."
+    }
    },
    "category": "mary"
   },
@@ -3189,7 +3459,13 @@
      "042",
      "043"
     ],
-    "notes": "Lyrics p107-108; complete as printed."
+    "notes": "Lyrics p107-108; complete as printed.",
+    "youtube": {
+     "confidence": "none",
+     "evidence": "No video found with this title and line.",
+     "checked": "2026-12-02",
+     "method": "Web search of public YouTube titles (2026-12-02). Audio was not heard and descriptions could not be opened; high = title plus an opening lyric line or the book-named singer in the video title, medium = title only or a spelling/singer doubt."
+    }
    },
    "category": "mary"
   },
@@ -3296,9 +3572,21 @@
     "images": [
      "044"
     ],
-    "notes": "Section 7.5.1 የባቲ ማይነር ቅኝት መዝሙራት, song 1. Footnote 17: played by treating the 5th degree of Tizita Major as the base. Lyrics p110-111."
+    "notes": "Section 7.5.1 የባቲ ማይነር ቅኝት መዝሙራት, song 1. Footnote 17: played by treating the 5th degree of Tizita Major as the base. Lyrics p110-111.",
+    "youtube": {
+     "confidence": "high",
+     "evidence": "Title + composer in video title; book line 1 (እውነት ስለሆነ ኢየሱስ ክርስቶስ) confirmed in other uploads' titles (QgyPvnu-OLU).",
+     "checked": "2026-12-02",
+     "method": "Web search of public YouTube titles (2026-12-02). Audio was not heard and descriptions could not be opened; high = title plus an opening lyric line or the book-named singer in the video title, medium = title only or a spelling/singer doubt.",
+     "videoId": "hE6xJ-MZgUQ",
+     "videoTitle": "🔴እውነት ስለሆነ /ዘማሪ ይልማ ኃይሉ-Ewnet Selehone"
+    }
    },
-   "category": "christ"
+   "category": "christ",
+   "youtube": {
+    "url": "https://www.youtube.com/watch?v=hE6xJ-MZgUQ",
+    "channel": null
+   }
   },
   {
    "id": "mz-31",
@@ -3403,9 +3691,21 @@
      "045",
      "046"
     ],
-    "notes": "Lyrics p111-112; complete as printed."
+    "notes": "Lyrics p111-112; complete as printed.",
+    "youtube": {
+     "confidence": "high",
+     "evidence": "Book line 1 + composer in video title; book line 2 (ዛሬን ባዝን ለጊዜው ብቸገር) confirmed in another upload's title (i8UE7QWrMf8).",
+     "checked": "2026-12-02",
+     "method": "Web search of public YouTube titles (2026-12-02). Audio was not heard and descriptions could not be opened; high = title plus an opening lyric line or the book-named singer in the video title, medium = title only or a spelling/singer doubt.",
+     "videoId": "aoHMeXM9oDU",
+     "videoTitle": "አለ ለኔ የተሻለ ነገር ዘማሪ ቴዎድሮስ ዮሴፍ|Ale Lene Yeteshale Neger"
+    }
    },
-   "category": "other"
+   "category": "other",
+   "youtube": {
+    "url": "https://www.youtube.com/watch?v=aoHMeXM9oDU",
+    "channel": null
+   }
   },
   {
    "id": "mz-32",
@@ -3508,7 +3808,13 @@
      "045",
      "046"
     ],
-    "notes": "Song 7.5.1 no.3. Last notation digit '5' on line 6 not clearly underlined. Lyrics may continue p114 — check."
+    "notes": "Song 7.5.1 no.3. Last notation digit '5' on line 6 not clearly underlined. Lyrics may continue p114 — check.",
+    "youtube": {
+     "confidence": "none",
+     "evidence": "No video found with this title and line.",
+     "checked": "2026-12-02",
+     "method": "Web search of public YouTube titles (2026-12-02). Audio was not heard and descriptions could not be opened; high = title plus an opening lyric line or the book-named singer in the video title, medium = title only or a spelling/singer doubt."
+    }
    },
    "category": "mary"
   },
@@ -3622,7 +3928,13 @@
      "048",
      "055"
     ],
-    "notes": "Section 7.6.1, only notated Bati Lydian song. Lyrics p115-116 (p116 found in unconfirmed image 055); complete as printed. Existing app id 'hager-alen'."
+    "notes": "Section 7.6.1, only notated Bati Lydian song. Lyrics p115-116 (p116 found in unconfirmed image 055); complete as printed. Existing app id 'hager-alen'.",
+    "youtube": {
+     "confidence": "none",
+     "evidence": "No video found with this title and line.",
+     "checked": "2026-12-02",
+     "method": "Web search of public YouTube titles (2026-12-02). Audio was not heard and descriptions could not be opened; high = title plus an opening lyric line or the book-named singer in the video title, medium = title only or a spelling/singer doubt."
+    }
    },
    "category": "cross"
   },
@@ -3724,7 +4036,15 @@
      "065",
      "067"
     ],
-    "notes": "Ambassel song 5 (6.3.4.1). Pages 86-87 were found among the 'page-unconfirmed' photos (065, 067). Complete as printed."
+    "notes": "Ambassel song 5 (6.3.4.1). Pages 86-87 were found among the 'page-unconfirmed' photos (065, 067). Complete as printed.",
+    "youtube": {
+     "confidence": "medium",
+     "evidence": "Title only; singer not shown.",
+     "checked": "2026-12-02",
+     "method": "Web search of public YouTube titles (2026-12-02). Audio was not heard and descriptions could not be opened; high = title plus an opening lyric line or the book-named singer in the video title, medium = title only or a spelling/singer doubt.",
+     "videoId": "S5P0qX87tNA",
+     "videoTitle": "አክሊሌ ነሽ"
+    }
    },
    "category": "mary"
   }
@@ -3770,9 +4090,21 @@
     "images": [
      "006",
      "007"
-    ]
+    ],
+    "youtube": {
+     "confidence": "high",
+     "evidence": "Title + the book's named singer in video title (book prints no lyrics).",
+     "checked": "2026-12-02",
+     "method": "Web search of public YouTube titles (2026-12-02). Audio was not heard and descriptions could not be opened; high = title plus an opening lyric line or the book-named singer in the video title, medium = title only or a spelling/singer doubt.",
+     "videoId": "zLkx86O9nw4",
+     "videoTitle": "እኔስ በምግባሬ ደካማ ሆኛለሁ ሊቀ መዘምራን ኪነጥበብ ወልደቂርቆስ"
+    }
    },
-   "category": "other"
+   "category": "other",
+   "youtube": {
+    "url": "https://www.youtube.com/watch?v=zLkx86O9nw4",
+    "channel": null
+   }
   },
   {
    "id": "rec-02",
@@ -3814,7 +4146,15 @@
     "images": [
      "006",
      "007"
-    ]
+    ],
+    "youtube": {
+     "confidence": "medium",
+     "evidence": "Title only; the book's singer (ኪነጥበብ) not shown.",
+     "checked": "2026-12-02",
+     "method": "Web search of public YouTube titles (2026-12-02). Audio was not heard and descriptions could not be opened; high = title plus an opening lyric line or the book-named singer in the video title, medium = title only or a spelling/singer doubt.",
+     "videoId": "5sYP9kQkXJA",
+     "videoTitle": "አቤት የዛን ግዜ Abet yezan gizea Ethiopia Ortodox Mezmur"
+    }
    },
    "category": "other"
   },
@@ -3858,9 +4198,21 @@
     "images": [
      "006",
      "007"
-    ]
+    ],
+    "youtube": {
+     "confidence": "high",
+     "evidence": "Title + the book's named singer in video title (book prints no lyrics).",
+     "checked": "2026-12-02",
+     "method": "Web search of public YouTube titles (2026-12-02). Audio was not heard and descriptions could not be opened; high = title plus an opening lyric line or the book-named singer in the video title, medium = title only or a spelling/singer doubt.",
+     "videoId": "wDFlskDcEuc",
+     "videoTitle": "አልፋ እና ኦሜጋ - ሊ/መ ኪነጥበብ ወ/ቂርቆስ - Alfa Ena Omega - Kinetibeb"
+    }
    },
-   "category": "other"
+   "category": "other",
+   "youtube": {
+    "url": "https://www.youtube.com/watch?v=wDFlskDcEuc",
+    "channel": null
+   }
   },
   {
    "id": "rec-04",
@@ -3902,7 +4254,13 @@
     "images": [
      "006",
      "007"
-    ]
+    ],
+    "youtube": {
+     "confidence": "none",
+     "evidence": "No video found with this title and singer.",
+     "checked": "2026-12-02",
+     "method": "Web search of public YouTube titles (2026-12-02). Audio was not heard and descriptions could not be opened; high = title plus an opening lyric line or the book-named singer in the video title, medium = title only or a spelling/singer doubt."
+    }
    },
    "category": "other"
   },
@@ -3946,9 +4304,21 @@
     "images": [
      "006",
      "007"
-    ]
+    ],
+    "youtube": {
+     "confidence": "high",
+     "evidence": "Title (spelled በርተሚዮስ) + the book's named singer in video title.",
+     "checked": "2026-12-02",
+     "method": "Web search of public YouTube titles (2026-12-02). Audio was not heard and descriptions could not be opened; high = title plus an opening lyric line or the book-named singer in the video title, medium = title only or a spelling/singer doubt.",
+     "videoId": "_l7-BLO05_c",
+     "videoTitle": "በርተሚዮስ ነኝ  ሊቀ መዘምራን ይልማ ኃይሉ"
+    }
    },
-   "category": "other"
+   "category": "other",
+   "youtube": {
+    "url": "https://www.youtube.com/watch?v=_l7-BLO05_c",
+    "channel": null
+   }
   },
   {
    "id": "rec-06",
@@ -3990,9 +4360,21 @@
     "images": [
      "006",
      "007"
-    ]
+    ],
+    "youtube": {
+     "confidence": "high",
+     "evidence": "Title + the book's named singer in video title.",
+     "checked": "2026-12-02",
+     "method": "Web search of public YouTube titles (2026-12-02). Audio was not heard and descriptions could not be opened; high = title plus an opening lyric line or the book-named singer in the video title, medium = title only or a spelling/singer doubt.",
+     "videoId": "s1m21VSEFk4",
+     "videoTitle": "“ያዕቆብ ከቤርሳቤህ\" ሊቀ መዘምራን ይልማ ኃይሉ @-mahtot"
+    }
    },
-   "category": "other"
+   "category": "other",
+   "youtube": {
+    "url": "https://www.youtube.com/watch?v=s1m21VSEFk4",
+    "channel": "Mahtot"
+   }
   },
   {
    "id": "rec-07",
@@ -4034,9 +4416,21 @@
     "images": [
      "006",
      "007"
-    ]
+    ],
+    "youtube": {
+     "confidence": "high",
+     "evidence": "Title + the book's named singer in video title.",
+     "checked": "2026-12-02",
+     "method": "Web search of public YouTube titles (2026-12-02). Audio was not heard and descriptions could not be opened; high = title plus an opening lyric line or the book-named singer in the video title, medium = title only or a spelling/singer doubt.",
+     "videoId": "Ay__3dmAzB0",
+     "videoTitle": "ኢትዮጵያ ሆይ ተነሽ| \"Ethiopia Hoy Tenesh\" ሊቀ መዘምራን ይልማ ኃይሉ"
+    }
    },
-   "category": "church"
+   "category": "church",
+   "youtube": {
+    "url": "https://www.youtube.com/watch?v=Ay__3dmAzB0",
+    "channel": null
+   }
   },
   {
    "id": "rec-08",
@@ -4078,9 +4472,21 @@
     "images": [
      "006",
      "007"
-    ]
+    ],
+    "youtube": {
+     "confidence": "high",
+     "evidence": "Title + the book's named singer in video title.",
+     "checked": "2026-12-02",
+     "method": "Web search of public YouTube titles (2026-12-02). Audio was not heard and descriptions could not be opened; high = title plus an opening lyric line or the book-named singer in the video title, medium = title only or a spelling/singer doubt.",
+     "videoId": "c-arCXhS-NI",
+     "videoTitle": "'የሚጠብቀኝ አይተኛም' 'Yemitebekegn Aytegnam' ሊቀ መዘምራን ይልማ ኃይሉ"
+    }
    },
-   "category": "other"
+   "category": "other",
+   "youtube": {
+    "url": "https://www.youtube.com/watch?v=c-arCXhS-NI",
+    "channel": null
+   }
   },
   {
    "id": "rec-09",
@@ -4122,9 +4528,21 @@
     "images": [
      "006",
      "007"
-    ]
+    ],
+    "youtube": {
+     "confidence": "high",
+     "evidence": "Title + the book's named singer in video title.",
+     "checked": "2026-12-02",
+     "method": "Web search of public YouTube titles (2026-12-02). Audio was not heard and descriptions could not be opened; high = title plus an opening lyric line or the book-named singer in the video title, medium = title only or a spelling/singer doubt.",
+     "videoId": "jlt1vvZVz1g",
+     "videoTitle": "ነፍሴ ሆይ ሊቀ መዘምራን ይልማ ኃይሉ"
+    }
    },
-   "category": "other"
+   "category": "other",
+   "youtube": {
+    "url": "https://www.youtube.com/watch?v=jlt1vvZVz1g",
+    "channel": null
+   }
   },
   {
    "id": "rec-10",
@@ -4166,9 +4584,21 @@
     "images": [
      "006",
      "007"
-    ]
+    ],
+    "youtube": {
+     "confidence": "high",
+     "evidence": "Title + the book's named singer in video title.",
+     "checked": "2026-12-02",
+     "method": "Web search of public YouTube titles (2026-12-02). Audio was not heard and descriptions could not be opened; high = title plus an opening lyric line or the book-named singer in the video title, medium = title only or a spelling/singer doubt.",
+     "videoId": "5g6lvm7mhyA",
+     "videoTitle": "Kesis Mindaye Berhanu: Selassien Amesginu (ሥላሴን አመስግኑ) -- EOTC Mezmur (Birmingham)"
+    }
    },
-   "category": "praise"
+   "category": "praise",
+   "youtube": {
+    "url": "https://www.youtube.com/watch?v=5g6lvm7mhyA",
+    "channel": null
+   }
   },
   {
    "id": "rec-11",
@@ -4210,9 +4640,21 @@
     "images": [
      "006",
      "007"
-    ]
+    ],
+    "youtube": {
+     "confidence": "high",
+     "evidence": "Title + the book's named singer in video title.",
+     "checked": "2026-12-02",
+     "method": "Web search of public YouTube titles (2026-12-02). Audio was not heard and descriptions could not be opened; high = title plus an opening lyric line or the book-named singer in the video title, medium = title only or a spelling/singer doubt.",
+     "videoId": "2hCddMLBJdg",
+     "videoTitle": "የያሬድ ውብ ዜማ ድንግል እመቤቴ/ ዘማሪ ቀሲስ ምንዳዬ ብርሀኑ"
+    }
    },
-   "category": "angels-saints"
+   "category": "angels-saints",
+   "youtube": {
+    "url": "https://www.youtube.com/watch?v=2hCddMLBJdg",
+    "channel": null
+   }
   },
   {
    "id": "rec-12",
@@ -4254,9 +4696,21 @@
     "images": [
      "006",
      "007"
-    ]
+    ],
+    "youtube": {
+     "confidence": "high",
+     "evidence": "Title + the book's named singer in video title.",
+     "checked": "2026-12-02",
+     "method": "Web search of public YouTube titles (2026-12-02). Audio was not heard and descriptions could not be opened; high = title plus an opening lyric line or the book-named singer in the video title, medium = title only or a spelling/singer doubt.",
+     "videoId": "Bfx71C8woYw",
+     "videoTitle": "ፍቅርህ ማረከኝ ዘማሪ ቀሲስ ምንዳዬ ብርሃኑ"
+    }
    },
-   "category": "other"
+   "category": "other",
+   "youtube": {
+    "url": "https://www.youtube.com/watch?v=Bfx71C8woYw",
+    "channel": null
+   }
   },
   {
    "id": "rec-13",
@@ -4298,9 +4752,21 @@
     "images": [
      "006",
      "007"
-    ]
+    ],
+    "youtube": {
+     "confidence": "high",
+     "evidence": "Title + the book's named singer in video title.",
+     "checked": "2026-12-02",
+     "method": "Web search of public YouTube titles (2026-12-02). Audio was not heard and descriptions could not be opened; high = title plus an opening lyric line or the book-named singer in the video title, medium = title only or a spelling/singer doubt.",
+     "videoId": "RAeRTdi0nkw",
+     "videoTitle": "ስምሽን ጠርቼ Semeshen Tereche by Dn. Mindaye Berhanu"
+    }
    },
-   "category": "other"
+   "category": "other",
+   "youtube": {
+    "url": "https://www.youtube.com/watch?v=RAeRTdi0nkw",
+    "channel": null
+   }
   },
   {
    "id": "rec-14",
@@ -4342,7 +4808,13 @@
     "images": [
      "006",
      "007"
-    ]
+    ],
+    "youtube": {
+     "confidence": "low",
+     "evidence": "Only found a song with this title by a different singer (ለምለም ከበደ); not linked.",
+     "checked": "2026-12-02",
+     "method": "Web search of public YouTube titles (2026-12-02). Audio was not heard and descriptions could not be opened; high = title plus an opening lyric line or the book-named singer in the video title, medium = title only or a spelling/singer doubt."
+    }
    },
    "category": "other"
   },
@@ -4386,7 +4858,13 @@
     "images": [
      "015",
      "016"
-    ]
+    ],
+    "youtube": {
+     "confidence": "none",
+     "evidence": "No video found with this title and singer.",
+     "checked": "2026-12-02",
+     "method": "Web search of public YouTube titles (2026-12-02). Audio was not heard and descriptions could not be opened; high = title plus an opening lyric line or the book-named singer in the video title, medium = title only or a spelling/singer doubt."
+    }
    },
    "category": "other"
   },
@@ -4430,9 +4908,21 @@
     "images": [
      "015",
      "016"
-    ]
+    ],
+    "youtube": {
+     "confidence": "high",
+     "evidence": "Title + the book's named singer in video title.",
+     "checked": "2026-12-02",
+     "method": "Web search of public YouTube titles (2026-12-02). Audio was not heard and descriptions could not be opened; high = title plus an opening lyric line or the book-named singer in the video title, medium = title only or a spelling/singer doubt.",
+     "videoId": "HYb1HQbIWm0",
+     "videoTitle": "እዮና እመኑ ሰዎች ሊቀ መዘምራን ይልማ ኃይሉ"
+    }
    },
-   "category": "other"
+   "category": "other",
+   "youtube": {
+    "url": "https://www.youtube.com/watch?v=HYb1HQbIWm0",
+    "channel": null
+   }
   },
   {
    "id": "rec-17",
@@ -4474,7 +4964,15 @@
     "images": [
      "015",
      "016"
-    ]
+    ],
+    "youtube": {
+     "confidence": "medium",
+     "evidence": "Title only; the book's singer (ይልማ ኃይሉ) not shown.",
+     "checked": "2026-12-02",
+     "method": "Web search of public YouTube titles (2026-12-02). Audio was not heard and descriptions could not be opened; high = title plus an opening lyric line or the book-named singer in the video title, medium = title only or a spelling/singer doubt.",
+     "videoId": "F253W5HKvFo",
+     "videoTitle": "ስምህ በሁሉ ተመሰገነ| smeh behulu temesegen|Ethiopia Ortodox mezmur"
+    }
    },
    "category": "other"
   },
@@ -4518,7 +5016,13 @@
     "images": [
      "015",
      "016"
-    ]
+    ],
+    "youtube": {
+     "confidence": "none",
+     "evidence": "No video found with this title and singer.",
+     "checked": "2026-12-02",
+     "method": "Web search of public YouTube titles (2026-12-02). Audio was not heard and descriptions could not be opened; high = title plus an opening lyric line or the book-named singer in the video title, medium = title only or a spelling/singer doubt."
+    }
    },
    "category": "angels-saints"
   },
@@ -4562,9 +5066,21 @@
     "images": [
      "015",
      "016"
-    ]
+    ],
+    "youtube": {
+     "confidence": "high",
+     "evidence": "Title (spelled ለእኔስ ልዩ ናት) + the book's named singer in video title.",
+     "checked": "2026-12-02",
+     "method": "Web search of public YouTube titles (2026-12-02). Audio was not heard and descriptions could not be opened; high = title plus an opening lyric line or the book-named singer in the video title, medium = title only or a spelling/singer doubt.",
+     "videoId": "OIulro-FIEI",
+     "videoTitle": "“ለእኔስ ልዩ ናት\" ሊቀ መዘምራን ይልማ ኃይሉ"
+    }
    },
-   "category": "other"
+   "category": "other",
+   "youtube": {
+    "url": "https://www.youtube.com/watch?v=OIulro-FIEI",
+    "channel": null
+   }
   },
   {
    "id": "rec-20",
@@ -4606,7 +5122,13 @@
     "images": [
      "015",
      "016"
-    ]
+    ],
+    "youtube": {
+     "confidence": "none",
+     "evidence": "No video found with this title and singer.",
+     "checked": "2026-12-02",
+     "method": "Web search of public YouTube titles (2026-12-02). Audio was not heard and descriptions could not be opened; high = title plus an opening lyric line or the book-named singer in the video title, medium = title only or a spelling/singer doubt."
+    }
    },
    "category": "other"
   },
@@ -4650,7 +5172,13 @@
     "images": [
      "015",
      "016"
-    ]
+    ],
+    "youtube": {
+     "confidence": "none",
+     "evidence": "No video found with this title and singer.",
+     "checked": "2026-12-02",
+     "method": "Web search of public YouTube titles (2026-12-02). Audio was not heard and descriptions could not be opened; high = title plus an opening lyric line or the book-named singer in the video title, medium = title only or a spelling/singer doubt."
+    }
    },
    "category": "other"
   },
@@ -4694,7 +5222,15 @@
     "images": [
      "015",
      "016"
-    ]
+    ],
+    "youtube": {
+     "confidence": "medium",
+     "evidence": "Singer matches, but the book spells the title ያድህ ተጣራ; please confirm it is the same song.",
+     "checked": "2026-12-02",
+     "method": "Web search of public YouTube titles (2026-12-02). Audio was not heard and descriptions could not be opened; high = title plus an opening lyric line or the book-named singer in the video title, medium = title only or a spelling/singer doubt.",
+     "videoId": "IwIG4UG3VwQ",
+     "videoTitle": "ያ ደሀ ተጣራ እግዚአብሔርም ሰማው ሊቀ መዘምራን ይልማ ኃይሉ"
+    }
    },
    "category": "other"
   },
@@ -4738,7 +5274,13 @@
     "images": [
      "015",
      "016"
-    ]
+    ],
+    "youtube": {
+     "confidence": "none",
+     "evidence": "No video found with this title and singer.",
+     "checked": "2026-12-02",
+     "method": "Web search of public YouTube titles (2026-12-02). Audio was not heard and descriptions could not be opened; high = title plus an opening lyric line or the book-named singer in the video title, medium = title only or a spelling/singer doubt."
+    }
    },
    "category": "other"
   },
@@ -4782,9 +5324,21 @@
     "images": [
      "015",
      "016"
-    ]
+    ],
+    "youtube": {
+     "confidence": "high",
+     "evidence": "Title + the book's named singer in video title.",
+     "checked": "2026-12-02",
+     "method": "Web search of public YouTube titles (2026-12-02). Audio was not heard and descriptions could not be opened; high = title plus an opening lyric line or the book-named singer in the video title, medium = title only or a spelling/singer doubt.",
+     "videoId": "F6pwO1OkWqA",
+     "videoTitle": "በስራዬ የት ይሆን መግቢያዬ - ሊቀ መዘምራን ኪነጥበብ ወ/ቂርቆስ - Besiraye Yet Yihon Megbiyaye"
+    }
    },
-   "category": "other"
+   "category": "other",
+   "youtube": {
+    "url": "https://www.youtube.com/watch?v=F6pwO1OkWqA",
+    "channel": null
+   }
   },
   {
    "id": "rec-25",
@@ -4826,7 +5380,15 @@
     "images": [
      "015",
      "016"
-    ]
+    ],
+    "youtube": {
+     "confidence": "medium",
+     "evidence": "Title only (a begena performance); the book's singer (ኪነጥበብ) not shown.",
+     "checked": "2026-12-02",
+     "method": "Web search of public YouTube titles (2026-12-02). Audio was not heard and descriptions could not be opened; high = title plus an opening lyric line or the book-named singer in the video title, medium = title only or a spelling/singer doubt.",
+     "videoId": "shgo3C4r5no",
+     "videoTitle": "እወርዳለሁ ቆላ እወጣለሁ ደጋ King David's Begena Mezmur"
+    }
    },
    "category": "other"
   },
@@ -4870,7 +5432,13 @@
     "images": [
      "015",
      "016"
-    ]
+    ],
+    "youtube": {
+     "confidence": "none",
+     "evidence": "No video found with this title and singer.",
+     "checked": "2026-12-02",
+     "method": "Web search of public YouTube titles (2026-12-02). Audio was not heard and descriptions could not be opened; high = title plus an opening lyric line or the book-named singer in the video title, medium = title only or a spelling/singer doubt."
+    }
    },
    "category": "other"
   },
@@ -4914,9 +5482,21 @@
     "images": [
      "015",
      "016"
-    ]
+    ],
+    "youtube": {
+     "confidence": "high",
+     "evidence": "Title + the book's named singer in video title.",
+     "checked": "2026-12-02",
+     "method": "Web search of public YouTube titles (2026-12-02). Audio was not heard and descriptions could not be opened; high = title plus an opening lyric line or the book-named singer in the video title, medium = title only or a spelling/singer doubt.",
+     "videoId": "SNYcfMNjYmQ",
+     "videoTitle": "Ethiopia || Mezmur by Dn Lulseged || ምስጋናን ላቅርብ ለሥላሴ"
+    }
    },
-   "category": "praise"
+   "category": "praise",
+   "youtube": {
+    "url": "https://www.youtube.com/watch?v=SNYcfMNjYmQ",
+    "channel": null
+   }
   },
   {
    "id": "rec-28",
@@ -4958,7 +5538,13 @@
     "images": [
      "015",
      "016"
-    ]
+    ],
+    "youtube": {
+     "confidence": "none",
+     "evidence": "No video found with this title and singer.",
+     "checked": "2026-12-02",
+     "method": "Web search of public YouTube titles (2026-12-02). Audio was not heard and descriptions could not be opened; high = title plus an opening lyric line or the book-named singer in the video title, medium = title only or a spelling/singer doubt."
+    }
    },
    "category": "other"
   },
@@ -5002,9 +5588,21 @@
     "images": [
      "015",
      "016"
-    ]
+    ],
+    "youtube": {
+     "confidence": "high",
+     "evidence": "Title + the book's named singer in video title.",
+     "checked": "2026-12-02",
+     "method": "Web search of public YouTube titles (2026-12-02). Audio was not heard and descriptions could not be opened; high = title plus an opening lyric line or the book-named singer in the video title, medium = title only or a spelling/singer doubt.",
+     "videoId": "IMJIC5jWnKY",
+     "videoTitle": "በቤተልሔም ድንግል ወለደች - ዘማሪ ገብረዮሐንስ ገብረፃድቅ"
+    }
    },
-   "category": "other"
+   "category": "other",
+   "youtube": {
+    "url": "https://www.youtube.com/watch?v=IMJIC5jWnKY",
+    "channel": null
+   }
   },
   {
    "id": "rec-30",
@@ -5046,9 +5644,21 @@
     "images": [
      "015",
      "016"
-    ]
+    ],
+    "youtube": {
+     "confidence": "high",
+     "evidence": "Title + the book's named singer in video title.",
+     "checked": "2026-12-02",
+     "method": "Web search of public YouTube titles (2026-12-02). Audio was not heard and descriptions could not be opened; high = title plus an opening lyric line or the book-named singer in the video title, medium = title only or a spelling/singer doubt.",
+     "videoId": "IZi7yjNEskE",
+     "videoTitle": "የአንደበቴ ጣፋጭ ውዳሴ - ዘማሪ ገብረዮሐንስ ገብረፃድቅ"
+    }
    },
-   "category": "other"
+   "category": "other",
+   "youtube": {
+    "url": "https://www.youtube.com/watch?v=IZi7yjNEskE",
+    "channel": null
+   }
   },
   {
    "id": "rec-31",
@@ -5090,7 +5700,13 @@
     "images": [
      "015",
      "016"
-    ]
+    ],
+    "youtube": {
+     "confidence": "none",
+     "evidence": "No video found with this title.",
+     "checked": "2026-12-02",
+     "method": "Web search of public YouTube titles (2026-12-02). Audio was not heard and descriptions could not be opened; high = title plus an opening lyric line or the book-named singer in the video title, medium = title only or a spelling/singer doubt."
+    }
    },
    "category": "other"
   },
@@ -5134,7 +5750,13 @@
     "images": [
      "033",
      "034"
-    ]
+    ],
+    "youtube": {
+     "confidence": "none",
+     "evidence": "No video found with this title and singer.",
+     "checked": "2026-12-02",
+     "method": "Web search of public YouTube titles (2026-12-02). Audio was not heard and descriptions could not be opened; high = title plus an opening lyric line or the book-named singer in the video title, medium = title only or a spelling/singer doubt."
+    }
    },
    "category": "other"
   },
@@ -5178,7 +5800,13 @@
     "images": [
      "033",
      "034"
-    ]
+    ],
+    "youtube": {
+     "confidence": "none",
+     "evidence": "No video found with this title and singer.",
+     "checked": "2026-12-02",
+     "method": "Web search of public YouTube titles (2026-12-02). Audio was not heard and descriptions could not be opened; high = title plus an opening lyric line or the book-named singer in the video title, medium = title only or a spelling/singer doubt."
+    }
    },
    "category": "other"
   },
@@ -5222,7 +5850,13 @@
     "images": [
      "033",
      "034"
-    ]
+    ],
+    "youtube": {
+     "confidence": "none",
+     "evidence": "No video found with this title.",
+     "checked": "2026-12-02",
+     "method": "Web search of public YouTube titles (2026-12-02). Audio was not heard and descriptions could not be opened; high = title plus an opening lyric line or the book-named singer in the video title, medium = title only or a spelling/singer doubt."
+    }
    },
    "category": "other"
   },
@@ -5267,7 +5901,13 @@
     "images": [
      "033",
      "034"
-    ]
+    ],
+    "youtube": {
+     "confidence": "none",
+     "evidence": "No video found with this title and singer.",
+     "checked": "2026-12-02",
+     "method": "Web search of public YouTube titles (2026-12-02). Audio was not heard and descriptions could not be opened; high = title plus an opening lyric line or the book-named singer in the video title, medium = title only or a spelling/singer doubt."
+    }
    },
    "category": "other"
   },
@@ -5311,7 +5951,13 @@
     "images": [
      "033",
      "034"
-    ]
+    ],
+    "youtube": {
+     "confidence": "none",
+     "evidence": "No video found with this title and singer.",
+     "checked": "2026-12-02",
+     "method": "Web search of public YouTube titles (2026-12-02). Audio was not heard and descriptions could not be opened; high = title plus an opening lyric line or the book-named singer in the video title, medium = title only or a spelling/singer doubt."
+    }
    },
    "category": "other"
   },
@@ -5354,9 +6000,21 @@
     "pages": "99",
     "images": [
      "037"
-    ]
+    ],
+    "youtube": {
+     "confidence": "high",
+     "evidence": "Title + the book's named singer credited as composer in video title (sung by ዲ/ን ናትናኤል).",
+     "checked": "2026-12-02",
+     "method": "Web search of public YouTube titles (2026-12-02). Audio was not heard and descriptions could not be opened; high = title plus an opening lyric line or the book-named singer in the video title, medium = title only or a spelling/singer doubt.",
+     "videoId": "06qYXCAHd50",
+     "videoTitle": "አትቁረጡ ተስፋ የእግዚአብሔር ልጆቹ || የሊቀ መዘምራን ቴዎድሮስ ዮሴፍ መዝሙር በዲ/ን ናትናኤል"
+    }
    },
-   "category": "other"
+   "category": "other",
+   "youtube": {
+    "url": "https://www.youtube.com/watch?v=06qYXCAHd50",
+    "channel": "ዘማሬ ያሬድ"
+   }
   },
   {
    "id": "rec-38",
@@ -5397,7 +6055,15 @@
     "pages": "99",
     "images": [
      "037"
-    ]
+    ],
+    "youtube": {
+     "confidence": "medium",
+     "evidence": "Singer matches, but the book has ይላል አንደበቱ and the video ይላል አንደበቴ; please confirm.",
+     "checked": "2026-12-02",
+     "method": "Web search of public YouTube titles (2026-12-02). Audio was not heard and descriptions could not be opened; high = title plus an opening lyric line or the book-named singer in the video title, medium = title only or a spelling/singer doubt.",
+     "videoId": "3m8uN93eKy0",
+     "videoTitle": "ይላል አንደበቴ| \" Yilal Andebete\" ሊቀ መዘምራን ቴዎድሮስ ዮሴፍ"
+    }
    },
    "category": "other"
   },
@@ -5440,7 +6106,15 @@
     "pages": "99",
     "images": [
      "037"
-    ]
+    ],
+    "youtube": {
+     "confidence": "medium",
+     "evidence": "Title only; singer not shown.",
+     "checked": "2026-12-02",
+     "method": "Web search of public YouTube titles (2026-12-02). Audio was not heard and descriptions could not be opened; high = title plus an opening lyric line or the book-named singer in the video title, medium = title only or a spelling/singer doubt.",
+     "videoId": "fTkogCOWa-4",
+     "videoTitle": "ጌታዬ ከሰጠኝ"
+    }
    },
    "category": "other"
   },
@@ -5483,9 +6157,21 @@
     "pages": "99",
     "images": [
      "037"
-    ]
+    ],
+    "youtube": {
+     "confidence": "high",
+     "evidence": "Title + the book's named singer in video title.",
+     "checked": "2026-12-02",
+     "method": "Web search of public YouTube titles (2026-12-02). Audio was not heard and descriptions could not be opened; high = title plus an opening lyric line or the book-named singer in the video title, medium = title only or a spelling/singer doubt.",
+     "videoId": "mxRuy9CafVM",
+     "videoTitle": "ኢትዮጵያዊው ጻድቅ| ሊቀ መዘምራን ቴዎድሮስ ዮሴፍ"
+    }
    },
-   "category": "other"
+   "category": "other",
+   "youtube": {
+    "url": "https://www.youtube.com/watch?v=mxRuy9CafVM",
+    "channel": null
+   }
   },
   {
    "id": "rec-41",
@@ -5526,7 +6212,13 @@
     "pages": "99",
     "images": [
      "037"
-    ]
+    ],
+    "youtube": {
+     "confidence": "none",
+     "evidence": "No video found with this title and singer.",
+     "checked": "2026-12-02",
+     "method": "Web search of public YouTube titles (2026-12-02). Audio was not heard and descriptions could not be opened; high = title plus an opening lyric line or the book-named singer in the video title, medium = title only or a spelling/singer doubt."
+    }
    },
    "category": "praise"
   },
@@ -5569,7 +6261,15 @@
     "pages": "99",
     "images": [
      "037"
-    ]
+    ],
+    "youtube": {
+     "confidence": "medium",
+     "evidence": "Title matches; the book's singer (ተስፋዬ ኢዱ) not shown, and another singer also has a song with this title.",
+     "checked": "2026-12-02",
+     "method": "Web search of public YouTube titles (2026-12-02). Audio was not heard and descriptions could not be opened; high = title plus an opening lyric line or the book-named singer in the video title, medium = title only or a spelling/singer doubt.",
+     "videoId": "ViJ5FmuosQU",
+     "videoTitle": "Eyalefe New Zemene ... እያለፈ ነው ዘመኔ ትዛዙን ሳልፈፅም ወየው ለኔ"
+    }
    },
    "category": "other"
   },
@@ -5613,9 +6313,21 @@
     "images": [
      "065",
      "067"
-    ]
+    ],
+    "youtube": {
+     "confidence": "high",
+     "evidence": "Title + the book's named singer in video title.",
+     "checked": "2026-12-02",
+     "method": "Web search of public YouTube titles (2026-12-02). Audio was not heard and descriptions could not be opened; high = title plus an opening lyric line or the book-named singer in the video title, medium = title only or a spelling/singer doubt.",
+     "videoId": "i6_5T5Ge7a4",
+     "videoTitle": "ምሬሃለው በለኝ| \"Merehalew Belegn\" ሊቀ መዘምራን ቴዎድሮስ ዮሴፍ"
+    }
    },
-   "category": "other"
+   "category": "other",
+   "youtube": {
+    "url": "https://www.youtube.com/watch?v=i6_5T5Ge7a4",
+    "channel": null
+   }
   },
   {
    "id": "rec-44",
@@ -5657,7 +6369,13 @@
     "images": [
      "065",
      "067"
-    ]
+    ],
+    "youtube": {
+     "confidence": "none",
+     "evidence": "No video found with this title and singer.",
+     "checked": "2026-12-02",
+     "method": "Web search of public YouTube titles (2026-12-02). Audio was not heard and descriptions could not be opened; high = title plus an opening lyric line or the book-named singer in the video title, medium = title only or a spelling/singer doubt."
+    }
    },
    "category": "other"
   },
@@ -5701,7 +6419,15 @@
     "images": [
      "065",
      "067"
-    ]
+    ],
+    "youtube": {
+     "confidence": "medium",
+     "evidence": "Title only; singer not shown.",
+     "checked": "2026-12-02",
+     "method": "Web search of public YouTube titles (2026-12-02). Audio was not heard and descriptions could not be opened; high = title plus an opening lyric line or the book-named singer in the video title, medium = title only or a spelling/singer doubt.",
+     "videoId": "k6HLx8zygM0",
+     "videoTitle": "የደማስቆ ምርኮኛ ነኝ"
+    }
    },
    "category": "other"
   },
@@ -5745,9 +6471,21 @@
     "images": [
      "065",
      "067"
-    ]
+    ],
+    "youtube": {
+     "confidence": "high",
+     "evidence": "Title + the book's named singer in video title.",
+     "checked": "2026-12-02",
+     "method": "Web search of public YouTube titles (2026-12-02). Audio was not heard and descriptions could not be opened; high = title plus an opening lyric line or the book-named singer in the video title, medium = title only or a spelling/singer doubt.",
+     "videoId": "iX5kFd5rzPc",
+     "videoTitle": "እረድተሃልና ባህራንን ሚካኤል • ቀሲስ ምንዳዬ ብርሃኑ"
+    }
    },
-   "category": "other"
+   "category": "other",
+   "youtube": {
+    "url": "https://www.youtube.com/watch?v=iX5kFd5rzPc",
+    "channel": null
+   }
   },
   {
    "id": "rec-47",
@@ -5789,7 +6527,13 @@
     "images": [
      "065",
      "067"
-    ]
+    ],
+    "youtube": {
+     "confidence": "none",
+     "evidence": "No video found with this title and singer.",
+     "checked": "2026-12-02",
+     "method": "Web search of public YouTube titles (2026-12-02). Audio was not heard and descriptions could not be opened; high = title plus an opening lyric line or the book-named singer in the video title, medium = title only or a spelling/singer doubt."
+    }
    },
    "category": "other"
   },
@@ -5833,7 +6577,13 @@
     "images": [
      "065",
      "067"
-    ]
+    ],
+    "youtube": {
+     "confidence": "none",
+     "evidence": "No video found with this title and singer.",
+     "checked": "2026-12-02",
+     "method": "Web search of public YouTube titles (2026-12-02). Audio was not heard and descriptions could not be opened; high = title plus an opening lyric line or the book-named singer in the video title, medium = title only or a spelling/singer doubt."
+    }
    },
    "category": "mary"
   },
@@ -5877,7 +6627,13 @@
     "images": [
      "065",
      "067"
-    ]
+    ],
+    "youtube": {
+     "confidence": "none",
+     "evidence": "No video found with this title and singer.",
+     "checked": "2026-12-02",
+     "method": "Web search of public YouTube titles (2026-12-02). Audio was not heard and descriptions could not be opened; high = title plus an opening lyric line or the book-named singer in the video title, medium = title only or a spelling/singer doubt."
+    }
    },
    "category": "other"
   },
@@ -5921,7 +6677,13 @@
     "images": [
      "065",
      "067"
-    ]
+    ],
+    "youtube": {
+     "confidence": "none",
+     "evidence": "No video found with this title and singer.",
+     "checked": "2026-12-02",
+     "method": "Web search of public YouTube titles (2026-12-02). Audio was not heard and descriptions could not be opened; high = title plus an opening lyric line or the book-named singer in the video title, medium = title only or a spelling/singer doubt."
+    }
    },
    "category": "other"
   },
@@ -5965,9 +6727,21 @@
     "images": [
      "065",
      "067"
-    ]
+    ],
+    "youtube": {
+     "confidence": "high",
+     "evidence": "Title + the book's named singer in video title.",
+     "checked": "2026-12-02",
+     "method": "Web search of public YouTube titles (2026-12-02). Audio was not heard and descriptions could not be opened; high = title plus an opening lyric line or the book-named singer in the video title, medium = title only or a spelling/singer doubt.",
+     "videoId": "q-p9no7Y_g4",
+     "videoTitle": "በባእድ ሀገር አመልክሀለው +++ ቀሲስ ዳዊት ፋንታዬ/Zemari Kesis Dawit Fataye"
+    }
    },
-   "category": "other"
+   "category": "other",
+   "youtube": {
+    "url": "https://www.youtube.com/watch?v=q-p9no7Y_g4",
+    "channel": null
+   }
   },
   {
    "id": "rec-52",
@@ -6009,7 +6783,13 @@
     "images": [
      "065",
      "067"
-    ]
+    ],
+    "youtube": {
+     "confidence": "none",
+     "evidence": "No video found with this title and singer.",
+     "checked": "2026-12-02",
+     "method": "Web search of public YouTube titles (2026-12-02). Audio was not heard and descriptions could not be opened; high = title plus an opening lyric line or the book-named singer in the video title, medium = title only or a spelling/singer doubt."
+    }
    },
    "category": "other"
   },
@@ -6053,7 +6833,13 @@
     "images": [
      "065",
      "067"
-    ]
+    ],
+    "youtube": {
+     "confidence": "none",
+     "evidence": "No video found with this title and singer.",
+     "checked": "2026-12-02",
+     "method": "Web search of public YouTube titles (2026-12-02). Audio was not heard and descriptions could not be opened; high = title plus an opening lyric line or the book-named singer in the video title, medium = title only or a spelling/singer doubt."
+    }
    },
    "category": "other"
   },
@@ -6097,7 +6883,13 @@
     "images": [
      "065",
      "067"
-    ]
+    ],
+    "youtube": {
+     "confidence": "none",
+     "evidence": "No video found with this title and singer.",
+     "checked": "2026-12-02",
+     "method": "Web search of public YouTube titles (2026-12-02). Audio was not heard and descriptions could not be opened; high = title plus an opening lyric line or the book-named singer in the video title, medium = title only or a spelling/singer doubt."
+    }
    },
    "category": "mary"
   },
@@ -6141,7 +6933,13 @@
     "images": [
      "065",
      "067"
-    ]
+    ],
+    "youtube": {
+     "confidence": "none",
+     "evidence": "No video found with this title.",
+     "checked": "2026-12-02",
+     "method": "Web search of public YouTube titles (2026-12-02). Audio was not heard and descriptions could not be opened; high = title plus an opening lyric line or the book-named singer in the video title, medium = title only or a spelling/singer doubt."
+    }
    },
    "category": "other"
   },
@@ -6185,7 +6983,15 @@
     "images": [
      "065",
      "067"
-    ]
+    ],
+    "youtube": {
+     "confidence": "medium",
+     "evidence": "Title only (the book names no singer). A krar lesson video (gcMJP6OoK-Y) also uses this title but in Ambassel minor, while the book lists Ambassel.",
+     "checked": "2026-12-02",
+     "method": "Web search of public YouTube titles (2026-12-02). Audio was not heard and descriptions could not be opened; high = title plus an opening lyric line or the book-named singer in the video title, medium = title only or a spelling/singer doubt.",
+     "videoId": "pT-x8hVbngg",
+     "videoTitle": "አንቺን የያዘ ሰው ዘማሪት ፀዳለ ጎበዜ"
+    }
    },
    "category": "other"
   },
@@ -6229,7 +7035,13 @@
     "images": [
      "065",
      "067"
-    ]
+    ],
+    "youtube": {
+     "confidence": "none",
+     "evidence": "No video found with this title.",
+     "checked": "2026-12-02",
+     "method": "Web search of public YouTube titles (2026-12-02). Audio was not heard and descriptions could not be opened; high = title plus an opening lyric line or the book-named singer in the video title, medium = title only or a spelling/singer doubt."
+    }
    },
    "category": "other"
   }

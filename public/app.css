@@ -743,3 +743,7 @@ dialog::backdrop { background: #172a20a8; }
 .category-tag:hover, .category-tag:focus-visible { border-color: var(--green); }
 .lyrics-only-note { margin: 0 0 10px; }
 .lyric-section.translation { opacity: .85; font-size: .95em; }
+.study-link { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 0 0 14px; font-size: .86rem; }
+.study-link .listen-link { display: inline-flex; align-items: center; gap: 5px; min-height: 36px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--bronze); font-weight: 800; text-decoration: none; }
+.study-link .listen-link:hover, .study-link .listen-link:focus-visible { border-color: var(--bronze); }
+.study-link .quiet { flex: 1 1 220px; min-width: 0; }

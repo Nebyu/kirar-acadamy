@@ -198,6 +198,17 @@ function practiceRow(prefs, tools) {
       </div>`;
 }
 
+// A plain outbound link to a reference recording (no embed, no API). Offline it simply does not open.
+// Only matches marked high-confidence get entry.youtube; the confidence itself stays in entry.internal.
+function studyLink(entry) {
+  const url = entry.youtube?.url;
+  if (!url || !/^https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11}$/.test(url)) return '';
+  const { icon, safe } = ui;
+  const channel = entry.youtube.channel ? ` · ${safe(entry.youtube.channel)}` : '';
+  return `<p class="study-link"><a class="listen-link" href="${url}" target="_blank" rel="noopener noreferrer">${icon('play', 15)} Listen <span lang="am">· ያዳምጡ</span></a>
+    <span class="quiet">Reference recording on YouTube${channel}. Opens in a new tab and needs internet; the singer’s version may differ from the book’s notation.</span></p>`;
+}
+
 export function songView(entry) {
   const { am, icon, safe } = ui;
   const qenet = qenetOf(entry.qenet);
@@ -213,15 +224,16 @@ export function songView(entry) {
   const issues = entry.verification?.issues?.length && entry.collection !== 'recommended' && entry.collection !== 'lyrics-only'
     ? `<p class="review-note">${entry.lyricsStatus !== 'complete' ? 'Lyrics pending: ' : 'Note: '}${safe(entry.verification.issues.join(' '))}</p>` : '';
   const recording = entry.recording || entry.video ? `<section class="panel padded source-player"><p class="eyebrow">LISTEN</p><p class="quiet">${safe(entry.recordingCredit || '')}${entry.recordingNote ? ` · ${safe(entry.recordingNote)}` : ''}</p>${entry.recording ? `<audio controls preload="none" src="${entry.recording}"></audio>` : `<div class="actions" id="video-player"><button class="button button-outline" type="button" data-action="load-video" data-id="${entry.id}">${icon('play', 16)} Load video</button></div>`}</section>` : '';
+  const study = studyLink(entry);
   if (!entry.notation?.length) {
     if (entry.lyrics?.length) {
       const proof = entry.lyricsStatus === 'unproofread' ? ' These words are not yet proofread against a printed copy; spelling may differ.' : '';
-      return `${head}<p class="quiet lyrics-only-note">Lyrics only: no verified qenet or notation, so there is no melody playback.${proof}</p>
+      return `${head}${study}<p class="quiet lyrics-only-note">Lyrics only: no verified qenet or notation, so there is no melody playback.${proof}</p>
         <section class="panel padded study-panel"><p class="eyebrow">${entry.language === 'gez' ? 'GE’EZ' : entry.language === 'om' ? 'AFAAN OROMO' : 'AMHARIC'} LYRICS</p>${lyricsMarkup(entry)}</section>${recording}`;
     }
-    return `${head}<section class="panel padded"><p>${entry.collection === 'recommended' ? 'The textbook recommends this mezmur for practice in this qenet but prints no lyrics or notation for it. It will be filled in once a verified source is added.' : 'This recording is kept from the previous library. Its qenet, lyrics and notation are not verified, so there is no melody playback.'}</p></section>${recording}`;
+    return `${head}${study}<section class="panel padded"><p>${entry.collection === 'recommended' ? 'The textbook recommends this mezmur for practice in this qenet but prints no lyrics or notation for it. It will be filled in once a verified source is added.' : 'This recording is kept from the previous library. Its qenet, lyrics and notation are not verified, so there is no melody playback.'}</p></section>${recording}`;
   }
-  return `${head}${issues}
+  return `${head}${issues}${study}
     <div class="player" id="player" role="group" aria-label="Melody player">
       <div class="player-main">
         <button type="button" class="play-button" data-action="melody-toggle" aria-label="${player.playing ? 'Pause' : 'Play'}">${icon(player.playing ? 'pause' : 'play', 20)}</button>

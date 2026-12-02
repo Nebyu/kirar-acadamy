@@ -70,7 +70,7 @@ Every song takes its tuning from the qenet section it is printed in. No tuning w
 | # | Qenet | Notated songs | Complete lyrics | Complete notation | Fully verified | Recommended titles (no notation) |
 |---|---|---|---|---|---|---|
 | 1 | ትዝታ ማዠር | 5 | 4 | 5 | 4 | 14 |
-| 2 | ስለቸርነትህ | 5 | 1 | 4 | 1 | 17 |
+| 2 | ስለቸርነትህ | 5 | 2 | 4 | 2 | 17 |
 | 3 | ባቲ ማዠር | 4 | 4 | 4 | 4 | 0 |
 | 4 | አምባሰል | 5 | 5 | 5 | 5 | 15 |
 | 5 | ትዝታ ማይነር | 3 | 2 | 3 | 2 | 5 |
@@ -79,9 +79,13 @@ Every song takes its tuning from the qenet section it is printed in. No tuning w
 | 8 | አምባሰል (Mixolydian) | 3 | 3 | 3 | 3 | 0 |
 | 9 | ባቲ ማይነር | 3 | 2 | 3 | 2 | 0 |
 | 10 | ባቲ (Lydian) | 1 | 1 | 1 | 1 | 0 |
-| | **Total** | **34** | **26** | **33** | **25** | **57** |
+| | **Total** | **34** | **27** | **33** | **26** | **57** |
 
-**Lyrics-only collection (3).** These are carried over from the earlier app and link to church archive recordings. They are not in the textbook, so their qenet is not verified and no lyrics are transcribed: ስብሐት ለእግዚአብሔር, አምላክ መድኃኔ ዓለም and አቤቱ ፈጣሪያችን.
+**Lyrics-only collection (926).** Words only, with no qenet, tuning or notation, so there is no melody playback:
+
+- 3 church archive recordings carried over from the earlier app, with no lyrics transcribed: ስብሐት ለእግዚአብሔር, አምላክ መድኃኔ ዓለም and አቤቱ ፈጣሪያችን.
+- 1 song from Nebyu's own notebook, እንደ ኤልሳቤጥ, in his wording.
+- 922 songs from an uploaded Sunday school hymn collection (2 December 2026), converted from old Amharic typing fonts and marked "Not yet proofread". 124 duplicates were held back. See section 4b.
 
 **Recommended titles (57).** These are the titles the book lists as extra mezmurs for a qenet, with composers. The book prints no lyrics or notation for them, and none were invented.
 
@@ -92,13 +96,12 @@ Every song takes its tuning from the qenet section it is printed in. No tuning w
 
 ## 4. Unresolved content
 
-These are kept in the **Lyrics pending** collection in the app (`collection: "pending"` in the JSON). Their notation and tuning are verified, but some lyric words are hidden in the book's binding or unreadable in every photo of the page. The gaps are shown as […] and were not filled in.
+There are 7, kept in the **Lyrics pending** collection in the app (`collection: "pending"` in the JSON). Their notation and tuning are verified, but some lyric words are hidden in the book's binding or unreadable in every photo of the page. The gaps are shown as […] and were not filled in.
 
 | Song | Qenet | Gap |
 |---|---|---|
 | የዓለምን በደል | Tizita Major | First word(s) of 7 lyric lines on p.59 are in the binding in both photos. The first line's hidden "የዓ" was taken from the printed title. |
 | ስለ ቸርነትህ | ስለቸርነትህ | 1 word unreadable. Only the chorus is notated. |
-| ወምድርኒ | ስለቸርነትህ | First word of lyric line 2 is unclear (ተኃ?ባ). |
 | የኛ ጌታ | ስለቸርነትህ | The binding hides the start of notation lines 2–3 and of the chorus lines. **This is the one song with partial notation.** |
 | አሁን አድን | ስለቸርነትህ | End of chorus line 2 runs into the binding ("በም…"). |
 | ያለሽ ልዩ ጸጋ | Tizita Minor | 1 word in verse 2 unclear (የወ?ነው). |
@@ -108,6 +111,32 @@ These are kept in the **Lyrics pending** collection in the app (`collection: "pe
 Needs review but stays in the main library: **በድንኳኔ** (Dorian). Only one photo of p.98 exists and the print is speckled, so the reading of "ልጮኻል" in chorus line 4 is uncertain.
 
 **Supplementary sources.** Three web searches were run for the missing words, by title and by first line. They found no reliable published text, so nothing was filled in from outside the book. One clear photo of p.59, p.66–69, p.91–92, p.96–97 and p.110 with the book opened flat would resolve almost all of these.
+
+### 4b. Uploaded lyrics (2 December 2026)
+
+Nebyu uploaded a song from his notebook, two screenshots and a Sunday school hymn collection as a text file.
+
+- **ወምድርኒ completed and moved to the main library.** Hymn book song 627 prints the same two lines. Only the unclear letter was taken from it (ተኃ**ጺ**ባ); the textbook's visible ተኃ and its /2/ were kept. The source is recorded in `internal.lyricsSupplement`.
+- **የዓለምን በደል and የኛ ጌታ not filled.** The hymn book has both songs, but in versions with different wording from the textbook, so they were not used for the hidden words.
+- The other pending songs are not in the uploads.
+- **Screenshots not used.** They are 197×184 pixels and cropped, too small to read without guessing.
+- **Hymn collection.** About three quarters of the file was in the Power Geez and Visual Geez fonts and was converted with the geezorg/geez-lib mapping tables. 922 songs were added, 124 duplicates held back, 79 near-duplicates kept and flagged, and 5 songs have unconvertible characters shown as […]. The chant appendix after song 1099 was not imported. Source details are kept in each entry's `internal` field only.
+
+**Categories.** Every entry has one thematic `category`, from clear words in its title and lyrics, with the hymn book's section as the tie-breaker. Songs with lyrics or notation in each:
+
+| Category | Songs |
+|---|---|
+| ቅድስት ድንግል ማርያም · Saint Mary | 231 |
+| ክርስቶስ መድኃኔዓለም · Christ | 67 |
+| መስቀል · The Cross | 54 |
+| በዓላት · Feasts | 132 |
+| መላእክትና ቅዱሳን · Angels & saints | 126 |
+| ጾም፣ ንስሓና ጸሎት · Fasting, repentance & prayer | 107 |
+| ምስጋና · Praise | 94 |
+| ቤተ ክርስቲያንና ሃይማኖት · Church & faith | 33 |
+| ሠርግ · Wedding | 70 |
+| የሕፃናት · Children | 38 |
+| ሌሎች · Other | 8 |
 
 **Assumptions to know about**
 
@@ -128,7 +157,9 @@ Needs review but stays in the main library: **በድንኳኔ** (Dorian). Only o
 | Melody unit tests: `/2/` repeats, ×2 brackets, underline holds, Amharic syllables display-only, pitches from qenet, string 1/6 octave choice, all 34 songs parse (3,871 notes in range) | 7/7 passed |
 | App end-to-end, desktop and phone | 64/64 passed |
 | Audio lifecycle, phone viewport with touch | 8/8 passed |
-| Standalone library HTML opened from a local file, desktop and phone | 20/20 passed |
+| Standalone library HTML opened from a local file, desktop and phone (2 Dec: now includes category chips, the lyrics-only collection and a lyrics-only song) | 24/24 passed |
+| Lyrics-only and categories (`tests/lyrics-categories.cjs`, 2 Dec), desktop and phone: category chips and counts match the data, category filter alone and with the Lyrics-only collection, search by title, lyric phrase and category name, lyrics-only song page (no player, translation shown, not-proofread note, no source details), favorites, ወምድርኒ complete, no horizontal scroll, library and a lyrics-only song open offline | 52/52 passed |
+| Re-run on 2 Dec after the import: app end-to-end 64/64, practice tools 56/56, home page (all passed), audio 8/8, lessons 58/58, melody unit 7/7, tuner unit 19/19, library check | Passed |
 | `node --check` on every module and the service worker | Passed |
 
 **What the end-to-end tests covered**
@@ -142,7 +173,7 @@ Needs review but stays in the main library: **በድንኳኔ** (Dorian). Only o
 - **Melody:** playback starts real notes, the highlight moves along the notation, and pause stops all scheduling. The simplified-rhythm label is visible.
 - **Player controls:** Restart begins at the first note, and the phrase loop stays on the chosen line.
 - **Saved after reload:** tempo (150 BPM), the Piano sound and the favourite.
-- **History and collections:** practice history is recorded; the Lyrics-only (3), Lyrics pending (8) and Favorites collections work.
+- **History and collections:** practice history is recorded; the Lyrics-only, Lyrics pending and Favorites collections work.
 - **Progress:** a routine step saves locally with no server, and the progress page shows mezmur history.
 - **Layout:** no horizontal scrolling at either size.
 - **Offline:** a song opens with the network switched off (service worker).

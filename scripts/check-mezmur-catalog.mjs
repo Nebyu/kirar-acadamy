@@ -22,12 +22,16 @@ for (const qenet of library.qenets) {
 }
 
 const all = [...library.songs, ...library.recommended, ...library.lyricsOnly];
+const categoryIds = new Set((library.categories || []).map((category) => category.id));
+assert.ok(categoryIds.has('other'), 'The library must define categories, including "other".');
 for (const entry of all) {
   assert.match(entry.id, /^[a-z0-9]+(?:-[a-z0-9]+)*$/, `Bad id: ${entry.id}`);
   assert.ok(!ids.has(entry.id), `Duplicate entry: ${entry.id}`);
   ids.add(entry.id);
   assert.ok(entry.title?.trim(), `${entry.id}: title required`);
   assert.ok(Array.isArray(entry.lyrics) && Array.isArray(entry.notation), `${entry.id}: lyrics and notation must be arrays`);
+  assert.ok(categoryIds.has(entry.category), `${entry.id}: unknown category ${entry.category}`);
+  for (const section of entry.lyrics) assert.ok(['chorus', 'verse', 'translation'].includes(section.part) && section.lines.every((line) => typeof line === 'string' && line.trim()), `${entry.id}: bad lyric section`);
   if (entry.qenet) {
     const tuning = tuningById.get(entry.qenet);
     assert.ok(tuning, `${entry.id}: unknown qenet ${entry.qenet}`);

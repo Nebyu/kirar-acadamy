@@ -4,6 +4,8 @@ import { MelodyPlayer, RAMP_STEP, assignPitches, buildEvents, effectiveBpm, pars
 import { playNote, enableSound, soundEvents } from './sound.mjs';
 import { PAUSE_LENGTHS, gapKey, longLines, normalizeLength, pauseLabel, pauseMap, pausesEdited, resetPauses, songPauseKeys, togglePause } from './pauses.mjs';
 import { midiFromHz, startTuner, stopTuner, tunerActive } from './tuner.mjs';
+import { expectedFromEvents } from './evaluate.mjs';
+import { playAlongPanel, stopPlayAlong } from './playalong.mjs';
 import { favorites, mezmurHistory, playerPrefs, recordMezmurPractice, savePlayerPrefs, saveSongPrefs, songPrefs, toggleFavorite } from './store.mjs';
 
 let library = null;
@@ -271,6 +273,7 @@ export function songView(entry) {
         <button type="button" class="play-button" data-action="melody-toggle" aria-label="${player.playing ? 'Pause' : 'Play'}">${icon(player.playing ? 'pause' : 'play', 20)}</button>
         <button type="button" class="button-icon small-icon" data-action="melody-restart" aria-label="Restart">↺</button>
         <button type="button" class="button-icon small-icon tools-toggle${toolsActive(prefs, tools) ? ' active' : ''}" data-action="practice-tools" aria-expanded="${tools.toolsOpen}" aria-controls="practice-row" aria-label="Practice tools: speed and count-in" title="Practice tools: speed and count-in">${ui.icon('gauge', 19)}</button>
+        <button type="button" class="button-icon small-icon eval-toggle${tools.evalOpen ? ' active' : ''}" data-action="eval-open" aria-expanded="${Boolean(tools.evalOpen)}" aria-controls="playalong-wrap" aria-label="Score my playing" title="Score my playing: the app listens and grades you">${ui.icon('wave', 19)}</button>
         <label class="tempo"><span>Tempo <output id="bpm-out">${prefs.bpm}</output> BPM<span id="speed-out">${speedText()}</span></span><input id="bpm" type="range" min="30" max="180" step="1" value="${prefs.bpm}" aria-label="Tempo in beats per minute"></label>
       </div>
       <div class="player-rows"><div class="player-options">
@@ -285,10 +288,62 @@ export function songView(entry) {
       <p class="rhythm-note"><strong>Simplified practice rhythm.</strong> The book gives no note lengths: one pulse per number, underlined endings held, repeat marks followed, pauses where marked.</p>
       <p class="player-status quiet" id="player-status" aria-live="polite">Press play to hear the melody in this song’s tuning.</p>
     </div>
+    <div id="playalong-wrap"${tools.evalOpen ? '' : ' hidden'}>${playAlongPanel(songPlayAlong(entry))}</div>
     <div class="study-grid">
       <section class="panel study-panel" id="score-panel"><p class="eyebrow">KRAR NOTATION · STRINGS 1–6</p>${notationMarkup(entry)}${pauseTools(entry)}</section>
       <section class="panel study-panel"><p class="eyebrow">${entry.language === 'gez' ? 'GE’EZ' : 'AMHARIC'} LYRICS</p>${lyricsMarkup(entry)}</section>
     </div>${recording}`;
+}
+
+// Play-along check for a notated song: the whole song or one printed line, at the
+// practice tempo, graded against the same notes the melody player plays. Notes are
+// marked on the score itself.
+let evalEvents = [];
+const songEvalPart = {};
+function songPlayAlong(entry) {
+  const lines = [...new Set(player.events.map((event) => event.line))];
+  const looping = player.range ? player.events[player.range[0]]?.line : undefined;
+  return {
+    key: `mezmur:${entry.id}`,
+    noun: 'the melody (or the chosen line)',
+    clickLabel: 'Tick on every note',
+    strip: false,
+    follow: true,
+    parts: [{ id: 'all', name: 'Whole song' }, ...lines.map((line) => ({ id: `line-${line}`, name: `Line ${line + 1}` }))],
+    part: songEvalPart[entry.id] || (looping !== undefined ? `line-${looping}` : 'all'),
+    get goal() { return songPrefs(entry.id).bpm; },
+    build(part) {
+      songEvalPart[entry.id] = part;
+      const line = /^line-(\d+)$/.exec(part);
+      const range = line ? lineRange(Number(line[1])) : null;
+      evalEvents = range ? player.events.slice(range[0], range[1]) : player.events;
+      const prefs = songPrefs(entry.id);
+      const bpm = effectiveBpm(prefs.bpm, player.speed);
+      const base = (prefs.octave + 1) * 12 + (entry.tuning.rootPitchClass || 0) + (prefs.transpose || 0);
+      const stringMidis = entry.tuning.offsets.map((offset) => base + offset);
+      const names = prefs.transpose ? qenetLetters({ ...entry.tuning, id: entry.qenet }, base) : entry.tuning.letters;
+      return { expected: expectedFromEvents(evalEvents, { bpm }), bpm, part, stringMidis, names, range: [Math.min(...stringMidis) - 14, Math.max(...stringMidis) + 14], clickTimes: (plan) => plan.notes.map((note) => note.time) };
+    },
+    noteElements(index) {
+      const event = evalEvents[index];
+      const element = event && document.querySelector(`[data-n="${event.line}-${event.token}-${event.digit}"]`);
+      return element ? [element] : [];
+    },
+    setTempo(bpm) {
+      const prefs = songPrefs(entry.id);
+      const speed = Math.min(1, Math.round((bpm / prefs.bpm) * 100) / 100);
+      saveSongPrefs(entry.id, { speed });
+      player.speed = speed;
+      const select = document.getElementById('melody-speed');
+      if (select) {
+        if (![...select.options].some((option) => Number(option.value) === speed)) select.add(new Option(speed === 1 ? 'Full' : percent(speed), speed));
+        select.value = String(speed);
+      }
+      refreshSpeed();
+      setStatus(`Practice speed set to ${speed === 1 ? 'full tempo' : percent(speed)} (${effectiveBpm(prefs.bpm, speed)} BPM).`);
+    },
+    beforeStart() { if (player.playing) player.pause(); stopRecording(); },
+  };
 }
 
 // ---- player wiring ----
@@ -356,6 +411,7 @@ export function enterSong(entry) {
 export function leaveSong() {
   stopListening();
   stopRecording();
+  if (activeSong) stopPlayAlong();
   clearTake();
   if (player.playing) logPractice();
   player.stop();
@@ -522,6 +578,15 @@ export function handleAction(action, id, button) {
   if (action === 'melody-restart') { resetSpeed(); player.restart(); if (listenWanted()) startListening(); return true; }
   if (action === 'record-take') { toggleRecording(); return true; }
   if (action === 'discard-take') { clearTake(); refreshRecordUi(); return true; }
+  if (action === 'eval-open') {
+    const open = button.getAttribute('aria-expanded') !== 'true';
+    button.setAttribute('aria-expanded', open);
+    button.classList.toggle('active', open);
+    document.getElementById('playalong-wrap').hidden = !open;
+    savePlayerPrefs({ evalOpen: open });
+    if (open) { player.pause(); stopListening(); document.getElementById('playalong')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } else stopPlayAlong();
+    return true;
+  }
   if (action === 'practice-tools') {
     const open = button.getAttribute('aria-expanded') !== 'true';
     button.setAttribute('aria-expanded', open);

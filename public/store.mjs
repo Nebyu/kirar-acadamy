@@ -12,6 +12,7 @@ const keys = {
   lessonMarks: 'krar-academy:v3:lesson-marks',
   visits: 'krar-academy:v3:last-visits',
   pauses: 'krar-academy:v3:pauses',
+  evaluations: 'krar-academy:v3:evaluations',
 };
 
 function read(key, fallback) {
@@ -133,4 +134,16 @@ export function lastVisits() {
 export function recordVisit(kind, id) {
   if (!id) return;
   write(keys.visits, { ...lastVisits(), [kind]: { id, at: new Date().toISOString() } });
+}
+
+// Play-along check results per lesson or mezmur (newest first, up to 30 each):
+// { at, mode: 'timed' | 'wait', bpm, part, pass, scores: { accuracy, timing?, fluency } }.
+export function evaluations(key) {
+  const list = read(keys.evaluations, {})[key];
+  return Array.isArray(list) ? list.filter((item) => item && item.scores && Number.isFinite(item.bpm)) : [];
+}
+export function saveEvaluation(key, attempt) {
+  const all = read(keys.evaluations, {});
+  all[key] = [attempt, ...(Array.isArray(all[key]) ? all[key] : [])].slice(0, 30);
+  return write(keys.evaluations, all);
 }

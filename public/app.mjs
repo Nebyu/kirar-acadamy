@@ -3,6 +3,8 @@ import { enableSound, frequency, noteName, noteNames, pitchClass, playClick, pla
 import { lessonLines, lessonMove } from './lesson-links.mjs';
 import { centsZone, midiFromHz, nearestString, startTuner, stopTuner, tunerActive } from './tuner.mjs';
 import { armLine, enterSong, findEntry, libraryData, libraryState, handleAction as mezmurAction, handleChange as mezmurChange, handleInput as mezmurInput, historyMarkup, initMezmur, keyboard as mezmurKeyboard, leaveSong, libraryView, loadLibrary, songView, stopMelody } from './mezmur.mjs';
+import { expectedFromPattern } from './evaluate.mjs';
+import { initPlayAlong, playAlongAction, playAlongChange, playAlongPanel, refreshPlayAlong, stopPlayAlong } from './playalong.mjs';
 import { lastVisits, lessonMarks, loadEntries, mergeEntries, mezmurHistory, mezmurPracticeDays, recordVisit, saveEntries, saveLessonMarks, storageAvailable } from './store.mjs';
 
 const icons = {
@@ -45,7 +47,7 @@ const timestamp = () => Date.now();
 const routes = [
   ['home', 'Home', 'home'], ['lessons', 'Lessons', 'book'], ['tuning', 'Tuning', 'sliders'], ['mezmur', 'Mezmur', 'music'], ['progress', 'Progress', 'chart'],
 ];
-const soundActions = new Set(['tuner-toggle', 'test-sound', 'play-scale', 'play-exercise', 'play-variation', 'check-new', 'check-repeat', 'string-note', 'piano-note', 'ear-new', 'ear-repeat']);
+const soundActions = new Set(['eval-start', 'eval-wait', 'eval-calibrate', 'tuner-toggle', 'test-sound', 'play-scale', 'play-exercise', 'play-variation', 'check-new', 'check-repeat', 'string-note', 'piano-note', 'ear-new', 'ear-repeat']);
 
 let current = ['home', ''];
 let entries = [];
@@ -432,8 +434,43 @@ function lessonDetail(lesson) {
     <div class="actions"><button class="button button-primary" type="button" data-action="play-exercise" data-id="${lesson.id}">${icon('play', 16)} ${lesson.variations ? 'Play all variations' : 'Play exercise'}</button><button class="button button-icon" type="button" aria-label="Stop playback" data-action="stop">${icon('stop', 17)}</button></div>
     ${tempoGoal(lesson, marks)}
     ${lesson.id === 'ear-training' ? textLink('Open the ear quiz', '#tuning/ear') : ['mezmur-phrasing', 'accompaniment'].includes(lesson.id) ? textLink('Open the mezmur library', '#mezmur') : ''}</section></div>
+    ${lessonPlayAlong(lesson)}
     <div class="detail-grid lesson-extras">${lessonCheck(lesson, marks)}${lessonMezmur(lesson)}</div>`;
 }
+
+// Play-along check (playalong.mjs): the learner plays the exercise on a real krar and
+// the microphone grades it against these expected notes, in the lesson's tuning and key.
+function lessonPlayAlong(lesson) {
+  const parts = lesson.variations ? [{ id: 'all', name: 'All variations' }, ...lesson.variations.map((variation, index) => ({ id: String(index), name: `${String(index + 1).padStart(2, '0')} · ${variation.name}` }))] : null;
+  return playAlongPanel({
+    key: `lesson:${lesson.id}`,
+    noun: lesson.variations ? 'the variations' : 'the exercise',
+    parts,
+    part: lessonEvalPart[lesson.id] || 'all',
+    goal: goalFor(lesson),
+    build(part) {
+      lessonEvalPart[lesson.id] = part;
+      // While the page is being built, the tempo fields on screen may belong to another page.
+      const live = byId('playalong')?.dataset.key === `lesson:${lesson.id}`;
+      const tempo = (live && Number(byId('tempo')?.value)) || lessonMarks(lesson.id).tempo || lesson.bpm;
+      const subdivision = (live && Number(byId('subdivision')?.value)) || 1;
+      const pattern = lesson.variations ? (part !== 'all' && lesson.variations[Number(part)] ? lesson.variations[Number(part)].pattern : lesson.variations.map((variation) => variation.pattern).join(' ')) : lesson.pattern;
+      const stringMidis = pitches();
+      const expected = expectedFromPattern(pattern, { bpm: tempo, subdivision, stringMidis });
+      return { expected, bpm: tempo * subdivision, part, stringMidis, names: stringNames(), range: [Math.min(...stringMidis) - 14, Math.max(...stringMidis) + 14], clickTimes: (plan) => Array.from({ length: Math.ceil(plan.length / plan.beat - 1e-6) }, (_, index) => index * plan.beat) };
+    },
+    setTempo(bpm) {
+      const subdivision = Number(byId('subdivision')?.value) || 1;
+      const value = Math.max(40, Math.min(180, Math.round(bpm / subdivision)));
+      const tempo = byId('tempo');
+      if (tempo) tempo.value = value;
+      saveLessonMarks(lesson.id, { tempo: value });
+      notify(`Tempo set to ${value} BPM.`);
+    },
+    beforeStart() { stopSequence(); stopMelody(); if (tunerActive()) stopTuner(); },
+  });
+}
+const lessonEvalPart = {};
 
 // Tempo goal: the exercise counts toward it only when it plays through to the end.
 const goalFor = (lesson) => Math.min(140, lesson.bpm + 20);
@@ -712,6 +749,7 @@ function render(preserveFocus = false) {
     if (entry && line) armLine(Number(line[1]) - 1);
   } else view.innerHTML = home();
   if (page !== 'mezmur') leaveSong();
+  if (!view.querySelector('#playalong')) stopPlayAlong();
 
   if (active?.id) byId(active.id)?.focus({ preventScroll: true });
   else if (active?.dataset.action) [...view.querySelectorAll('[data-action]')].find((item) => item.dataset.action === active.dataset.action && item.dataset.id === active.dataset.id)?.focus({ preventScroll: true });
@@ -955,8 +993,9 @@ document.addEventListener('click', async (event) => {
     notify(done ? isStep && todaySteps().size === routine.length ? 'Your daily practice is complete.' : 'Progress saved.' : 'Completion removed.');
   } else if (action === 'level') { level = id; render(true); }
   else if (action === 'recap-tuning') { const tuning = tunings.find((item) => item.id === id); tuningId = id; key = tuning.root; quizTarget = null; quizMessage = ''; stopSequence(); render(true); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  else if (action.startsWith('eval-') && action !== 'eval-open') playAlongAction(action, id);
   else if (action === 'retry-library') loadLibrary(() => { if (current[0] === 'mezmur') render(); });
-  else if (['mezmur-collection', 'mezmur-category', 'clear-search', 'toggle-favorite', 'melody-toggle', 'melody-restart', 'loop-line', 'song-string', 'practice-tools', 'record-take', 'discard-take', 'melody-continue', 'edit-pauses', 'toggle-pause', 'reset-pauses'].includes(action)) {
+  else if (['mezmur-collection', 'mezmur-category', 'clear-search', 'toggle-favorite', 'melody-toggle', 'melody-restart', 'loop-line', 'song-string', 'practice-tools', 'record-take', 'discard-take', 'melody-continue', 'edit-pauses', 'toggle-pause', 'reset-pauses', 'eval-open'].includes(action)) {
     if (['melody-toggle', 'melody-restart', 'song-string', 'loop-line'].includes(action)) stopSequence();
     const result = mezmurAction(action, id, button);
     if (result === 'render') { render(true); if (action === 'clear-search') byId('song-search')?.focus(); }
@@ -1050,6 +1089,7 @@ document.addEventListener('change', (event) => {
     clickMuted = !event.target.checked;
     updateClickLevel();
   }
+  if (playAlongChange(event.target)) return;
   if (mezmurChange(event.target)) return;
   if (event.target.dataset?.variation && current[0] === 'lessons') {
     const lesson = lessons.find((item) => item.id === current[1]);
@@ -1062,7 +1102,8 @@ document.addEventListener('change', (event) => {
     if (count) count.textContent = `${variations.length} of ${lesson.variations.length} variations clean${variations.length === lesson.variations.length ? '. Mark the lesson complete when you are ready.' : ''}`;
     return;
   }
-  if (id === 'tempo' && current[0] === 'lessons' && Number(value) >= 40 && Number(value) <= 180) { saveLessonMarks(current[1], { tempo: Number(value) }); return; }
+  if (id === 'tempo' && current[0] === 'lessons' && Number(value) >= 40 && Number(value) <= 180) { saveLessonMarks(current[1], { tempo: Number(value) }); refreshPlayAlong(); return; }
+  if (id === 'subdivision' && current[0] === 'lessons') { refreshPlayAlong(); return; }
   if (!['tuning-select', 'key-select', 'octave-select', 'voice-select'].includes(id)) return;
   if (id === 'tuning-select') { tuningId = value; key = selectedTuning().root; }
   if (id === 'key-select') key = Number(value);
@@ -1107,6 +1148,7 @@ window.addEventListener('keydown', (event) => {
 });
 
 function parkAudio() {
+  stopPlayAlong();
   if (tunerActive()) { stopTuner(); if (current[0] === 'tuning') render(true); }
   const { state, starting } = soundStatus();
   if (state === 'not created' && !starting) return;
@@ -1151,6 +1193,7 @@ byId('install-icon').innerHTML = icon('download');
 byId('close-install').innerHTML = icon('close');
 if (window.matchMedia('(display-mode: standalone)').matches || navigator.standalone) byId('install-button').hidden = true;
 initMezmur({ icon, am, safe, badge, box, heading });
+initPlayAlong({ icon, safe, box });
 requestProgress();
 route(Boolean(location.hash));
 loadLibrary(() => { if (current[0] === 'home' || current[0] === 'mezmur' || current[0] === 'progress' || (current[0] === 'lessons' && current[1])) render(true); });

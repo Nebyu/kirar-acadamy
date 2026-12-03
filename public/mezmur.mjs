@@ -2,6 +2,8 @@
 import { libraryUrl, qenetLetters, tunings } from './catalog.mjs';
 import { MelodyPlayer, RAMP_STEP, assignPitches, buildEvents, effectiveBpm, parseNotation } from './melody.mjs';
 import { playNote, enableSound, soundEvents } from './sound.mjs';
+import { PAUSE_LENGTHS, gapKey, longLines, normalizeLength, pauseLabel, pauseMap, pausesEdited, resetPauses, songPauseKeys, togglePause } from './pauses.mjs';
+import { midiFromHz, startTuner, stopTuner, tunerActive } from './tuner.mjs';
 import { favorites, mezmurHistory, playerPrefs, recordMezmurPractice, savePlayerPrefs, saveSongPrefs, songPrefs, toggleFavorite } from './store.mjs';
 
 let library = null;
@@ -111,14 +113,42 @@ export function libraryView() {
     <div id="song-results">${libraryResults()}</div>`;
 }
 
+// Pause marks sit after a group of string numbers. In edit mode every group gap is a
+// button that adds or removes a pause there.
+let editingPauses = false;
+function pauseMarkup(on, lineIndex, tokenIndex, length) {
+  const key = gapKey(lineIndex, tokenIndex);
+  if (editingPauses) return `<button type="button" class="pause-gap${on ? ' on' : ''}" data-action="toggle-pause" data-id="${key}" aria-pressed="${on}" aria-label="${on ? 'Remove the pause' : 'Add a pause'} after group ${tokenIndex + 1} of line ${lineIndex + 1}"><i aria-hidden="true"></i></button>`;
+  return on ? `<span class="pause-mark${length ? '' : ' off'}" data-pause="${key}" title="${length ? `Pause · ${pauseLabel(length)}` : 'Pause (pauses are off)'}" aria-label="pause"><i aria-hidden="true"></i></span>` : '';
+}
+
 function notationMarkup(song) {
   const parsed = parseNotation(song.notation);
-  return `<div class="score" aria-label="Numbered krar notation">${parsed.map((line, lineIndex) => `<div class="score-line${line.bracket ? ' bracketed' : ''}" data-line="${lineIndex}">
+  const pauses = songPauseKeys(song, parsed);
+  const length = normalizeLength(playerPrefs().pauseLength);
+  return `<div class="score${editingPauses ? ' editing-pauses' : ''}" aria-label="Numbered krar notation">${parsed.map((line, lineIndex) => `<div class="score-line${line.bracket ? ' bracketed' : ''}" data-line="${lineIndex}">
       <button type="button" class="line-loop" data-action="loop-line" data-id="${lineIndex}" aria-label="Repeat line ${lineIndex + 1}" title="Repeat this phrase">↻</button>
       <span class="score-tokens">${line.tokens.map((token, tokenIndex) => token.type === 'notes'
-        ? `<span class="group${token.underlined ? ' underlined' : ''}${token.uncertain ? ' uncertain' : ''}">${token.digits.map((digit, digitIndex) => `<span class="n" data-n="${lineIndex}-${tokenIndex}-${digitIndex}">${digit}</span>`).join('')}</span>`
+        ? `<span class="group${token.underlined ? ' underlined' : ''}${token.uncertain ? ' uncertain' : ''}">${token.digits.map((digit, digitIndex) => `<span class="n" data-n="${lineIndex}-${tokenIndex}-${digitIndex}">${digit}</span>`).join('')}</span>${pauseMarkup(pauses.has(gapKey(lineIndex, tokenIndex)), lineIndex, tokenIndex, length)}`
         : token.type === 'repeat' ? `<span class="mark">/${token.times}/</span>` : `<span class="mark syl${token.underlined ? ' underlined' : ''}">${ui.safe(token.text)}</span>`).join('')}</span>
       ${line.bracket ? `<span class="bracket-mark" title="Repeat bracketed lines">×${line.bracket}</span>` : ''}</div>`).join('')}</div>`;
+}
+
+function pauseTools(song) {
+  if (!editingPauses) return `<div class="pause-tools"><button type="button" class="text-button" data-action="edit-pauses" aria-pressed="false"><span class="pause-glyph" aria-hidden="true"></span> Edit pauses</button>${pausesEdited(song) ? '<span class="quiet">Your pauses</span>' : ''}</div>`;
+  const long = longLines(song);
+  return `<div class="pause-tools editing"><p>Tap a gap between number groups to add or remove a pause. The book prints no phrase marks, so pauses start at each line end and before each repeat mark; move them to where you breathe.</p>
+    ${long.length ? `<p class="pause-flag">${long.map(({ line, notes }) => `Line ${line + 1} (${notes} notes)`).join(', ')} ${long.length === 1 ? 'is' : 'are'} long with no pause inside. ${long.length === 1 ? 'It' : 'Each'} may hold more than one phrase: add a pause where the words break.</p>` : ''}
+    <div class="actions"><button type="button" class="button button-primary small" data-action="edit-pauses" aria-pressed="true">Done</button>${pausesEdited(song) ? '<button type="button" class="button button-outline small" data-action="reset-pauses">Reset to line ends</button>' : ''}</div></div>`;
+}
+
+function refreshScore() {
+  const panel = document.getElementById('score-panel');
+  if (!panel || !activeSong) return;
+  panel.querySelector('.score').outerHTML = notationMarkup(activeSong);
+  panel.querySelector('.pause-tools').outerHTML = pauseTools(activeSong);
+  if (player.range) document.querySelector(`.score-line[data-line="${player.events[player.range[0]]?.line}"]`)?.classList.add('looping');
+  litElement = null;
 }
 
 function lyricsMarkup(entry) {
@@ -186,6 +216,8 @@ async function toggleRecording() {
 const percent = (speed) => `${Math.round(speed * 100)}%`;
 const speedText = () => player.speed < 1 ? ` · ${percent(player.speed)} = ${effectiveBpm(player.bpm, player.speed)}` : '';
 const toolsActive = (prefs, tools) => prefs.speed < 1 || tools.rampUp || tools.countIn > 0;
+const pauseSelect = (tools) => { const length = normalizeLength(tools.pauseLength); return `<label class="pause-label">Pauses <select id="melody-pause" aria-label="Pause length between phrases">${PAUSE_LENGTHS.map((value) => `<option value="${value}"${length === value ? ' selected' : ''}>${pauseLabel(value)}</option>`).join('')}</select></label>`; };
+const listenToggle = (tools) => `<label class="check-label listen-label" title="With Wait for me: continue as soon as the microphone hears you play the next note"${normalizeLength(tools.pauseLength) === 'wait' ? '' : ' hidden'}><input type="checkbox" id="melody-listen"${tools.pauseListen ? ' checked' : ''}> Hear me (mic)</label>`;
 
 function practiceRow(prefs, tools) {
   const options = speeds.includes(prefs.speed) ? speeds : [...speeds, prefs.speed].sort((a, b) => b - a);
@@ -241,18 +273,20 @@ export function songView(entry) {
         <button type="button" class="button-icon small-icon tools-toggle${toolsActive(prefs, tools) ? ' active' : ''}" data-action="practice-tools" aria-expanded="${tools.toolsOpen}" aria-controls="practice-row" aria-label="Practice tools: speed and count-in" title="Practice tools: speed and count-in">${ui.icon('gauge', 19)}</button>
         <label class="tempo"><span>Tempo <output id="bpm-out">${prefs.bpm}</output> BPM<span id="speed-out">${speedText()}</span></span><input id="bpm" type="range" min="30" max="180" step="1" value="${prefs.bpm}" aria-label="Tempo in beats per minute"></label>
       </div>
-      <div class="player-options">
+      <div class="player-rows"><div class="player-options">
         <label>Sound <select id="melody-voice"><option value="krar"${prefs.instrument === 'krar' ? ' selected' : ''}>Krar</option><option value="piano"${prefs.instrument === 'piano' ? ' selected' : ''}>Piano</option></select></label>
         <label>Key <select id="melody-key">${Array.from({ length: 13 }, (_, index) => index - 6).map((step) => `<option value="${step}"${prefs.transpose === step ? ' selected' : ''}>${step > 0 ? '+' : ''}${step || 'Book'}${step ? '' : ''}</option>`).join('')}</select></label>
         <label>Octave <select id="melody-octave">${[3, 4, 5].map((value) => `<option${prefs.octave === value ? ' selected' : ''}>${value}</option>`).join('')}</select></label>
         <label class="check-label"><input type="checkbox" id="melody-loop"${player.loop ? ' checked' : ''}> Loop</label>
       </div>
+      <div class="player-options player-pauses">${pauseSelect(tools)}${listenToggle(tools)}</div></div>
+      <div class="wait-bar" id="wait-bar" hidden><button type="button" class="continue-button" data-action="melody-continue"><span>Continue</span> <small id="wait-next"></small></button></div>
       ${practiceRow(prefs, tools)}
-      <p class="rhythm-note"><strong>Simplified practice rhythm.</strong> The book gives no note lengths: one pulse per number, underlined endings held, repeat marks followed.</p>
+      <p class="rhythm-note"><strong>Simplified practice rhythm.</strong> The book gives no note lengths: one pulse per number, underlined endings held, repeat marks followed, pauses where marked.</p>
       <p class="player-status quiet" id="player-status" aria-live="polite">Press play to hear the melody in this song’s tuning.</p>
     </div>
     <div class="study-grid">
-      <section class="panel study-panel"><p class="eyebrow">KRAR NOTATION · STRINGS 1–6</p>${notationMarkup(entry)}</section>
+      <section class="panel study-panel" id="score-panel"><p class="eyebrow">KRAR NOTATION · STRINGS 1–6</p>${notationMarkup(entry)}${pauseTools(entry)}</section>
       <section class="panel study-panel"><p class="eyebrow">${entry.language === 'gez' ? 'GE’EZ' : 'AMHARIC'} LYRICS</p>${lyricsMarkup(entry)}</section>
     </div>${recording}`;
 }
@@ -263,9 +297,24 @@ function setStatus(text) {
   if (status) status.textContent = text;
 }
 
+const songEvents = (entry) => {
+  const parsed = parseNotation(entry.notation);
+  return assignPitches(buildEvents(parsed, { pauses: pauseMap(entry, normalizeLength(playerPrefs().pauseLength), parsed) }), entry.tuning, songPrefs(entry.id));
+};
+
+// Rebuild the events in place (key, octave or pauses changed), keeping the place.
+function rebuildEvents() {
+  const wasPlaying = player.playing;
+  const position = player.position; const range = player.range;
+  if (wasPlaying) player.pause();
+  player.events = songEvents(activeSong); player.range = range; player.position = position;
+  if (wasPlaying) { player.play(); if (listenWanted()) startListening(); }
+}
+
 function prepare(entry) {
   const prefs = songPrefs(entry.id);
-  const events = assignPitches(buildEvents(parseNotation(entry.notation)), entry.tuning, prefs);
+  editingPauses = false;
+  const events = songEvents(entry);
   player.load(events);
   player.bpm = prefs.bpm;
   player.speed = prefs.speed;
@@ -305,6 +354,7 @@ export function enterSong(entry) {
 }
 
 export function leaveSong() {
+  stopListening();
   stopRecording();
   clearTake();
   if (player.playing) logPractice();
@@ -344,7 +394,61 @@ player.addEventListener('note', (event) => {
     if (rect.top < 80 || rect.bottom > window.innerHeight - 140) litElement.scrollIntoView({ block: 'center', behavior: 'smooth' });
   }
 });
+// ---- "wait for me" ----
+// The optional microphone check: while playback waits, a clear, steady pitch on the
+// next note's pitch class (any octave, within 60 cents) that starts with a fresh
+// pluck (the level jumps above the quietest level heard during the wait) continues
+// playback. Everything stays on the device; nothing is recorded.
+let listening = false;
+const heard = { floor: 1, hits: 0 };
+function startListening() {
+  if (listening || !activeSong) return;
+  listening = true;
+  startTuner(onHeard).catch((error) => {
+    listening = false;
+    setStatus(error?.name === 'NotAllowedError' ? 'Microphone access was blocked, so tap Continue at each pause.' : 'The microphone could not start; tap Continue at each pause.');
+  });
+}
+function stopListening() {
+  if (!listening) return;
+  listening = false;
+  if (tunerActive()) stopTuner();
+}
+function onHeard(reading, level) {
+  const index = player.waitingFor();
+  if (index < 0 || !player.waiting?.announced) { heard.floor = 1; heard.hits = 0; return; }
+  heard.floor = Math.min(heard.floor, level);
+  const target = player.events[index]?.midi;
+  if (!reading || target === undefined) { heard.hits = 0; return; }
+  const cents = (((midiFromHz(reading.hz) - target) * 100) % 1200 + 1200) % 1200;
+  const near = Math.min(cents, 1200 - cents) <= 60;
+  heard.hits = near && level >= heard.floor + 0.12 ? heard.hits + 1 : 0;
+  if (heard.hits >= 2) { heard.hits = 0; heard.floor = 1; player.resume({ heard: true }); }
+}
+const listenWanted = () => { const tools = playerPrefs(); return normalizeLength(tools.pauseLength) === 'wait' && tools.pauseListen; };
+
+function showWait(index) {
+  const bar = document.getElementById('wait-bar');
+  if (!bar) return;
+  bar.hidden = index < 0;
+  const next = player.events[index];
+  const out = document.getElementById('wait-next');
+  if (out) out.textContent = next ? `next: string ${next.string}${listening ? ' · or play it' : ''}` : '';
+}
+player.addEventListener('wait', (event) => {
+  heard.floor = 1; heard.hits = 0;
+  showWait(event.detail.index);
+  setStatus(`Waiting for you · tap Continue${listening ? ', play the next note' : ''} or press Space.`);
+  document.querySelector(`[data-n="${player.events[event.detail.index]?.line}-${player.events[event.detail.index]?.token}-${player.events[event.detail.index]?.digit}"]`)?.classList.add('next-up');
+});
+player.addEventListener('resume', () => {
+  showWait(-1);
+  document.querySelectorAll('.n.next-up').forEach((element) => element.classList.remove('next-up'));
+  setStatus(playingText());
+});
+
 player.addEventListener('state', () => {
+  if (!player.playing) { showWait(-1); document.querySelectorAll('.n.next-up').forEach((element) => element.classList.remove('next-up')); stopListening(); }
   refreshButton();
   if (player.playing) { practiceStart ||= Date.now(); setStatus(player.countEnd ? `Count-in · ${player.countIn} beats…` : playingText()); }
   else { logPractice(); setStatus('Paused. Press play to continue from this note.'); }
@@ -399,8 +503,23 @@ export function handleAction(action, id, button) {
     button.classList.toggle('on', on); button.textContent = on ? '★' : '☆'; button.setAttribute('aria-pressed', on);
     return on ? 'Added to favorites.' : 'Removed from favorites.';
   }
-  if (action === 'melody-toggle') { if (player.playing) player.pause(); else player.play(); return true; }
-  if (action === 'melody-restart') { resetSpeed(); player.restart(); return true; }
+  if (action === 'melody-toggle') {
+    if (player.waiting?.announced) { player.resume(); return true; }
+    if (player.playing) player.pause();
+    else { player.play(); if (listenWanted()) startListening(); }
+    return true;
+  }
+  if (action === 'melody-continue') { player.resume(); return true; }
+  if (action === 'edit-pauses') { editingPauses = !editingPauses; refreshScore(); document.querySelector(editingPauses ? '.pause-gap' : '[data-action="edit-pauses"]')?.focus({ preventScroll: true }); return true; }
+  if (action === 'toggle-pause' && activeSong) {
+    const on = togglePause(activeSong, id);
+    rebuildEvents();
+    refreshScore();
+    document.querySelector(`.pause-gap[data-id="${id}"]`)?.focus({ preventScroll: true });
+    return on ? 'Pause added.' : 'Pause removed.';
+  }
+  if (action === 'reset-pauses' && activeSong) { resetPauses(activeSong); rebuildEvents(); refreshScore(); return 'Pauses reset to line ends and repeat marks.'; }
+  if (action === 'melody-restart') { resetSpeed(); player.restart(); if (listenWanted()) startListening(); return true; }
   if (action === 'record-take') { toggleRecording(); return true; }
   if (action === 'discard-take') { clearTake(); refreshRecordUi(); return true; }
   if (action === 'practice-tools') {
@@ -422,6 +541,7 @@ export function handleAction(action, id, button) {
       resetSpeed();
       setStatus(`Repeating line ${line + 1}${player.speed < 1 ? ` at ${percent(player.speed)} speed` : ''}. Tap ↻ again to stop repeating.`);
       if (!player.playing) player.play(); else player.restart();
+      if (listenWanted()) startListening();
     }
     return true;
   }
@@ -441,15 +561,27 @@ export function handleChange(target) {
   if (id === 'melody-ramp') { player.rampUp = target.checked; savePlayerPrefs({ rampUp: target.checked }); refreshSpeed(); return true; }
   if (id === 'melody-countin') { player.countIn = Number(value); savePlayerPrefs({ countIn: Number(value) }); refreshSpeed(); return true; }
   if (id === 'melody-key' || id === 'melody-octave') {
-    const wasPlaying = player.playing;
     saveSongPrefs(activeSong.id, id === 'melody-key' ? { transpose: Number(value) } : { octave: Number(value) });
-    const position = player.position; const range = player.range;
-    if (wasPlaying) player.pause();
-    const events = assignPitches(buildEvents(parseNotation(activeSong.notation)), activeSong.tuning, songPrefs(activeSong.id));
-    player.events = events; player.range = range; player.position = position;
+    rebuildEvents();
     const strip = document.querySelector('.tuning-strip');
     if (strip) strip.outerHTML = tuningStrip(activeSong, songPrefs(activeSong.id));
-    if (wasPlaying) player.play();
+    return true;
+  }
+  if (id === 'melody-pause') {
+    const length = normalizeLength(value);
+    savePlayerPrefs({ pauseLength: length });
+    rebuildEvents();
+    refreshScore();
+    const listen = document.querySelector('.listen-label');
+    if (listen) listen.hidden = length !== 'wait';
+    if (listenWanted() && player.playing) startListening(); else if (!listenWanted()) stopListening();
+    setStatus(length === 'wait' ? 'Wait for me: playback stops at each pause until you tap Continue or press Space.' : length ? `Pauses: ${pauseLabel(length)} at each marked pause${player.playing ? '' : '. Press play'}.` : 'Pauses off: phrases run straight on.');
+    return true;
+  }
+  if (id === 'melody-listen') {
+    savePlayerPrefs({ pauseListen: target.checked });
+    if (target.checked && player.playing) startListening(); else if (!target.checked) stopListening();
+    if (target.checked) setStatus('At each pause, play the next note on your krar to continue. The microphone is only used on this device.');
     return true;
   }
   return false;
@@ -475,6 +607,7 @@ export function handleInput(target) {
 export function keyboard(event) {
   if (!activeSong?.notation?.length || event.target.closest('input, select, textarea')) return false;
   if (event.key === ' ' || event.key === 'k') { event.preventDefault(); handleAction('melody-toggle'); return true; }
+  if (event.key === 'Enter' && player.waiting?.announced && !event.target.closest('button, a')) { event.preventDefault(); player.resume(); return true; }
   return false;
 }
 

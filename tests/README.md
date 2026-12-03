@@ -11,4 +11,5 @@
 - `node tests/home.cjs` checks the home page: Kirar Academy hero, continue shortcut, today's mezmur, the qenet strip, About the krar and the practice cross (desktop and 390px phone).
 - `node tests/study-links.cjs [shots]` checks the YouTube study links: Listen · ያዳምጡ only for high-confidence matches, new tab, no embed, confidence hidden, offline-safe (desktop and 390px phone).
 - `node tests/lyrics-categories.cjs [shots]` checks the lyrics-only collection and categories: chips and counts, filters, search by title, lyrics and category, lyrics-only song pages, favorites and offline reading.
+- `node tests/pauses.cjs [shots]` checks pauses between phrases: the pause length control, exact gaps at 160 BPM with speed, count-in and line loops, editing and saving pause marks, "wait for me" with Continue and Space, and the microphone continuing when the next note is heard (makes its own plucked G4 for the fake microphone; desktop and 390px phone).
 - `node tests/lessons.cjs <tone.wav>` covers lessons, the qenet track, the tuner (Chromium's fake microphone plays the WAV; the test expects a steady E about 20 cents flat) and record-yourself.

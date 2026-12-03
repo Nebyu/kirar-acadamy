@@ -747,3 +747,38 @@ dialog::backdrop { background: #172a20a8; }
 .study-link .listen-link { display: inline-flex; align-items: center; gap: 5px; min-height: 36px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--bronze); font-weight: 800; text-decoration: none; }
 .study-link .listen-link:hover, .study-link .listen-link:focus-visible { border-color: var(--bronze); }
 .study-link .quiet { flex: 1 1 220px; min-width: 0; }
+
+/* Pauses between phrases: marks after number groups, edit gaps and "wait for me". */
+.pause-mark { display: inline-flex; align-self: center; gap: 2px; height: .9em; margin-left: -5px; padding: 0 1px; }
+.pause-mark i, .pause-mark::before { content: ''; display: block; width: 3px; border-radius: 2px; background: var(--bronze); }
+.pause-mark::before { content: ''; }
+.pause-mark.off { opacity: .35; }
+.pause-glyph { display: inline-flex; gap: 2px; height: 11px; vertical-align: -1px; }
+.pause-glyph::before, .pause-glyph::after { content: ''; display: block; width: 3px; border-radius: 2px; background: currentColor; }
+.score.editing-pauses .score-tokens { gap: 4px 2px; }
+.pause-gap { display: inline-flex; align-items: center; justify-content: center; align-self: center; width: 26px; height: 30px; padding: 0; border: 1px dashed var(--line); border-radius: 7px; background: transparent; color: var(--muted); cursor: pointer; }
+.pause-gap i { display: block; width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .5; }
+.pause-gap.on { border: 1px solid var(--bronze); background: var(--light-gold); color: var(--bronze); }
+.pause-gap.on i { width: 10px; height: 14px; border-radius: 0; opacity: 1; background: linear-gradient(90deg, currentColor 0 35%, transparent 35% 65%, currentColor 65%); }
+.pause-gap:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
+.pause-tools { margin-top: 10px; font-size: .84rem; }
+.pause-tools .text-button { display: inline-flex; align-items: center; gap: 6px; }
+.pause-tools .quiet { margin-left: 8px; font-size: .78rem; }
+.pause-tools.editing { padding: 10px 12px; border-radius: 10px; background: var(--light-gold); }
+.pause-tools.editing p { margin: 0 0 8px; line-height: 1.4; }
+.pause-tools .pause-flag { color: var(--bronze); font-weight: 600; }
+.pause-tools .actions { margin-top: 4px; gap: 8px; }
+.pause-tools .button.small { min-height: 36px; padding: 6px 14px; font-size: .84rem; }
+.player-rows { display: flex; flex-wrap: wrap; align-items: center; column-gap: 12px; }
+.player-pauses { margin-top: 8px; }
+@media (max-width: 550px) { .player-rows { display: block; } .player-pauses { margin-top: 6px; } }
+.player-pauses .pause-label select { min-width: 7.5em; }
+.player-options .listen-label { margin-top: 0; min-height: 0; }
+.player-options .listen-label[hidden] { display: none; }
+.wait-bar { margin-top: 8px; }
+.wait-bar[hidden] { display: none; }
+.continue-button { display: flex; width: 100%; min-height: 48px; align-items: center; justify-content: center; gap: 10px; border: 0; border-radius: 12px; background: var(--gold); color: var(--forest); font-weight: 800; font-size: 1.05rem; cursor: pointer; animation: wait-pulse 1.4s ease-in-out infinite; }
+.continue-button small { font-weight: 600; font-size: .78rem; opacity: .8; }
+.n.next-up { outline: 2px dashed var(--gold); outline-offset: 1px; }
+@keyframes wait-pulse { 50% { box-shadow: 0 0 0 5px #e5b54d44; } }
+@media (prefers-reduced-motion: reduce) { .continue-button { animation: none; } }

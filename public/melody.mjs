@@ -4,7 +4,9 @@
 // no durations. Playback therefore uses a SIMPLIFIED PRACTICE RHYTHM:
 //   * each string number = one pulse at the chosen BPM;
 //   * the last note of an underlined group is held for two pulses;
-//   * a half-pulse breath follows each printed line;
+//   * pauses between phrases (see pauses.mjs): by default a half-pulse breath at
+//     each printed line end and before each repeat mark; the learner can move them,
+//     lengthen them or make playback wait at each one;
 //   * /2/ (/3/, /4/) repeats the phrase before the mark; lines joined by a printed
 //     "×2" bracket are played twice as a group.
 // Pitches come from the song's own qenet: string n = root + offsets[n - 1].
@@ -42,16 +44,29 @@ export function parseNotation(lines) {
 
 // Build the ordered list of note events, expanding repeat marks. Each event keeps
 // the (line, token, digit) address of the printed note so it can be highlighted.
-export function buildEvents(parsed) {
+// `pauses` maps 'line-token' (the notes group a pause follows) to beats or 'wait';
+// the group's last note then carries rest (beats) or wait (true). Without it, every
+// printed line ends with a half-pulse breath, the original practice rhythm.
+export function buildEvents(parsed, { pauses } = {}) {
   const events = [];
+  const restAfter = (lineIndex, tokenIndex, lastInLine) => {
+    if (!pauses) return lastInLine ? 0.5 : 0;
+    return pauses.get(`${lineIndex}-${tokenIndex}`) || 0;
+  };
+  const lastNotes = (line) => line.tokens.reduce((last, token, index) => token.type === 'notes' ? index : last, -1);
   const lineEvents = (line, lineIndex) => {
     const out = [];
     let segmentStart = 0;
+    const final = lastNotes(line);
     line.tokens.forEach((token, tokenIndex) => {
       if (token.type === 'notes') {
         token.digits.forEach((string, digitIndex) => {
           const last = digitIndex === token.digits.length - 1;
-          out.push({ string, beats: token.underlined && last ? 2 : 1, line: lineIndex, token: tokenIndex, digit: digitIndex });
+          const event = { string, beats: token.underlined && last ? 2 : 1, line: lineIndex, token: tokenIndex, digit: digitIndex };
+          const rest = last ? restAfter(lineIndex, tokenIndex, tokenIndex === final) : 0;
+          if (rest === 'wait') event.wait = true;
+          else if (rest) event.rest = rest;
+          out.push(event);
         });
       } else if (token.type === 'repeat') {
         const phrase = out.slice(segmentStart);
@@ -59,7 +74,6 @@ export function buildEvents(parsed) {
         segmentStart = out.length;
       }
     });
-    if (out.length) out[out.length - 1] = { ...out[out.length - 1], breath: 0.5 };
     return out;
   };
   for (let index = 0; index < parsed.length; index += 1) {
@@ -108,6 +122,8 @@ export class MelodyPlayer extends EventTarget {
     this.instrument = 'krar';
     this.loop = false;
     this.range = null; // [start, end) event indices for phrase repetition
+    this.waiting = null; // "wait for me": { at, index, announced } while held at a pause
+    this.silentNext = false; // the learner played the next note themselves (heard by the mic)
     this.position = 0;
     this.playing = false;
     this.queue = [];
@@ -143,6 +159,7 @@ export class MelodyPlayer extends EventTarget {
     const [start, end] = this.bounds();
     if (this.position < start || this.position >= end) this.position = start;
     this.queue = [];
+    this.waiting = null;
     this.countBeat = 0;
     this.countEnd = 0;
     if (this.countIn > 0) {
@@ -174,23 +191,34 @@ export class MelodyPlayer extends EventTarget {
     return true;
   }
 
+  pulse() {
+    return 60 / (this.bpm * this.speed);
+  }
+
+  // Back to the start of the loop or repeated line; build-up speeds up each pass.
+  wrap() {
+    this.position = this.bounds()[0];
+    if (this.rampUp && this.speed < 1) {
+      this.speed = nextSpeed(this.speed);
+      this.dispatchEvent(new Event('speed'));
+    }
+    this.dispatchEvent(new Event('loop'));
+  }
+
   schedule() {
     const audio = audioContext();
     if (!this.playing || !audio || audio.state !== 'running') { if (this.playing) this.pause(); return; }
-    let pulse = 60 / (this.bpm * this.speed);
-    const [start, end] = this.bounds();
+    if (this.waiting) return;
+    let pulse = this.pulse();
+    const [, end] = this.bounds();
+    const repeats = this.loop || this.range;
     try {
       while (this.nextTime < audio.currentTime + 0.15) {
         if (this.position >= end) {
-          if (this.loop || this.range) {
-            this.position = start;
+          if (repeats) {
             this.nextTime += pulse;
-            if (this.rampUp && this.speed < 1) {
-              this.speed = nextSpeed(this.speed);
-              pulse = 60 / (this.bpm * this.speed);
-              this.dispatchEvent(new Event('speed'));
-            }
-            this.dispatchEvent(new Event('loop'));
+            this.wrap();
+            pulse = this.pulse();
             continue;
           }
           if (!this.queue.length || this.queue.at(-1).time + pulse * 2 < audio.currentTime) { this.finish(); return; }
@@ -198,10 +226,18 @@ export class MelodyPlayer extends EventTarget {
         }
         const event = this.events[this.position];
         const length = event.beats * pulse;
-        playNote(event.midi, { instrument: this.instrument, start: this.nextTime, duration: Math.min(2.8, Math.max(0.18, length * 1.15 + 0.2)) });
+        if (this.silentNext) this.silentNext = false;
+        else playNote(event.midi, { instrument: this.instrument, start: this.nextTime, duration: Math.min(2.8, Math.max(0.18, length * 1.15 + 0.2)) });
         this.queue.push({ time: this.nextTime, index: this.position, length });
-        this.nextTime += length + (event.breath || 0) * pulse;
+        this.nextTime += length;
         this.position += 1;
+        // "Wait for me": hold after this note, except at the very end of a song that
+        // will not repeat (there is nothing left to wait for).
+        if (event.wait && (repeats || this.position < end)) {
+          this.waiting = { at: this.nextTime, index: this.position, announced: false };
+          return;
+        }
+        this.nextTime += (event.rest || 0) * pulse;
       }
     } catch (error) {
       this.pause();
@@ -221,6 +257,10 @@ export class MelodyPlayer extends EventTarget {
         this.dispatchEvent(new CustomEvent('count', { detail: { beat: Math.max(0, beat), of: this.countIn } }));
       }
     }
+    if (this.waiting && !this.waiting.announced && now >= this.waiting.at) {
+      this.waiting.announced = true;
+      this.dispatchEvent(new CustomEvent('wait', { detail: { index: this.waiting.index < this.bounds()[1] ? this.waiting.index : this.bounds()[0] } }));
+    }
     while (this.queue.length > 1 && this.queue[1].time <= now) this.queue.shift();
     const current = this.queue[0];
     const index = current && current.time <= now && now < current.time + current.length ? current.index : -1;
@@ -230,8 +270,39 @@ export class MelodyPlayer extends EventTarget {
     }
   }
 
+  // The event playback is holding before in "wait for me" mode, or -1.
+  waitingFor() {
+    if (!this.waiting) return -1;
+    return this.waiting.index < this.bounds()[1] ? this.waiting.index : this.bounds()[0];
+  }
+
+  // Go on from a "wait for me" pause. A tap gives one count-in click so the next note
+  // lands on the following beat; when the microphone heard the learner play the next
+  // note (heard: true), that note is taken as played now and stays silent.
+  resume({ heard = false } = {}) {
+    const audio = audioContext();
+    if (!this.playing || !this.waiting || !audio) return false;
+    const [, end] = this.bounds();
+    this.waiting = null;
+    const now = audio.currentTime;
+    if (this.position >= end) this.wrap();
+    if (heard) {
+      this.silentNext = true;
+      this.nextTime = Math.max(this.nextTime, now - 0.1);
+    } else {
+      const pulse = this.pulse();
+      try { ensureClickLevel(); playClick(now + 0.03, true); } catch {}
+      this.nextTime = Math.max(this.nextTime, now + 0.03 + pulse);
+    }
+    this.dispatchEvent(new Event('resume'));
+    this.schedule();
+    return true;
+  }
+
   pause() {
     if (!this.playing) return;
+    this.waiting = null;
+    this.silentNext = false;
     this.run += 1;
     this.playing = false;
     clearInterval(this.timer);

@@ -63,7 +63,7 @@ const instrument = () => {
 
     // Song detail + melody
     await page.goto(BASE + '#mezmur/selam-leki'); await page.waitForSelector('.score .n');
-    ok(`${label}: song shows notation and lyrics together`, await page.locator('.score .n').count() > 10 && await page.locator('.lyrics-block .amharic').count() > 0);
+    ok(`${label}: song shows notation and lyrics together`, await page.locator('.score .n').count() > 10 && await page.locator('.lyrics-block .amharic, .sung-text').count() > 0);
     ok(`${label}: no page numbers/sources shown`, !/(p\.\s?\d|page \d|scan|IMG_)/i.test(await page.locator('main').innerText()));
     await page.evaluate(() => { const b = document.querySelector('#bpm'); b.value = 150; b.dispatchEvent(new Event('input', { bubbles: true })); b.dispatchEvent(new Event('change', { bubbles: true })); });
     const o2 = await page.evaluate(() => window.__osc);

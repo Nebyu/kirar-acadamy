@@ -995,7 +995,7 @@ document.addEventListener('click', async (event) => {
   else if (action === 'recap-tuning') { const tuning = tunings.find((item) => item.id === id); tuningId = id; key = tuning.root; quizTarget = null; quizMessage = ''; stopSequence(); render(true); window.scrollTo({ top: 0, behavior: 'smooth' }); }
   else if (action.startsWith('eval-') && action !== 'eval-open') playAlongAction(action, id);
   else if (action === 'retry-library') loadLibrary(() => { if (current[0] === 'mezmur') render(); });
-  else if (['mezmur-collection', 'mezmur-category', 'clear-search', 'toggle-favorite', 'melody-toggle', 'melody-restart', 'loop-line', 'song-string', 'practice-tools', 'record-take', 'discard-take', 'melody-continue', 'edit-pauses', 'toggle-pause', 'reset-pauses', 'eval-open'].includes(action)) {
+  else if (['mezmur-collection', 'mezmur-category', 'clear-search', 'toggle-favorite', 'melody-toggle', 'melody-restart', 'loop-line', 'song-string', 'practice-tools', 'record-take', 'discard-take', 'melody-continue', 'edit-pauses', 'toggle-pause', 'reset-pauses', 'eval-open', 'lyric-layout', 'sing-verse', 'sing-show-guess', 'sing-hide-guess', 'sing-edit', 'sing-reset'].includes(action)) {
     if (['melody-toggle', 'melody-restart', 'song-string', 'loop-line'].includes(action)) stopSequence();
     const result = mezmurAction(action, id, button);
     if (result === 'render') { render(true); if (action === 'clear-search') byId('song-search')?.focus(); }

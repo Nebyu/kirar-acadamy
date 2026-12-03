@@ -6,6 +6,7 @@ import { PAUSE_LENGTHS, gapKey, longLines, normalizeLength, pauseLabel, pauseMap
 import { midiFromHz, startTuner, stopTuner, tunerActive } from './tuner.mjs';
 import { expectedFromEvents } from './evaluate.mjs';
 import { playAlongPanel, stopPlayAlong } from './playalong.mjs';
+import { clearSung, handleSing, handleSingChange, initSing, leaveSing, lightSung, nextVerse, studyMarkup, sungRows } from './sing-along.mjs';
 import { favorites, mezmurHistory, playerPrefs, recordMezmurPractice, savePlayerPrefs, saveSongPrefs, songPrefs, toggleFavorite } from './store.mjs';
 
 let library = null;
@@ -133,7 +134,7 @@ function notationMarkup(song) {
       <span class="score-tokens">${line.tokens.map((token, tokenIndex) => token.type === 'notes'
         ? `<span class="group${token.underlined ? ' underlined' : ''}${token.uncertain ? ' uncertain' : ''}">${token.digits.map((digit, digitIndex) => `<span class="n" data-n="${lineIndex}-${tokenIndex}-${digitIndex}">${digit}</span>`).join('')}</span>${pauseMarkup(pauses.has(gapKey(lineIndex, tokenIndex)), lineIndex, tokenIndex, length)}`
         : token.type === 'repeat' ? `<span class="mark">/${token.times}/</span>` : `<span class="mark syl${token.underlined ? ' underlined' : ''}">${ui.safe(token.text)}</span>`).join('')}</span>
-      ${line.bracket ? `<span class="bracket-mark" title="Repeat bracketed lines">×${line.bracket}</span>` : ''}</div>`).join('')}</div>`;
+      ${line.bracket ? `<span class="bracket-mark" title="Repeat bracketed lines">×${line.bracket}</span>` : ''}</div>${sungRows(song, lineIndex)}`).join('')}</div>`;
 }
 
 function pauseTools(song) {
@@ -289,10 +290,7 @@ export function songView(entry) {
       <p class="player-status quiet" id="player-status" aria-live="polite">Press play to hear the melody in this song’s tuning.</p>
     </div>
     <div id="playalong-wrap"${tools.evalOpen ? '' : ' hidden'}>${playAlongPanel(songPlayAlong(entry))}</div>
-    <div class="study-grid">
-      <section class="panel study-panel" id="score-panel"><p class="eyebrow">KRAR NOTATION · STRINGS 1–6</p>${notationMarkup(entry)}${pauseTools(entry)}</section>
-      <section class="panel study-panel"><p class="eyebrow">${entry.language === 'gez' ? 'GE’EZ' : 'AMHARIC'} LYRICS</p>${lyricsMarkup(entry)}</section>
-    </div>${recording}`;
+    ${studyMarkup(entry, notationMarkup(entry), lyricsMarkup(entry), pauseTools(entry))}${recording}`;
 }
 
 // Play-along check for a notated song: the whole song or one printed line, at the
@@ -415,6 +413,7 @@ export function leaveSong() {
   clearTake();
   if (player.playing) logPractice();
   player.stop();
+  leaveSing();
   activeSong = null;
 }
 
@@ -444,6 +443,7 @@ player.addEventListener('note', (event) => {
   if (!detail) return;
   const { line, token, digit } = detail.event;
   litElement = document.querySelector(`[data-n="${line}-${token}-${digit}"]`);
+  lightSung(activeSong, detail.event);
   litElement?.classList.add('sounding');
   if (litElement && document.documentElement.dataset.follow !== 'off') {
     const rect = litElement.getBoundingClientRect();
@@ -507,7 +507,13 @@ player.addEventListener('state', () => {
   if (!player.playing) { showWait(-1); document.querySelectorAll('.n.next-up').forEach((element) => element.classList.remove('next-up')); stopListening(); }
   refreshButton();
   if (player.playing) { practiceStart ||= Date.now(); setStatus(player.countEnd ? `Count-in · ${player.countIn} beats…` : playingText()); }
-  else { logPractice(); setStatus('Paused. Press play to continue from this note.'); }
+  else { logPractice(); clearSung(); setStatus('Paused. Press play to continue from this note.'); }
+});
+// Loop on: each pass of the whole song sings the next verse under the lines.
+player.addEventListener('loop', () => {
+  if (player.range || !activeSong) return;
+  const verse = nextVerse(activeSong);
+  if (verse) setStatus(`${playingText()} · now ${verse}`);
 });
 player.addEventListener('count', (event) => {
   const { beat, of } = event.detail;
@@ -610,6 +616,7 @@ export function handleAction(action, id, button) {
     }
     return true;
   }
+  if (action.startsWith('sing-') || action === 'lyric-layout') return handleSing(action, id, activeSong);
   if (action === 'song-string') {
     enableSound().then((audio) => { if (audio) { try { playNote(Number(id), { instrument: activeSong ? songPrefs(activeSong.id).instrument : 'krar' }); } catch {} } });
     return true;
@@ -649,7 +656,7 @@ export function handleChange(target) {
     if (target.checked) setStatus('At each pause, play the next note on your krar to continue. The microphone is only used on this device.');
     return true;
   }
-  return false;
+  return handleSingChange(target, activeSong);
 }
 
 export function handleInput(target) {
@@ -676,7 +683,16 @@ export function keyboard(event) {
   return false;
 }
 
-export function initMezmur(helpers) { ui = helpers; }
+// Re-render the notation and words in place (layout, verse or line matching changed).
+function refreshStudy() {
+  const area = document.getElementById('study-area');
+  if (!area || !activeSong) return;
+  area.outerHTML = studyMarkup(activeSong, notationMarkup(activeSong), lyricsMarkup(activeSong), pauseTools(activeSong));
+  if (player.range) document.querySelector(`.score-line[data-line="${player.events[player.range[0]]?.line}"]`)?.classList.add('looping');
+  litElement = null;
+}
+
+export function initMezmur(helpers) { ui = helpers; initSing(helpers, { refresh: refreshStudy }); }
 
 export function historyMarkup() {
   const history = mezmurHistory();

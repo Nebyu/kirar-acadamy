@@ -1,8 +1,8 @@
 // Offline cache for the static app. Works on any static host (Cloudflare Pages,
 // Netlify, GitHub Pages). Network first for shell files so updates arrive promptly;
 // cached copies are used when offline.
-const cacheName = 'krar-academy-v13';
-const shell = ['/', '/index.html', '/app.css', '/app.mjs', '/catalog.mjs', '/sound.mjs', '/store.mjs', '/melody.mjs', '/mezmur.mjs', '/lesson-links.mjs', '/tuner.mjs', '/data/mezmur-library.json', '/manifest.webmanifest', '/fonts/noto-serif-ethiopic.woff2', '/img/cross.svg', '/img/tibeb.svg', '/img/app-icon.svg', '/img/icon-192.png', '/img/icon-512.png', '/img/krar-hero-720.webp', '/img/krar-hero-1240.webp', '/img/krar-hero-fallback.webp'];
+const cacheName = 'krar-academy-v16';
+const shell = ['/', '/index.html', '/app.css', '/app.mjs', '/catalog.mjs', '/sound.mjs', '/store.mjs', '/melody.mjs', '/mezmur.mjs', '/lesson-links.mjs', '/tuner.mjs', '/pauses.mjs', '/evaluate.mjs', '/playalong.mjs', '/lyric-lines.mjs', '/sing-along.mjs', '/data/mezmur-library.json', '/manifest.webmanifest', '/fonts/noto-serif-ethiopic.woff2', '/img/cross.svg', '/img/tibeb.svg', '/img/app-icon.svg', '/img/icon-192.png', '/img/icon-512.png', '/img/krar-hero-720.webp', '/img/krar-hero-1240.webp', '/img/krar-hero-fallback.webp'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(cacheName).then((cache) => Promise.all(shell.map((path) => cache.add(new Request(path, { cache: 'reload' })).catch(() => {})))).then(() => self.skipWaiting()));

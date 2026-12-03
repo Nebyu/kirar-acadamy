@@ -80,7 +80,7 @@ const count = (id) => lyricEntries.filter((entry) => entry.category === id).leng
     ok(`${label}: favorite lyrics-only song listed under Favorites`, await page.locator('#song-results a[href="#mezmur/ende-elsabet"]').count() === 1);
 
     // Pending song completed from the hymn book
-    await page.goto(BASE + '#mezmur/mz-07'); await page.waitForSelector('.lyrics-block');
+    await page.goto(BASE + '#mezmur/mz-07'); await page.waitForSelector('.lyrics-block, .sung-rows');
     ok(`${label}: ወምድርኒ complete (no pending note, filled letter)`, (await page.locator('main').innerText()).includes('ተኃጺባ በደመ ክርስቶስ') && await page.locator('.review-note').count() === 0);
 
     ok(`${label}: no horizontal overflow`, await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));

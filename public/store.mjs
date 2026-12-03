@@ -11,6 +11,8 @@ const keys = {
   player: 'krar-academy:v3:player-prefs',
   lessonMarks: 'krar-academy:v3:lesson-marks',
   visits: 'krar-academy:v3:last-visits',
+  pauses: 'krar-academy:v3:pauses',
+  evaluations: 'krar-academy:v3:evaluations',
 };
 
 function read(key, fallback) {
@@ -78,11 +80,24 @@ export function saveSongPrefs(id, changes) {
   write(keys.prefs, all);
 }
 
-// Practice-tool settings shared by every song: count-in beats, speed build-up and
-// whether the practice row of the player is open.
-export const playerPrefs = () => ({ countIn: 0, rampUp: false, toolsOpen: false, ...(read(keys.player, {}) || {}) });
+// Practice-tool settings shared by every song: count-in beats, speed build-up, pause
+// length between phrases (beats or 'wait'), whether "wait for me" listens for the next
+// note, and whether the practice row of the player is open.
+export const playerPrefs = () => ({ countIn: 0, rampUp: false, toolsOpen: false, pauseLength: 0.5, pauseListen: false, ...(read(keys.player, {}) || {}) });
 export function savePlayerPrefs(changes) {
   write(keys.player, { ...playerPrefs(), ...changes });
+}
+
+// The learner's pause edits per song, relative to the default pauses (see pauses.mjs):
+// { [songId]: { add: ['line-token', …], remove: [...] } }.
+export function pauseEdits(id) {
+  const edits = read(keys.pauses, {})[id] || {};
+  return { add: Array.isArray(edits.add) ? edits.add : [], remove: Array.isArray(edits.remove) ? edits.remove : [] };
+}
+export function savePauseEdits(id, edits) {
+  const all = read(keys.pauses, {});
+  if (edits && (edits.add.length || edits.remove.length)) all[id] = edits; else delete all[id];
+  return write(keys.pauses, all);
 }
 
 // Local days (YYYY-MM-DD) with at least `minSeconds` of melody-player practice.
@@ -119,4 +134,16 @@ export function lastVisits() {
 export function recordVisit(kind, id) {
   if (!id) return;
   write(keys.visits, { ...lastVisits(), [kind]: { id, at: new Date().toISOString() } });
+}
+
+// Play-along check results per lesson or mezmur (newest first, up to 30 each):
+// { at, mode: 'timed' | 'wait', bpm, part, pass, scores: { accuracy, timing?, fluency } }.
+export function evaluations(key) {
+  const list = read(keys.evaluations, {})[key];
+  return Array.isArray(list) ? list.filter((item) => item && item.scores && Number.isFinite(item.bpm)) : [];
+}
+export function saveEvaluation(key, attempt) {
+  const all = read(keys.evaluations, {});
+  all[key] = [attempt, ...(Array.isArray(all[key]) ? all[key] : [])].slice(0, 30);
+  return write(keys.evaluations, all);
 }

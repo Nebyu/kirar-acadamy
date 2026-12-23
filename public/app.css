@@ -740,6 +740,8 @@ dialog::backdrop { background: #172a20a8; }
 .result-count { margin: 0 0 6px; font-size: .8rem; }
 .song-category { margin: 2px 0 8px; }
 .category-tag { display: inline-flex; align-items: center; min-height: 30px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font-size: .8rem; font-weight: 700; text-decoration: none; }
+.version-switch { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+.version-switch .chip { min-height: 44px; text-decoration: none; }
 .category-tag:hover, .category-tag:focus-visible { border-color: var(--green); }
 .lyrics-only-note { margin: 0 0 10px; }
 .lyric-section.translation { opacity: .85; font-size: .95em; }

@@ -183,7 +183,7 @@ export function autoMap(entry) {
     const slots = notationSlots(entry, false);
     const assign = slots.map((_, index) => template[index] ? [{ part: template[index].part, idx: template[index].idx }] : []);
     return finish({ ...base, status: 'guess', expand: false, slots, assign, confidence: 0,
-      reason: `The counts do not fit: ${template.length} lines of words in one sung pass, ${slots.length} printed lines of numbers${hasBrackets ? ` (${notationSlots(entry, true).length} with the brackets played twice)` : ''}. Lined up in order.` });
+      reason: entry.notationStatus === 'partial' ? 'Only the opening notes are written down so far, so most of the words have no numbers yet.' : `The counts do not fit: ${template.length} lines of words in one sung pass, ${slots.length} printed lines of numbers${hasBrackets ? ` (${notationSlots(entry, true).length} with the brackets played twice)` : ''}. Lined up in order.` });
   }
   candidates.sort((first, second) => first.cost - second.cost);
   const [best, runner] = candidates;

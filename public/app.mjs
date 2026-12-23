@@ -238,7 +238,7 @@ function todaysMezmur() {
   const { error } = libraryState();
   const head = `<p class="eyebrow">${am('የዕለቱ መዝሙር')} · TODAY’S MEZMUR</p>`;
   if (!library) return `<section class="panel home-card today-mezmur" aria-label="Today’s mezmur">${head}<h2>Today’s mezmur</h2><p class="quiet">${error ? 'The mezmur library could not load. Connect once to keep it offline.' : 'Loading the library…'}</p></section>`;
-  const pool = library.songs.filter((song) => song.lyricsStatus === 'complete' && song.notation?.length);
+  const pool = library.songs.filter((song) => song.lyricsStatus === 'complete' && song.notation?.length && song.notationStatus !== 'partial');
   if (!pool.length) return '';
   const day = Math.floor(Date.parse(`${dayKey()}T00:00:00Z`) / 86400000);
   const song = pool[((day % pool.length) + pool.length) % pool.length];

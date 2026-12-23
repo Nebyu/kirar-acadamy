@@ -10,6 +10,7 @@ import { clearSung, handleSing, handleSingChange, initSing, leaveSing, lightSung
 import { favorites, mezmurHistory, playerPrefs, recordMezmurPractice, savePlayerPrefs, saveSongPrefs, songPrefs, toggleFavorite } from './store.mjs';
 
 let library = null;
+let versions = [];
 let loadError = '';
 let loading;
 const state = { query: '', collection: 'all', category: 'all' };
@@ -25,13 +26,27 @@ export function loadLibrary(onReady) {
   loading ??= fetch(libraryUrl).then((response) => {
     if (!response.ok) throw new Error(`Library request failed (${response.status}).`);
     return response.json();
-  }).then((data) => { library = data; }).catch((error) => { loadError = error.message; loading = undefined; }).finally(onReady);
+  }).then((data) => { library = data; versions = songVersions(data); }).catch((error) => { loadError = error.message; loading = undefined; }).finally(onReady);
   return loading;
 }
 
 const qenetOf = (id) => tunings.find((tuning) => tuning.id === id);
 const allEntries = () => library ? [...library.songs, ...library.recommended, ...library.lyricsOnly] : [];
-export const findEntry = (id) => allEntries().find((entry) => entry.id === id);
+// A second notation of a song already in the library (library.versions). It shares the
+// song's words and has its own page, but is not listed or counted as another mezmur.
+const songVersions = (data) => (data.versions || []).flatMap((version) => {
+  const song = data.songs.find((entry) => entry.id === version.versionOf);
+  return song ? [{ ...song, verification: undefined, ...version }] : [];
+});
+export const findEntry = (id) => allEntries().find((entry) => entry.id === id) || versions.find((entry) => entry.id === id)
+  || allEntries().find((entry) => entry.aliases?.includes(id));
+const favoriteId = (entry) => entry.versionOf || entry.id;
+function versionSwitch(entry) {
+  const song = entry.versionOf ? findEntry(entry.versionOf) : entry;
+  const set = [song, ...versions.filter((version) => version.versionOf === song.id)];
+  if (set.length < 2) return '';
+  return `<nav class="version-switch" aria-label="Notation versions">${set.map((version, index) => `<a class="chip${version.id === entry.id ? ' active' : ''}" href="#mezmur/${version.id}"${version.id === entry.id ? ' aria-current="page"' : ''}>Version ${index + 1} · ${ui.am(qenetOf(version.qenet).am)}</a>`).join('')}</nav>`;
+}
 const lyricText = (entry) => (entry.lyrics || []).flatMap((section) => section.lines).join(' ');
 const partLabel = { chorus: 'Chorus · አዝማች', verse: 'Verse', translation: 'Translation · ትርጉም' };
 // Thematic categories (library.categories): every entry carries one category id.
@@ -59,7 +74,7 @@ function matches(entry, term) {
 function collectionEntries(collection) {
   if (!library) return [];
   if (collection === 'all') return library.songs;
-  if (collection === 'favorites') { const set = favorites(); return allEntries().filter((entry) => set.has(entry.id)); }
+  if (collection === 'favorites') { const set = favorites(); return allEntries().filter((entry) => set.has(entry.id) || entry.aliases?.some((id) => set.has(id))); }
   if (collection === 'recent') {
     const seen = new Set();
     return mezmurHistory().map((item) => item.id).filter((id) => !seen.has(id) && seen.add(id)).map(findEntry).filter(Boolean);
@@ -75,7 +90,7 @@ function row(entry) {
   const qenet = qenetOf(entry.qenet);
   const fav = favorites().has(entry.id);
   const recordingOnly = entry.collection === 'lyrics-only' && !entry.lyrics?.length;
-  const kind = entry.collection === 'recommended' ? 'Title only' : recordingOnly ? 'Recording' : entry.collection === 'lyrics-only' ? 'Lyrics only' : entry.lyricsStatus === 'complete' ? '' : 'Lyrics pending';
+  const kind = entry.collection === 'recommended' ? 'Title only' : recordingOnly ? 'Recording' : entry.collection === 'lyrics-only' ? 'Lyrics only' : entry.lyricsStatus !== 'complete' ? 'Lyrics pending' : entry.notationStatus === 'partial' ? 'Opening notes' : '';
   return `<a class="song-row" href="#mezmur/${entry.id}">
     <span class="song-num">${entry.number ? String(entry.number).padStart(2, '0') : icon(recordingOnly ? 'volume' : 'book', 16)}</span>
     <span class="song-row-main"><strong class="amharic" lang="am">${ui.safe(entry.title)}</strong><small>${ui.safe(entry.titleLatin || entry.composer || '')}</small></span>
@@ -247,13 +262,13 @@ function studyLink(entry) {
 export function songView(entry) {
   const { am, icon, safe } = ui;
   const qenet = qenetOf(entry.qenet);
-  const fav = favorites().has(entry.id);
+  const fav = favorites().has(favoriteId(entry));
   const prefs = songPrefs(entry.id);
   const tools = playerPrefs();
   const head = `<a href="#mezmur" class="back-link">${icon('left', 16)} Mezmur</a>
     <header class="song-head"><div><h1 class="amharic" lang="${entry.language === 'gez' ? 'gez' : 'am'}">${safe(entry.title)}</h1>
       <p class="quiet">${[entry.titleLatin, entry.composer].filter(Boolean).map(safe).join(' · ')}</p></div>
-      <button type="button" class="fav-button${fav ? ' on' : ''}" data-action="toggle-favorite" data-id="${entry.id}" aria-pressed="${fav}" aria-label="${fav ? 'Remove from favorites' : 'Add to favorites'}">${fav ? '★' : '☆'}</button></header>
+      <button type="button" class="fav-button${fav ? ' on' : ''}" data-action="toggle-favorite" data-id="${favoriteId(entry)}" aria-pressed="${fav}" aria-label="${fav ? 'Remove from favorites' : 'Add to favorites'}">${fav ? '★' : '☆'}</button></header>
     ${categoryOf(entry.category) && entry.category !== 'other' ? `<p class="song-category"><a href="#mezmur" data-action="mezmur-category" data-id="${entry.category}" class="category-tag">${am(categoryOf(entry.category).name)} · ${safe(categoryOf(entry.category).nameEn)}</a></p>` : ''}
     ${qenet ? `<div class="song-qenet"><span class="qenet-tag">${qenet.number} · ${am(qenet.am)} · ${qenet.name}</span><button type="button" class="text-button" data-action="song-tuning" data-id="${qenet.id}">${icon('sliders', 15)} Tuning studio</button></div>${tuningStrip(entry, prefs)}` : entry.lyrics?.length ? '' : '<p class="quiet">Qenet not verified for this recording.</p>'}`;
   const issues = entry.verification?.issues?.length && entry.collection !== 'recommended' && entry.collection !== 'lyrics-only'
@@ -268,7 +283,7 @@ export function songView(entry) {
     }
     return `${head}${study}<section class="panel padded"><p>${entry.collection === 'recommended' ? 'The textbook recommends this mezmur for practice in this qenet but prints no lyrics or notation for it. It will be filled in once a verified source is added.' : 'This recording is kept from the previous library. Its qenet, lyrics and notation are not verified, so there is no melody playback.'}</p></section>${recording}`;
   }
-  return `${head}${issues}${study}
+  return `${head}${versionSwitch(entry)}${issues}${study}
     <div class="player" id="player" role="group" aria-label="Melody player">
       <div class="player-main">
         <button type="button" class="play-button" data-action="melody-toggle" aria-label="${player.playing ? 'Pause' : 'Play'}">${icon(player.playing ? 'pause' : 'play', 20)}</button>

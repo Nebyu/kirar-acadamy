@@ -59,11 +59,16 @@ t('counts that do not fit are a guess (hager-alen, mz-18)', () => {
   assert.equal(L.autoMap(song('hager-alen')).status, 'guess');
   assert.equal(L.autoMap(song('mz-18')).status, 'guess');
 });
-t('library tally: 14 clean, 16 likely, 4 guess; lyrics-only songs have no notation', () => {
+t('library tally: 16 clean, 18 likely, 17 guess (7 have only opening notes); lyrics-only songs have no notation', () => {
   const tally = {};
   for (const entry of lib.songs) { const s = L.autoMap(entry).status; tally[s] = (tally[s] || 0) + 1; }
-  assert.deepEqual(tally, { clean: 14, likely: 16, guess: 4 });
+  assert.deepEqual(tally, { clean: 16, likely: 18, guess: 17 });
   assert.equal(lib.lyricsOnly.filter((entry) => entry.notation?.length).length, 0);
+});
+t('opening-notes-only songs are never presented as matched', () => {
+  const partial = lib.songs.filter((entry) => entry.notationStatus === 'partial');
+  assert.equal(partial.length, 7);
+  for (const entry of partial) { const map = L.autoMap(entry); assert.equal(map.status, 'guess', entry.id); assert.match(map.reason, /opening notes/); }
 });
 t('every automatic match covers every printed line', () => {
   for (const entry of lib.songs) { const map = L.autoMap(entry); assert.ok(new Set(map.slots.map((slot) => slot.line)).size === entry.notation.length, entry.id); }

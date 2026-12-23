@@ -46,6 +46,19 @@ for (const song of library.songs) {
   assert.ok(events.length >= 4, `${song.id}: notation produced only ${events.length} notes`);
   assert.ok(events.every((event) => event.string >= 1 && event.string <= 6), `${song.id}: string out of range`);
 }
+for (const version of library.versions || []) {
+  assert.ok(!ids.has(version.id), `Duplicate entry: ${version.id}`);
+  ids.add(version.id);
+  const song = library.songs.find((entry) => entry.id === version.versionOf);
+  assert.ok(song, `${version.id}: versionOf must name a library song`);
+  const tuning = tuningById.get(version.qenet);
+  assert.ok(tuning && sameOffsets(version.tuning.offsets, tuning.offsets), `${version.id}: tuning does not match its qenet`);
+  const events = buildEvents(parseNotation(version.notation));
+  assert.ok(events.length >= 4 && events.every((event) => event.string >= 1 && event.string <= 6), `${version.id}: bad notation`);
+  signatures[version.id] = createHash('sha256').update(JSON.stringify([version.versionOf, version.qenet, version.tuning.offsets, version.notation])).digest('hex');
+}
+for (const entry of all) for (const alias of entry.aliases || []) assert.ok(!ids.has(alias), `${entry.id}: alias ${alias} is still an entry`);
+for (const song of library.songs) if (song.notationStatus === 'partial') assert.ok(song.verification.issues.length, `${song.id}: partial notation needs a visible note`);
 for (const entry of library.lyricsOnly) assert.ok(!entry.qenet && !entry.notation.length, `${entry.id}: lyrics-only entries must not claim a qenet or notation`);
 for (const qenet of library.qenets) {
   const notated = library.songs.filter((song) => song.qenet === qenet.id).length;

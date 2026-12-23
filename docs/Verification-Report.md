@@ -207,3 +207,28 @@ Nebyu uploaded a song from his notebook, two screenshots and a Sunday school hym
 - Progress, favourites, mezmur history and per-song tempo/sound settings are stored in the browser (`localStorage`).
 - On a Netlify deployment, entries already saved by the old version (server journal, cookie-based) are merged in automatically, and new entries are still sent there. Nothing is deleted.
 - On Cloudflare Pages or another static host, the old server journal is not reachable, and progress starts fresh on that domain.
+
+## Mezmur list update (23 December 2026)
+
+The numbers above describe the earlier library. After comparing it with the owner's list of 26 mezmurs and re-reading the textbook photos:
+
+| # | Qenet | Notated songs | Complete lyrics | Complete notation | Recommended titles |
+|---|---|---|---|---|---|
+| 1 | ትዝታ ማዠር | 10 | 10 | 8 | 14 |
+| 2 | ስለቸርነትህ | 10 | 8 | 8 | 16 |
+| 3 | ባቲ ማዠር | 7 | 7 | 5 | 0 |
+| 4 | አምባሰል | 9 | 9 | 8 | 14 |
+| 5 | ትዝታ ማይነር | 3 | 3 | 3 | 5 |
+| 6 | ትዝታ 2nd | 3 | 3 | 3 | 6 |
+| 7 | ትዝታ 3rd | 2 | 2 | 2 | 0 |
+| 8 | አምባሰል | 3 | 3 | 3 | 0 |
+| 9 | ባቲ ማይነር | 3 | 3 | 3 | 0 |
+| 10 | ባቲ | 1 | 1 | 1 | 0 |
+| | **Total** | **51** | **49** | **44** | **55** |
+
+- 17 mezmurs added with words and notation. Seven of them have only their opening notes in the list and are labelled that way; nothing was made up to finish them.
+- Of those, four were already in the app as a title or words only and are now full songs; three duplicate hymn-book entries were merged (old links still open the song).
+- Six songs differ from the textbook's notation and have the list's notation as Version 2.
+- Five songs with hidden or doubtful words are now complete (እሰይ ነጋ, የዓለምን በደል, ስለ ቸርነትህ, ያለሽ ልዩ ጸጋ, እውነት ስለሆነ). Still pending: one word each in የኛ ጌታ and አሁን አድን.
+- The ×2 bracket in ሙሽራዬ now covers lines 2–3, as printed, and the notation of የኛ ጌታ is complete.
+- Every change is recorded in the entry's `internal.corrections`.

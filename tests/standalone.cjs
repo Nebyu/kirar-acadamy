@@ -10,14 +10,14 @@ const res = []; const ok = (n, p, d = '') => { res.push({ name: n, pass: !!p, de
     await page.goto('file://' + process.argv[2]);
     await page.waitForSelector('.list button');
     const tag = `${vp.width}px`;
-    ok(`${tag} standalone opens from file, lists notated songs`, await page.locator('.list button').count() === 34);
+    ok(`${tag} standalone opens from file, lists notated songs`, await page.locator('.list button').count() === 51);
     ok(`${tag} ${14 + usedCats.length} filter chips (qenet, collections, categories)`, await page.locator('.chip').count() === 14 + usedCats.length);
     await page.fill('#q', 'ማርያም'); await page.waitForTimeout(100);
     ok(`${tag} lyric search`, await page.locator('.list button').count() >= 2, `${await page.locator('.list button').count()} hits for ማርያም`);
     await page.fill('#q', ''); await page.dispatchEvent('#q', 'input');
     await page.click('.chip >> nth=7'); ok(`${tag} qenet filter`, await page.locator('.list button').count() === 2);
     await page.click('.chip >> nth=12'); ok(`${tag} lyrics-only collection`, await page.locator('.list button').count() === lib.lyricsOnly.length);
-    await page.click('.chip >> nth=13'); ok(`${tag} recommended titles`, await page.locator('.list button').count() === 57);
+    await page.click('.chip >> nth=13'); ok(`${tag} recommended titles`, await page.locator('.list button').count() === 55);
     await page.click('[data-f="cat:cross"]'); ok(`${tag} category filter`, await page.locator('.list button').count() === [...lib.songs, ...lib.lyricsOnly].filter((s) => s.category === 'cross').length);
     await page.fill('#q', 'እንደ ኤልሳቤጥ'); await page.waitForTimeout(100); await page.click('.list button >> nth=0');
     ok(`${tag} lyrics-only song shows lyrics`, (await page.locator('#song').innerText()).includes('እጅሽ ይዘረጋ ለመባረክ'));
